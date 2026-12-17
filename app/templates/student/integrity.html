@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Integrity &amp; Viva — SkillProof{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h1 class="text-2xl font-bold text-slate-900 mb-1">Integrity Status &amp; Viva Verification</h1>
+        <p class="text-sm text-slate-600">
+            Similarity and AI-style checks are reported strictly as confidence indicators — never a verdict or punishment.
+            If a submission is marked <span class="font-medium text-slate-900">Not accepted</span>, no points are awarded, your skill status remains unchanged, and you can retry or take a 3-question viva.
+        </p>
+    </div>
+
+    {% if items %}
+        <div class="space-y-4">
+            {% for item in items %}
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base font-semibold text-slate-900 uppercase">
+                                {{ item.type }} Evidence #{{ item.evidence_id }}
+                            </h2>
+                            <p class="text-xs text-slate-500 mt-0.5">{{ item.status_message }}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button"
+                                    onclick="runIntegrityCheck({{ item.evidence_id }}, this)"
+                                    class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                                Run Integrity Check
+                            </button>
+                            {% if item.type in ('github', 'project') %}
+                                <a href="{{ url_for('integrity.student_viva', evidence_id=item.evidence_id) }}"
+                                   class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-700">
+                                    {{ "Retake Viva" if item.viva_passed else "Take 3-Question Viva" }}
+                                </a>
+                            {% endif %}
+                            {% if not item.accepted %}
+                                <a href="{{ url_for('evidence.student_evidence') }}"
+                                   class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 text-xs font-medium hover:bg-amber-100">
+                                    Retry Submission
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if item.flags %}
+                        <div class="space-y-2 pt-2 border-t border-slate-100">
+                            {% for flag in item.flags %}
+                                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <span class="font-semibold">{{ flag.check_type }}</span>
+                                        <span class="ml-2">Confidence: {{ (flag.confidence * 100) | round(1) }}%</span>
+                                        {% if flag.details.get('reason') %}
+                                            <p class="mt-0.5 text-amber-800">{{ flag.details.get('reason') }}</p>
+                                        {% elif flag.details.get('label') %}
+                                            <p class="mt-0.5 text-amber-800">{{ flag.details.get('label') }}</p>
+                                        {% elif flag.details.get('disclaimer') %}
+                                            <p class="mt-0.5 text-amber-800">{{ flag.details.get('disclaimer') }}</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+            No submitted evidence yet. Visit <a href="{{ url_for('evidence.student_evidence') }}" class="text-indigo-600 hover:underline">Submit Evidence</a> to get started.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    async function runIntegrityCheck(evidenceId, btn) {
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute("content") || "";
+        btn.disabled = true;
+        btn.textContent = "Checking...";
+        try {
+            const resp = await fetch(`/api/integrity/check/${evidenceId}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken },
+                body: JSON.stringify({})
+            });
+            const data = await resp.json();
+            if (data.state === "PENDING" && data.task_id) {
+                for (let i = 0; i < 15; i++) {
+                    await new Promise((r) => setTimeout(r, 1000));
+                    const poll = await fetch(`/api/tasks/${data.task_id}/status`);
+                    const st = await poll.json();
+                    if (st.state === "SUCCESS" || st.state === "FAILURE") break;
+                }
+            }
+            window.location.reload();
+        } catch (_e) {
+            btn.disabled = false;
+            btn.textContent = "Run Integrity Check";
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,1459 @@
+{
+  "sample_college": {
+    "name": "PICT Engineering College",
+    "joined": true,
+    "min_group_size": 5
+  },
+  "demo_accounts": {
+    "recruiter_email": "recruiter_demo@skillproof.dev",
+    "college_admin_email": "admin_demo@pict.edu",
+    "default_password": "DemoPassword123!"
+  },
+  "students": [
+    {
+      "email": "indie_demo@skillproof.dev",
+      "username": "indie_builder",
+      "account_type": "independent",
+      "college_name": null,
+      "location": "Pune, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Python",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "SQL",
+          "status": "tested",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Flask",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "genuine_01@pict.edu",
+      "username": "pict_dev_01",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Flask",
+          "status": "evidence_backed",
+          "difficulty": "medium"
+        },
+        {
+          "name": "SQL",
+          "status": "tested",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "email": "genuine_02@pict.edu",
+      "username": "pict_dev_02",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Linux",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Unit Testing",
+          "status": "tested",
+          "difficulty": "easy"
+        },
+        {
+          "name": "PostgreSQL",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_03@pict.edu",
+      "username": "pict_dev_03",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Unit Testing",
+          "status": "tested",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Statistics",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Pandas",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "email": "genuine_04@pict.edu",
+      "username": null,
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "PostgreSQL",
+          "status": "tested",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Docker",
+          "status": "tested",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_05@pict.edu",
+      "username": "pict_dev_05",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Pandas",
+          "status": "evidence_backed",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Python",
+          "status": "fully_verified",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "genuine_06@pict.edu",
+      "username": "pict_dev_06",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Docker",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Python",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Flask",
+          "status": "fully_verified",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_07@pict.edu",
+      "username": "pict_dev_07",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Machine Learning",
+          "status": "fully_verified",
+          "difficulty": "hard"
+        },
+        {
+          "name": "PostgreSQL",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Python",
+          "status": "fully_verified",
+          "difficulty": "hard"
+        },
+        {
+          "name": "REST APIs",
+          "status": "fully_verified",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_08@pict.edu",
+      "username": null,
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Linux",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Git",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "REST APIs",
+          "status": "tested",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_09@pict.edu",
+      "username": "pict_dev_09",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Docker",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Git",
+          "status": "evidence_backed",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "genuine_10@pict.edu",
+      "username": "pict_dev_10",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "REST APIs",
+          "status": "fully_verified",
+          "difficulty": "medium"
+        },
+        {
+          "name": "SQL",
+          "status": "tested",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Docker",
+          "status": "fully_verified",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Unit Testing",
+          "status": "fully_verified",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "genuine_11@pict.edu",
+      "username": "pict_dev_11",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "PostgreSQL",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Statistics",
+          "status": "fully_verified",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_12@pict.edu",
+      "username": null,
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Git",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Flask",
+          "status": "fully_verified",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "email": "genuine_13@pict.edu",
+      "username": "pict_dev_13",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Docker",
+          "status": "evidence_backed",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Pandas",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Git",
+          "status": "tested",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Linux",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "email": "genuine_14@pict.edu",
+      "username": "pict_dev_14",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Flask",
+          "status": "fully_verified",
+          "difficulty": "medium"
+        },
+        {
+          "name": "PostgreSQL",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_15@pict.edu",
+      "username": "pict_dev_15",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Python",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "SQL",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Machine Learning",
+          "status": "tested",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "email": "genuine_16@pict.edu",
+      "username": null,
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Python",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Linux",
+          "status": "fully_verified",
+          "difficulty": "hard"
+        },
+        {
+          "name": "REST APIs",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "email": "genuine_17@pict.edu",
+      "username": "pict_dev_17",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Flask",
+          "status": "fully_verified",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Docker",
+          "status": "evidence_backed",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Python",
+          "status": "tested",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_18@pict.edu",
+      "username": "pict_dev_18",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Pandas",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "REST APIs",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "SQL",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Unit Testing",
+          "status": "tested",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_19@pict.edu",
+      "username": "pict_dev_19",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Linux",
+          "status": "fully_verified",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Flask",
+          "status": "evidence_backed",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Pandas",
+          "status": "tested",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_20@pict.edu",
+      "username": null,
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Linux",
+          "status": "fully_verified",
+          "difficulty": "medium"
+        },
+        {
+          "name": "SQL",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Pandas",
+          "status": "fully_verified",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "email": "genuine_21@pict.edu",
+      "username": "pict_dev_21",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Git",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Python",
+          "status": "fully_verified",
+          "difficulty": "hard"
+        },
+        {
+          "name": "PostgreSQL",
+          "status": "fully_verified",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_22@pict.edu",
+      "username": "pict_dev_22",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Flask",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "REST APIs",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Python",
+          "status": "fully_verified",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_23@pict.edu",
+      "username": "pict_dev_23",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "PostgreSQL",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Linux",
+          "status": "fully_verified",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "genuine_24@pict.edu",
+      "username": null,
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Machine Learning",
+          "status": "tested",
+          "difficulty": "medium"
+        },
+        {
+          "name": "PostgreSQL",
+          "status": "fully_verified",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "email": "genuine_25@pict.edu",
+      "username": "pict_dev_25",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "PostgreSQL",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Flask",
+          "status": "fully_verified",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "email": "genuine_26@pict.edu",
+      "username": "pict_dev_26",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Linux",
+          "status": "tested",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Statistics",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_27@pict.edu",
+      "username": "pict_dev_27",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "SQL",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Machine Learning",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_28@pict.edu",
+      "username": null,
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Pandas",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Linux",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Unit Testing",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Docker",
+          "status": "fully_verified",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "genuine_29@pict.edu",
+      "username": "pict_dev_29",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "REST APIs",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Statistics",
+          "status": "fully_verified",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Linux",
+          "status": "fully_verified",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_30@pict.edu",
+      "username": "pict_dev_30",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "PostgreSQL",
+          "status": "fully_verified",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Machine Learning",
+          "status": "evidence_backed",
+          "difficulty": "medium"
+        },
+        {
+          "name": "SQL",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_31@pict.edu",
+      "username": "pict_dev_31",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "PostgreSQL",
+          "status": "evidence_backed",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Unit Testing",
+          "status": "tested",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Statistics",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "email": "genuine_32@pict.edu",
+      "username": null,
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "REST APIs",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Linux",
+          "status": "evidence_backed",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Flask",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "genuine_33@pict.edu",
+      "username": "pict_dev_33",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Flask",
+          "status": "fully_verified",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Linux",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "genuine_34@pict.edu",
+      "username": "pict_dev_34",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Machine Learning",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        },
+        {
+          "name": "REST APIs",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_35@pict.edu",
+      "username": "pict_dev_35",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "PostgreSQL",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Statistics",
+          "status": "fully_verified",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Docker",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Flask",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_36@pict.edu",
+      "username": null,
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Flask",
+          "status": "tested",
+          "difficulty": "easy"
+        },
+        {
+          "name": "PostgreSQL",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Python",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Pandas",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "genuine_37@pict.edu",
+      "username": "pict_dev_37",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Python",
+          "status": "evidence_backed",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Docker",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Linux",
+          "status": "tested",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Pandas",
+          "status": "fully_verified",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_38@pict.edu",
+      "username": "pict_dev_38",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Unit Testing",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Machine Learning",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Python",
+          "status": "fully_verified",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "email": "genuine_39@pict.edu",
+      "username": "pict_dev_39",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Flask",
+          "status": "evidence_backed",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Pandas",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "REST APIs",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "genuine_40@pict.edu",
+      "username": null,
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Pandas",
+          "status": "fully_verified",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Statistics",
+          "status": "fully_verified",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Python",
+          "status": "tested",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Flask",
+          "status": "evidence_backed",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "genuine_41@pict.edu",
+      "username": "pict_dev_41",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": true,
+      "skills": [
+        {
+          "name": "Flask",
+          "status": "tested",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Linux",
+          "status": "evidence_backed",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "genuine_42@pict.edu",
+      "username": "pict_dev_42",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "genuine",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Linux",
+          "status": "tested",
+          "difficulty": "hard"
+        },
+        {
+          "name": "Flask",
+          "status": "evidence_backed",
+          "difficulty": "medium"
+        },
+        {
+          "name": "Statistics",
+          "status": "evidence_backed",
+          "difficulty": "easy"
+        },
+        {
+          "name": "Unit Testing",
+          "status": "tested",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "email": "copied_01@pict.edu",
+      "username": "copied_student_01",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "copied",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Flask",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "copied_02@pict.edu",
+      "username": "copied_student_02",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "copied",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "SQL",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "copied_03@pict.edu",
+      "username": "copied_student_03",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "copied",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Docker",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "copied_04@pict.edu",
+      "username": "copied_student_04",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "copied",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Python",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "copied_05@pict.edu",
+      "username": "copied_student_05",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "copied",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Flask",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "copied_06@pict.edu",
+      "username": "copied_student_06",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "copied",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "SQL",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "copied_07@pict.edu",
+      "username": "copied_student_07",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "copied",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Docker",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "copied_08@pict.edu",
+      "username": "copied_student_08",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "copied",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Python",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "copied_09@pict.edu",
+      "username": "copied_student_09",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "copied",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Flask",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "copied_10@pict.edu",
+      "username": "copied_student_10",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "copied",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "SQL",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "copied_11@pict.edu",
+      "username": "copied_student_11",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "copied",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Docker",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "copied_12@pict.edu",
+      "username": "copied_student_12",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "copied",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Python",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "ai_repo_01@pict.edu",
+      "username": "ai_style_01",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "ai_made",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Machine Learning",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "ai_repo_02@pict.edu",
+      "username": "ai_style_02",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "ai_made",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "REST APIs",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "ai_repo_03@pict.edu",
+      "username": "ai_style_03",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "ai_made",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Pandas",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "ai_repo_04@pict.edu",
+      "username": "ai_style_04",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "ai_made",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Python",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "ai_repo_05@pict.edu",
+      "username": "ai_style_05",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "ai_made",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Machine Learning",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "ai_repo_06@pict.edu",
+      "username": "ai_style_06",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "ai_made",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "REST APIs",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "ai_repo_07@pict.edu",
+      "username": "ai_style_07",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Mumbai, Maharashtra",
+      "profile_kind": "ai_made",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Pandas",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "ai_repo_08@pict.edu",
+      "username": "ai_style_08",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Pune, Maharashtra",
+      "profile_kind": "ai_made",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Python",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "ai_repo_09@pict.edu",
+      "username": "ai_style_09",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Bengaluru, Karnataka",
+      "profile_kind": "ai_made",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "Machine Learning",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "email": "ai_repo_10@pict.edu",
+      "username": "ai_style_10",
+      "account_type": "college",
+      "college_name": "PICT Engineering College",
+      "location": "Hyderabad, Telangana",
+      "profile_kind": "ai_made",
+      "leaderboard_opt_in": false,
+      "skills": [
+        {
+          "name": "REST APIs",
+          "status": "tested",
+          "difficulty": "medium"
+        }
+      ]
+    }
+  ]
+}

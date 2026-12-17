@@ -1,0 +1,923 @@
+[
+  {
+    "id": 1,
+    "title": "Data Analyst",
+    "domain": "Data",
+    "raw_text": "We are hiring a Data Analyst (Data) to join our engineering team. Analyze product funnels, build executive dashboards, and partner with product managers. Required experience includes Python, probability and statistics, git, SQL, NumPy, Data Visualization, postgres, Pandas, and data pipelines. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Data Visualization",
+      "ETL Pipelines",
+      "Git",
+      "NumPy",
+      "Pandas",
+      "PostgreSQL",
+      "Python",
+      "SQL",
+      "Statistics"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Backend Engineer",
+    "domain": "Backend",
+    "raw_text": "We are hiring a Backend Engineer (Backend) to join our engineering team. Build low-latency HTTP endpoints and background job processors. Required experience includes System Design, Git, FastAPI, SQL, rest api, Flask, django, python3, and PostgreSQL. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Django",
+      "FastAPI",
+      "Flask",
+      "Git",
+      "PostgreSQL",
+      "Python",
+      "REST APIs",
+      "SQL",
+      "System Design"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Machine Learning Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a Machine Learning Engineer (AI/ML) to join our engineering team. Collaborate with data engineers to turn prototype notebooks into reproducible services. Required experience includes docker, Pandas, python3, pytorch, Machine Learning, Statistics, and Scikit-learn. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Docker",
+      "Machine Learning",
+      "Pandas",
+      "PyTorch",
+      "Python",
+      "Scikit-learn",
+      "Statistics"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Full Stack Developer",
+    "domain": "Web",
+    "raw_text": "We are hiring a Full Stack Developer (Web) to join our engineering team. Build responsive UI workflows and maintain end-to-end test coverage. Required experience includes Git, REST APIs, Node.js, css3, reactjs, JavaScript, and nextjs. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Git",
+      "HTML & CSS",
+      "JavaScript",
+      "Next.js",
+      "Node.js",
+      "REST APIs",
+      "React"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "DevOps Engineer",
+    "domain": "DevOps",
+    "raw_text": "We are hiring a DevOps Engineer (DevOps) to join our engineering team. Maintain repeatable cloud environments and developer tooling. Required experience includes postgresql, k8s, Web Security, Docker, github actions, docker-compose, bash, aws, and git. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "AWS",
+      "CI/CD",
+      "Docker",
+      "Docker Compose",
+      "Git",
+      "Kubernetes",
+      "Linux",
+      "PostgreSQL",
+      "Web Security"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "AI Application Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a AI Application Engineer (AI/ML) to join our engineering team. Ship reliable AI features with strict latency and accuracy guardrails. Required experience includes python, pytest, fastapi, rest, and Transformers & LLMs. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "FastAPI",
+      "Python",
+      "REST APIs",
+      "Transformers & LLMs",
+      "Unit Testing"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Data Analyst",
+    "domain": "Data",
+    "raw_text": "We are hiring a Data Analyst (Data) to join our engineering team. Support weekly business reviews with reliable cohorts and retention metrics. Required experience includes data pipelines, structured query language, postgres, probability and statistics, pandas dataframes, NumPy, and Python. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "ETL Pipelines",
+      "NumPy",
+      "Pandas",
+      "PostgreSQL",
+      "Python",
+      "SQL",
+      "Statistics"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Backend Engineer",
+    "domain": "Backend",
+    "raw_text": "We are hiring a Backend Engineer (Backend) to join our engineering team. Design resilient microservices, optimize database queries, and maintain clean API contracts. Required experience includes docker, REST APIs, sql, django, redis, PostgreSQL, fastapi, and python3. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Django",
+      "Docker",
+      "FastAPI",
+      "PostgreSQL",
+      "Python",
+      "REST APIs",
+      "Redis",
+      "SQL"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Machine Learning Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a Machine Learning Engineer (AI/ML) to join our engineering team. Build structured extraction pipelines and offline evaluation benchmarks. Required experience includes pandas, python3, docker, sklearn, Statistics, transformers, and NumPy. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Docker",
+      "NumPy",
+      "Pandas",
+      "Python",
+      "Scikit-learn",
+      "Statistics",
+      "Transformers & LLMs"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Full Stack Developer",
+    "domain": "Web",
+    "raw_text": "We are hiring a Full Stack Developer (Web) to join our engineering team. Build responsive UI workflows and maintain end-to-end test coverage. Required experience includes nodejs, rest api, js, reactjs, expressjs, TypeScript, Next.js, Git, and css3. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Express.js",
+      "Git",
+      "HTML & CSS",
+      "JavaScript",
+      "Next.js",
+      "Node.js",
+      "REST APIs",
+      "React",
+      "TypeScript"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "DevOps Engineer",
+    "domain": "DevOps",
+    "raw_text": "We are hiring a DevOps Engineer (DevOps) to join our engineering team. Automate container builds, deployment pipelines, and infrastructure monitoring. Required experience includes Docker Compose, Git, redis, CI/CD, aws, and bash. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "AWS",
+      "CI/CD",
+      "Docker Compose",
+      "Git",
+      "Linux",
+      "Redis"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "AI Application Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a AI Application Engineer (AI/ML) to join our engineering team. Ship reliable AI features with strict latency and accuracy guardrails. Required experience includes vector search, Python, REST APIs, Docker, Unit Testing, Prompt Engineering, Transformers & LLMs, and PostgreSQL. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Docker",
+      "PostgreSQL",
+      "Prompt Engineering",
+      "Python",
+      "RAG Systems",
+      "REST APIs",
+      "Transformers & LLMs",
+      "Unit Testing"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Data Analyst",
+    "domain": "Data",
+    "raw_text": "We are hiring a Data Analyst (Data) to join our engineering team. Support weekly business reviews with reliable cohorts and retention metrics. Required experience includes Pandas, Statistics, NumPy, py, Git, and Data Visualization. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Data Visualization",
+      "Git",
+      "NumPy",
+      "Pandas",
+      "Python",
+      "Statistics"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Backend Engineer",
+    "domain": "Backend",
+    "raw_text": "We are hiring a Backend Engineer (Backend) to join our engineering team. Design resilient microservices, optimize database queries, and maintain clean API contracts. Required experience includes python3, django, SQL, Flask, postgres, Git, rest api, and docker. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Django",
+      "Docker",
+      "Flask",
+      "Git",
+      "PostgreSQL",
+      "Python",
+      "REST APIs",
+      "SQL"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Machine Learning Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a Machine Learning Engineer (AI/ML) to join our engineering team. Build structured extraction pipelines and offline evaluation benchmarks. Required experience includes Scikit-learn, transformers, numpy, SQL, PyTorch, pandas, Python, Docker, stats, and Machine Learning. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Docker",
+      "Machine Learning",
+      "NumPy",
+      "Pandas",
+      "PyTorch",
+      "Python",
+      "SQL",
+      "Scikit-learn",
+      "Statistics",
+      "Transformers & LLMs"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Full Stack Developer",
+    "domain": "Web",
+    "raw_text": "We are hiring a Full Stack Developer (Web) to join our engineering team. Build responsive UI workflows and maintain end-to-end test coverage. Required experience includes REST APIs, Next.js, expressjs, HTML & CSS, git, and reactjs. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Express.js",
+      "Git",
+      "HTML & CSS",
+      "Next.js",
+      "REST APIs",
+      "React"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "DevOps Engineer",
+    "domain": "DevOps",
+    "raw_text": "We are hiring a DevOps Engineer (DevOps) to join our engineering team. Maintain repeatable cloud environments and developer tooling. Required experience includes CI/CD, Docker, Docker Compose, bash, Web Security, Kubernetes, aws, and Python. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "AWS",
+      "CI/CD",
+      "Docker",
+      "Docker Compose",
+      "Kubernetes",
+      "Linux",
+      "Python",
+      "Web Security"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "AI Application Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a AI Application Engineer (AI/ML) to join our engineering team. Implement retrieval pipelines, schema-validated JSON extraction, and eval suites. Required experience includes RAG Systems, Transformers & LLMs, fastapi, python, Prompt Engineering, and PostgreSQL. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "FastAPI",
+      "PostgreSQL",
+      "Prompt Engineering",
+      "Python",
+      "RAG Systems",
+      "Transformers & LLMs"
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Data Analyst",
+    "domain": "Data",
+    "raw_text": "We are hiring a Data Analyst (Data) to join our engineering team. Turn raw operational tables into KPI reports and experiment summaries. Required experience includes etl, pandas dataframes, Statistics, sql queries, numpy, Data Visualization, py, and PostgreSQL. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Data Visualization",
+      "ETL Pipelines",
+      "NumPy",
+      "Pandas",
+      "PostgreSQL",
+      "Python",
+      "SQL",
+      "Statistics"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Backend Engineer",
+    "domain": "Backend",
+    "raw_text": "We are hiring a Backend Engineer (Backend) to join our engineering team. Build low-latency HTTP endpoints and background job processors. Required experience includes sql, restful api, Python, version control, redis, PostgreSQL, and pytest. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Git",
+      "PostgreSQL",
+      "Python",
+      "REST APIs",
+      "Redis",
+      "SQL",
+      "Unit Testing"
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Machine Learning Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a Machine Learning Engineer (AI/ML) to join our engineering team. Collaborate with data engineers to turn prototype notebooks into reproducible services. Required experience includes llms, NumPy, ml, Python, sklearn, and Docker. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Docker",
+      "Machine Learning",
+      "NumPy",
+      "Python",
+      "Scikit-learn",
+      "Transformers & LLMs"
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Full Stack Developer",
+    "domain": "Web",
+    "raw_text": "We are hiring a Full Stack Developer (Web) to join our engineering team. Build responsive UI workflows and maintain end-to-end test coverage. Required experience includes ts, REST APIs, reactjs, Git, nextjs, html5, nodejs, and js. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Git",
+      "HTML & CSS",
+      "JavaScript",
+      "Next.js",
+      "Node.js",
+      "REST APIs",
+      "React",
+      "TypeScript"
+    ]
+  },
+  {
+    "id": 23,
+    "title": "DevOps Engineer",
+    "domain": "DevOps",
+    "raw_text": "We are hiring a DevOps Engineer (DevOps) to join our engineering team. Improve release reliability, zero-downtime rollouts, and cluster security. Required experience includes appsec, Docker, Git, Kubernetes, aws, github actions, and Python. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "AWS",
+      "CI/CD",
+      "Docker",
+      "Git",
+      "Kubernetes",
+      "Python",
+      "Web Security"
+    ]
+  },
+  {
+    "id": 24,
+    "title": "AI Application Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a AI Application Engineer (AI/ML) to join our engineering team. Implement retrieval pipelines, schema-validated JSON extraction, and eval suites. Required experience includes python, RAG Systems, llms, postgres, prompt engineering, pytest, fastapi, and REST APIs. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "FastAPI",
+      "PostgreSQL",
+      "Prompt Engineering",
+      "Python",
+      "RAG Systems",
+      "REST APIs",
+      "Transformers & LLMs",
+      "Unit Testing"
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Data Analyst",
+    "domain": "Data",
+    "raw_text": "We are hiring a Data Analyst (Data) to join our engineering team. Support weekly business reviews with reliable cohorts and retention metrics. Required experience includes Pandas, Python, Data Visualization, sql queries, Statistics, Git, and postgres. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Data Visualization",
+      "Git",
+      "Pandas",
+      "PostgreSQL",
+      "Python",
+      "SQL",
+      "Statistics"
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Backend Engineer",
+    "domain": "Backend",
+    "raw_text": "We are hiring a Backend Engineer (Backend) to join our engineering team. Design resilient microservices, optimize database queries, and maintain clean API contracts. Required experience includes Unit Testing, Docker, REST APIs, python3, Django, PostgreSQL, fastapi, Git, and sql. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Django",
+      "Docker",
+      "FastAPI",
+      "Git",
+      "PostgreSQL",
+      "Python",
+      "REST APIs",
+      "SQL",
+      "Unit Testing"
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Machine Learning Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a Machine Learning Engineer (AI/ML) to join our engineering team. Train, evaluate, and ship predictive ranking and classification models into production. Required experience includes ml, pgvector, numpy, nlp, Scikit-learn, PyTorch, Statistics, transformers, and python3. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Machine Learning",
+      "Natural Language Processing",
+      "NumPy",
+      "PyTorch",
+      "Python",
+      "RAG Systems",
+      "Scikit-learn",
+      "Statistics",
+      "Transformers & LLMs"
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Full Stack Developer",
+    "domain": "Web",
+    "raw_text": "We are hiring a Full Stack Developer (Web) to join our engineering team. Work closely with designers to ship fast, reliable web experiences. Required experience includes git, postgres, REST APIs, Tailwind CSS, js, and reactjs. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Git",
+      "JavaScript",
+      "PostgreSQL",
+      "REST APIs",
+      "React",
+      "Tailwind CSS"
+    ]
+  },
+  {
+    "id": 29,
+    "title": "DevOps Engineer",
+    "domain": "DevOps",
+    "raw_text": "We are hiring a DevOps Engineer (DevOps) to join our engineering team. Improve release reliability, zero-downtime rollouts, and cluster security. Required experience includes AWS, Docker Compose, python, unix, github actions, Kubernetes, and git. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "AWS",
+      "CI/CD",
+      "Docker Compose",
+      "Git",
+      "Kubernetes",
+      "Linux",
+      "Python"
+    ]
+  },
+  {
+    "id": 30,
+    "title": "AI Application Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a AI Application Engineer (AI/ML) to join our engineering team. Implement retrieval pipelines, schema-validated JSON extraction, and eval suites. Required experience includes REST APIs, docker, Prompt Engineering, Transformers & LLMs, rag, FastAPI, and Unit Testing. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Docker",
+      "FastAPI",
+      "Prompt Engineering",
+      "RAG Systems",
+      "REST APIs",
+      "Transformers & LLMs",
+      "Unit Testing"
+    ]
+  },
+  {
+    "id": 31,
+    "title": "Data Analyst",
+    "domain": "Data",
+    "raw_text": "We are hiring a Data Analyst (Data) to join our engineering team. Support weekly business reviews with reliable cohorts and retention metrics. Required experience includes pandas dataframes, PostgreSQL, git, Python, and stats. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Git",
+      "Pandas",
+      "PostgreSQL",
+      "Python",
+      "Statistics"
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Backend Engineer",
+    "domain": "Backend",
+    "raw_text": "We are hiring a Backend Engineer (Backend) to join our engineering team. Own backend services from schema design through production observability. Required experience includes Git, SQL, FastAPI, rest api, Redis, tdd, postgres, system design, and Python. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "FastAPI",
+      "Git",
+      "PostgreSQL",
+      "Python",
+      "REST APIs",
+      "Redis",
+      "SQL",
+      "System Design",
+      "Unit Testing"
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Machine Learning Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a Machine Learning Engineer (AI/ML) to join our engineering team. Build structured extraction pipelines and offline evaluation benchmarks. Required experience includes Machine Learning, PyTorch, NumPy, stats, docker, python3, Scikit-learn, nlp, pandas, and transformers. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Docker",
+      "Machine Learning",
+      "Natural Language Processing",
+      "NumPy",
+      "Pandas",
+      "PyTorch",
+      "Python",
+      "Scikit-learn",
+      "Statistics",
+      "Transformers & LLMs"
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Full Stack Developer",
+    "domain": "Web",
+    "raw_text": "We are hiring a Full Stack Developer (Web) to join our engineering team. Deliver accessible customer-facing web applications and backend integrations. Required experience includes css3, REST APIs, Next.js, nodejs, git, tailwindcss, and React. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Git",
+      "HTML & CSS",
+      "Next.js",
+      "Node.js",
+      "REST APIs",
+      "React",
+      "Tailwind CSS"
+    ]
+  },
+  {
+    "id": 35,
+    "title": "DevOps Engineer",
+    "domain": "DevOps",
+    "raw_text": "We are hiring a DevOps Engineer (DevOps) to join our engineering team. Improve release reliability, zero-downtime rollouts, and cluster security. Required experience includes Redis, bash, containers, ci/cd, s3, git, and k8s. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "AWS",
+      "CI/CD",
+      "Docker",
+      "Git",
+      "Kubernetes",
+      "Linux",
+      "Redis"
+    ]
+  },
+  {
+    "id": 36,
+    "title": "AI Application Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a AI Application Engineer (AI/ML) to join our engineering team. Ship reliable AI features with strict latency and accuracy guardrails. Required experience includes Flask, Python, PostgreSQL, FastAPI, prompt engineering, llms, REST APIs, and RAG Systems. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "FastAPI",
+      "Flask",
+      "PostgreSQL",
+      "Prompt Engineering",
+      "Python",
+      "RAG Systems",
+      "REST APIs",
+      "Transformers & LLMs"
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Data Analyst",
+    "domain": "Data",
+    "raw_text": "We are hiring a Data Analyst (Data) to join our engineering team. Turn raw operational tables into KPI reports and experiment summaries. Required experience includes py, pandas dataframes, PostgreSQL, stats, etl, git, and numpy. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "ETL Pipelines",
+      "Git",
+      "NumPy",
+      "Pandas",
+      "PostgreSQL",
+      "Python",
+      "Statistics"
+    ]
+  },
+  {
+    "id": 38,
+    "title": "Backend Engineer",
+    "domain": "Backend",
+    "raw_text": "We are hiring a Backend Engineer (Backend) to join our engineering team. Build low-latency HTTP endpoints and background job processors. Required experience includes SQL, version control, PostgreSQL, rest api, Redis, Python, and fastapi. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "FastAPI",
+      "Git",
+      "PostgreSQL",
+      "Python",
+      "REST APIs",
+      "Redis",
+      "SQL"
+    ]
+  },
+  {
+    "id": 39,
+    "title": "Machine Learning Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a Machine Learning Engineer (AI/ML) to join our engineering team. Build structured extraction pipelines and offline evaluation benchmarks. Required experience includes neural networks, Python, stats, NumPy, RAG Systems, Machine Learning, and Pandas. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Deep Learning",
+      "Machine Learning",
+      "NumPy",
+      "Pandas",
+      "Python",
+      "RAG Systems",
+      "Statistics"
+    ]
+  },
+  {
+    "id": 40,
+    "title": "Full Stack Developer",
+    "domain": "Web",
+    "raw_text": "We are hiring a Full Stack Developer (Web) to join our engineering team. Work closely with designers to ship fast, reliable web experiences. Required experience includes React, JavaScript, css3, postgres, REST APIs, Playwright, tailwindcss, and git. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Git",
+      "HTML & CSS",
+      "JavaScript",
+      "Playwright",
+      "PostgreSQL",
+      "REST APIs",
+      "React",
+      "Tailwind CSS"
+    ]
+  },
+  {
+    "id": 41,
+    "title": "DevOps Engineer",
+    "domain": "DevOps",
+    "raw_text": "We are hiring a DevOps Engineer (DevOps) to join our engineering team. Improve release reliability, zero-downtime rollouts, and cluster security. Required experience includes bash, k8s, CI/CD, docker-compose, redis, containers, aws, and appsec. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "AWS",
+      "CI/CD",
+      "Docker",
+      "Docker Compose",
+      "Kubernetes",
+      "Linux",
+      "Redis",
+      "Web Security"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "AI Application Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a AI Application Engineer (AI/ML) to join our engineering team. Ship reliable AI features with strict latency and accuracy guardrails. Required experience includes FastAPI, Python, PostgreSQL, llm, REST APIs, Flask, and Prompt Engineering. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "FastAPI",
+      "Flask",
+      "PostgreSQL",
+      "Prompt Engineering",
+      "Python",
+      "REST APIs",
+      "Transformers & LLMs"
+    ]
+  },
+  {
+    "id": 43,
+    "title": "Data Analyst",
+    "domain": "Data",
+    "raw_text": "We are hiring a Data Analyst (Data) to join our engineering team. Analyze product funnels, build executive dashboards, and partner with product managers. Required experience includes Data Visualization, Pandas, py, NumPy, ETL Pipelines, stats, git, and postgres. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Data Visualization",
+      "ETL Pipelines",
+      "Git",
+      "NumPy",
+      "Pandas",
+      "PostgreSQL",
+      "Python",
+      "Statistics"
+    ]
+  },
+  {
+    "id": 44,
+    "title": "Backend Engineer",
+    "domain": "Backend",
+    "raw_text": "We are hiring a Backend Engineer (Backend) to join our engineering team. Own backend services from schema design through production observability. Required experience includes SQL, Git, restful api, django, redis, and PostgreSQL. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Django",
+      "Git",
+      "PostgreSQL",
+      "REST APIs",
+      "Redis",
+      "SQL"
+    ]
+  },
+  {
+    "id": 45,
+    "title": "Machine Learning Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a Machine Learning Engineer (AI/ML) to join our engineering team. Train, evaluate, and ship predictive ranking and classification models into production. Required experience includes Statistics, Docker, SQL, numpy, python3, PyTorch, Machine Learning, and Pandas. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Docker",
+      "Machine Learning",
+      "NumPy",
+      "Pandas",
+      "PyTorch",
+      "Python",
+      "SQL",
+      "Statistics"
+    ]
+  },
+  {
+    "id": 46,
+    "title": "Full Stack Developer",
+    "domain": "Web",
+    "raw_text": "We are hiring a Full Stack Developer (Web) to join our engineering team. Deliver accessible customer-facing web applications and backend integrations. Required experience includes nodejs, rest api, Git, JavaScript, Express.js, HTML & CSS, reactjs, and ts. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Express.js",
+      "Git",
+      "HTML & CSS",
+      "JavaScript",
+      "Node.js",
+      "REST APIs",
+      "React",
+      "TypeScript"
+    ]
+  },
+  {
+    "id": 47,
+    "title": "DevOps Engineer",
+    "domain": "DevOps",
+    "raw_text": "We are hiring a DevOps Engineer (DevOps) to join our engineering team. Automate container builds, deployment pipelines, and infrastructure monitoring. Required experience includes CI/CD, git, unix, AWS, redis, Web Security, Docker Compose, Docker, and Python. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "AWS",
+      "CI/CD",
+      "Docker",
+      "Docker Compose",
+      "Git",
+      "Linux",
+      "Python",
+      "Redis",
+      "Web Security"
+    ]
+  },
+  {
+    "id": 48,
+    "title": "AI Application Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a AI Application Engineer (AI/ML) to join our engineering team. Ship reliable AI features with strict latency and accuracy guardrails. Required experience includes docker, python, flask, Transformers & LLMs, REST APIs, structured outputs, pytest, and FastAPI. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Docker",
+      "FastAPI",
+      "Flask",
+      "Prompt Engineering",
+      "Python",
+      "REST APIs",
+      "Transformers & LLMs",
+      "Unit Testing"
+    ]
+  },
+  {
+    "id": 49,
+    "title": "Data Analyst",
+    "domain": "Data",
+    "raw_text": "We are hiring a Data Analyst (Data) to join our engineering team. Analyze product funnels, build executive dashboards, and partner with product managers. Required experience includes NumPy, Python, data pipelines, chart.js, Git, Pandas, and postgres. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Data Visualization",
+      "ETL Pipelines",
+      "Git",
+      "NumPy",
+      "Pandas",
+      "PostgreSQL",
+      "Python"
+    ]
+  },
+  {
+    "id": 50,
+    "title": "Backend Engineer",
+    "domain": "Backend",
+    "raw_text": "We are hiring a Backend Engineer (Backend) to join our engineering team. Build low-latency HTTP endpoints and background job processors. Required experience includes restful api, Git, Django, postgres, and Docker. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Django",
+      "Docker",
+      "Git",
+      "PostgreSQL",
+      "REST APIs"
+    ]
+  },
+  {
+    "id": 51,
+    "title": "Machine Learning Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a Machine Learning Engineer (AI/ML) to join our engineering team. Collaborate with data engineers to turn prototype notebooks into reproducible services. Required experience includes transformers, sklearn, numpy, python3, SQL, and pandas. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "NumPy",
+      "Pandas",
+      "Python",
+      "SQL",
+      "Scikit-learn",
+      "Transformers & LLMs"
+    ]
+  },
+  {
+    "id": 52,
+    "title": "Full Stack Developer",
+    "domain": "Web",
+    "raw_text": "We are hiring a Full Stack Developer (Web) to join our engineering team. Build responsive UI workflows and maintain end-to-end test coverage. Required experience includes Express.js, REST APIs, git, css3, Node.js, React, js, and postgres. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Express.js",
+      "Git",
+      "HTML & CSS",
+      "JavaScript",
+      "Node.js",
+      "PostgreSQL",
+      "REST APIs",
+      "React"
+    ]
+  },
+  {
+    "id": 53,
+    "title": "DevOps Engineer",
+    "domain": "DevOps",
+    "raw_text": "We are hiring a DevOps Engineer (DevOps) to join our engineering team. Automate container builds, deployment pipelines, and infrastructure monitoring. Required experience includes AWS, Redis, ci/cd, k8s, PostgreSQL, Git, Linux, and Docker. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "AWS",
+      "CI/CD",
+      "Docker",
+      "Git",
+      "Kubernetes",
+      "Linux",
+      "PostgreSQL",
+      "Redis"
+    ]
+  },
+  {
+    "id": 54,
+    "title": "AI Application Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a AI Application Engineer (AI/ML) to join our engineering team. Build LLM-powered explanation layers backed by deterministic business logic. Required experience includes PostgreSQL, python, Prompt Engineering, Flask, and pytest. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Flask",
+      "PostgreSQL",
+      "Prompt Engineering",
+      "Python",
+      "Unit Testing"
+    ]
+  },
+  {
+    "id": 55,
+    "title": "Data Analyst",
+    "domain": "Data",
+    "raw_text": "We are hiring a Data Analyst (Data) to join our engineering team. Turn raw operational tables into KPI reports and experiment summaries. Required experience includes pandas dataframes, git, py, probability and statistics, matplotlib, and etl. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Data Visualization",
+      "ETL Pipelines",
+      "Git",
+      "Pandas",
+      "Python",
+      "Statistics"
+    ]
+  },
+  {
+    "id": 56,
+    "title": "Backend Engineer",
+    "domain": "Backend",
+    "raw_text": "We are hiring a Backend Engineer (Backend) to join our engineering team. Build low-latency HTTP endpoints and background job processors. Required experience includes Python, PostgreSQL, csrf, Flask, FastAPI, restful api, and version control. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "FastAPI",
+      "Flask",
+      "Git",
+      "PostgreSQL",
+      "Python",
+      "REST APIs",
+      "Web Security"
+    ]
+  },
+  {
+    "id": 57,
+    "title": "Machine Learning Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a Machine Learning Engineer (AI/ML) to join our engineering team. Build structured extraction pipelines and offline evaluation benchmarks. Required experience includes neural networks, Natural Language Processing, sklearn, stats, python3, and Machine Learning. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Deep Learning",
+      "Machine Learning",
+      "Natural Language Processing",
+      "Python",
+      "Scikit-learn",
+      "Statistics"
+    ]
+  },
+  {
+    "id": 58,
+    "title": "Full Stack Developer",
+    "domain": "Web",
+    "raw_text": "We are hiring a Full Stack Developer (Web) to join our engineering team. Build responsive UI workflows and maintain end-to-end test coverage. Required experience includes tailwindcss, Playwright, git, TypeScript, JavaScript, css3, REST APIs, and Node.js. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Git",
+      "HTML & CSS",
+      "JavaScript",
+      "Node.js",
+      "Playwright",
+      "REST APIs",
+      "Tailwind CSS",
+      "TypeScript"
+    ]
+  },
+  {
+    "id": 59,
+    "title": "DevOps Engineer",
+    "domain": "DevOps",
+    "raw_text": "We are hiring a DevOps Engineer (DevOps) to join our engineering team. Automate container builds, deployment pipelines, and infrastructure monitoring. Required experience includes s3, bash, docker-compose, Redis, Python, Docker, Git, and CI/CD. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "AWS",
+      "CI/CD",
+      "Docker",
+      "Docker Compose",
+      "Git",
+      "Linux",
+      "Python",
+      "Redis"
+    ]
+  },
+  {
+    "id": 60,
+    "title": "AI Application Engineer",
+    "domain": "AI/ML",
+    "raw_text": "We are hiring a AI Application Engineer (AI/ML) to join our engineering team. Build LLM-powered explanation layers backed by deterministic business logic. Required experience includes Unit Testing, rest, Python, Prompt Engineering, llm, and flask. Strong communication and ownership mindset preferred.",
+    "expected_skills": [
+      "Flask",
+      "Prompt Engineering",
+      "Python",
+      "REST APIs",
+      "Transformers & LLMs",
+      "Unit Testing"
+    ]
+  }
+]

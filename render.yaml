@@ -1,0 +1,65 @@
+services:
+  - type: web
+    name: skillproof-web
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_APP
+        value: wsgi.py
+      - key: BEHIND_PROXY
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PASSPORT_SIGNING_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: skillproof-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: skillproof-redis
+          type: redis
+          property: connectionString
+
+  - type: worker
+    name: skillproof-worker
+    runtime: docker
+    plan: starter
+    dockerCommand: celery -A celery_worker.celery worker --loglevel=info
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_APP
+        value: wsgi.py
+      - key: SECRET_KEY
+        fromService:
+          name: skillproof-web
+          type: web
+          envVarKey: SECRET_KEY
+      - key: PASSPORT_SIGNING_KEY
+        fromService:
+          name: skillproof-web
+          type: web
+          envVarKey: PASSPORT_SIGNING_KEY
+      - key: DATABASE_URL
+        fromDatabase:
+          name: skillproof-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: skillproof-redis
+          type: redis
+          property: connectionString
+
+  - type: redis
+    name: skillproof-redis
+    plan: starter
+    ipAllowList: []
+
+databases:
+  - name: skillproof-db
+    plan: starter

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Invalid Passport — SkillProof{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white rounded-2xl border border-rose-200 p-8 text-center space-y-3">
+    <h1 class="text-xl font-bold text-rose-700">Invalid or Tampered Passport Token</h1>
+    <p class="text-sm text-slate-600">
+        This verification signature could not be matched to a live SkillProof passport record.
+    </p>
+    <a href="{{ url_for('index') }}" class="inline-block mt-2 text-sm text-indigo-600 hover:underline">
+        Return to SkillProof
+    </a>
+</div>
+{% endblock %}

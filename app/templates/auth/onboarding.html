@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Student Onboarding — SkillProof{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+    <h1 class="text-2xl font-bold text-slate-900 mb-1">Onboarding &amp; College Link</h1>
+    <p class="text-sm text-slate-600 mb-6">
+        Your skills, verification, and passports work independently of any college. You may optionally link a college or set a city/state location.
+    </p>
+
+    <form method="post" action="{{ url_for('auth.student_onboarding') }}" class="space-y-4">
+        {{ form.hidden_tag() }}
+
+        <div>
+            <label for="student_type" class="block text-sm font-medium text-slate-700 mb-1">{{ form.student_type.label.text }}</label>
+            {{ form.student_type(class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500") }}
+        </div>
+
+        <div>
+            <label for="college_name" class="block text-sm font-medium text-slate-700 mb-1">{{ form.college_name.label.text }}</label>
+            {{ form.college_name(class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500", placeholder="Leave blank for no college link") }}
+            <p class="mt-1 text-xs text-slate-500">Current status: {{ onboarding_status.college_verification_label }}</p>
+        </div>
+
+        <div>
+            <label for="city_or_state" class="block text-sm font-medium text-slate-700 mb-1">{{ form.city_or_state.label.text }}</label>
+            {{ form.city_or_state(class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500", placeholder="e.g., Bengaluru, Karnataka") }}
+            <p class="mt-1 text-xs text-slate-500">{{ onboarding_status.location_trust_note }}</p>
+        </div>
+
+        <div class="flex items-center gap-3 pt-2">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
+                {{ form.submit.label.text }}
+            </button>
+            <a href="{{ url_for('skills.student_dashboard') }}" class="px-4 py-2 rounded-lg border border-slate-300 text-sm text-slate-700 hover:bg-slate-50">
+                Back to Dashboard
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

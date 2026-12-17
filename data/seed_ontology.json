@@ -1,0 +1,302 @@
+[
+  {
+    "name": "Git",
+    "domain": "Programming",
+    "aliases": ["git", "version control"],
+    "prerequisites": []
+  },
+  {
+    "name": "Linux",
+    "domain": "Systems",
+    "aliases": ["linux", "unix", "bash", "shell"],
+    "prerequisites": []
+  },
+  {
+    "name": "HTTP",
+    "domain": "CS Fundamentals",
+    "aliases": ["http", "https", "networking"],
+    "prerequisites": []
+  },
+  {
+    "name": "Python",
+    "domain": "Programming",
+    "aliases": ["python", "py", "python3"],
+    "prerequisites": []
+  },
+  {
+    "name": "JavaScript",
+    "domain": "Programming",
+    "aliases": ["js", "javascript", "ecmascript"],
+    "prerequisites": []
+  },
+  {
+    "name": "TypeScript",
+    "domain": "Programming",
+    "aliases": ["ts", "typescript"],
+    "prerequisites": ["JavaScript"]
+  },
+  {
+    "name": "Java",
+    "domain": "Programming",
+    "aliases": ["java", "jdk"],
+    "prerequisites": []
+  },
+  {
+    "name": "C++",
+    "domain": "Programming",
+    "aliases": ["cpp", "c++"],
+    "prerequisites": []
+  },
+  {
+    "name": "Go",
+    "domain": "Programming",
+    "aliases": ["golang", "go"],
+    "prerequisites": ["Linux"]
+  },
+  {
+    "name": "Data Structures",
+    "domain": "CS Fundamentals",
+    "aliases": ["dsa", "data structures"],
+    "prerequisites": ["Python"]
+  },
+  {
+    "name": "Algorithms",
+    "domain": "CS Fundamentals",
+    "aliases": ["algorithms", "algo"],
+    "prerequisites": ["Data Structures"]
+  },
+  {
+    "name": "Object-Oriented Programming",
+    "domain": "CS Fundamentals",
+    "aliases": ["oop", "object oriented programming"],
+    "prerequisites": ["Python"]
+  },
+  {
+    "name": "HTML & CSS",
+    "domain": "Web",
+    "aliases": ["html", "css", "html5", "css3"],
+    "prerequisites": []
+  },
+  {
+    "name": "Tailwind CSS",
+    "domain": "Web",
+    "aliases": ["tailwind", "tailwindcss"],
+    "prerequisites": ["HTML & CSS"]
+  },
+  {
+    "name": "React",
+    "domain": "Web",
+    "aliases": ["reactjs", "react.js", "react"],
+    "prerequisites": ["JavaScript", "HTML & CSS"]
+  },
+  {
+    "name": "Next.js",
+    "domain": "Web",
+    "aliases": ["nextjs", "next.js"],
+    "prerequisites": ["React", "TypeScript"]
+  },
+  {
+    "name": "REST APIs",
+    "domain": "Backend",
+    "aliases": ["rest", "restful api", "rest api"],
+    "prerequisites": ["HTTP"]
+  },
+  {
+    "name": "Node.js",
+    "domain": "Backend",
+    "aliases": ["nodejs", "node.js", "node"],
+    "prerequisites": ["JavaScript"]
+  },
+  {
+    "name": "Express.js",
+    "domain": "Backend",
+    "aliases": ["express", "expressjs"],
+    "prerequisites": ["Node.js", "REST APIs"]
+  },
+  {
+    "name": "Flask",
+    "domain": "Backend",
+    "aliases": ["flask", "flask-sqlalchemy"],
+    "prerequisites": ["Python", "REST APIs"]
+  },
+  {
+    "name": "FastAPI",
+    "domain": "Backend",
+    "aliases": ["fastapi"],
+    "prerequisites": ["Python", "REST APIs"]
+  },
+  {
+    "name": "SQL",
+    "domain": "Data",
+    "aliases": ["sql", "structured query language"],
+    "prerequisites": []
+  },
+  {
+    "name": "Django",
+    "domain": "Backend",
+    "aliases": ["django", "drf"],
+    "prerequisites": ["Python", "SQL"]
+  },
+  {
+    "name": "Databases",
+    "domain": "Databases",
+    "aliases": ["rdbms", "database design", "dbms"],
+    "prerequisites": ["SQL"]
+  },
+  {
+    "name": "PostgreSQL",
+    "domain": "Databases",
+    "aliases": ["postgres", "postgresql", "pgvector"],
+    "prerequisites": ["SQL"]
+  },
+  {
+    "name": "Redis",
+    "domain": "Databases",
+    "aliases": ["redis", "in-memory cache"],
+    "prerequisites": ["Linux"]
+  },
+  {
+    "name": "MongoDB",
+    "domain": "Databases",
+    "aliases": ["mongo", "mongodb", "nosql"],
+    "prerequisites": ["Databases"]
+  },
+  {
+    "name": "System Design",
+    "domain": "CS Fundamentals",
+    "aliases": ["system design", "architecture"],
+    "prerequisites": ["Databases", "REST APIs"]
+  },
+  {
+    "name": "Statistics",
+    "domain": "Math",
+    "aliases": ["statistics", "probability", "stats"],
+    "prerequisites": []
+  },
+  {
+    "name": "Linear Algebra",
+    "domain": "Math",
+    "aliases": ["linear algebra", "matrices", "vectors"],
+    "prerequisites": []
+  },
+  {
+    "name": "Pandas",
+    "domain": "Data",
+    "aliases": ["pandas", "dataframe"],
+    "prerequisites": ["Python"]
+  },
+  {
+    "name": "NumPy",
+    "domain": "Data",
+    "aliases": ["numpy", "np"],
+    "prerequisites": ["Python"]
+  },
+  {
+    "name": "Data Visualization",
+    "domain": "Data",
+    "aliases": ["matplotlib", "seaborn", "chart.js", "data viz"],
+    "prerequisites": ["Pandas", "Statistics"]
+  },
+  {
+    "name": "ETL Pipelines",
+    "domain": "Data",
+    "aliases": ["etl", "data engineering", "data pipelines"],
+    "prerequisites": ["Python", "SQL"]
+  },
+  {
+    "name": "Machine Learning",
+    "domain": "AI/ML",
+    "aliases": ["ml", "machine learning"],
+    "prerequisites": ["Python", "Statistics"]
+  },
+  {
+    "name": "Scikit-learn",
+    "domain": "AI/ML",
+    "aliases": ["sklearn", "scikit-learn"],
+    "prerequisites": ["Machine Learning", "Pandas", "NumPy"]
+  },
+  {
+    "name": "Deep Learning",
+    "domain": "AI/ML",
+    "aliases": ["dl", "neural networks", "deep learning"],
+    "prerequisites": ["Machine Learning", "Linear Algebra"]
+  },
+  {
+    "name": "PyTorch",
+    "domain": "AI/ML",
+    "aliases": ["pytorch", "torch"],
+    "prerequisites": ["Deep Learning", "Python"]
+  },
+  {
+    "name": "Natural Language Processing",
+    "domain": "AI/ML",
+    "aliases": ["nlp", "natural language processing"],
+    "prerequisites": ["Machine Learning", "Python"]
+  },
+  {
+    "name": "Transformers & LLMs",
+    "domain": "AI/ML",
+    "aliases": ["llm", "llms", "transformers", "huggingface"],
+    "prerequisites": ["Deep Learning", "Natural Language Processing"]
+  },
+  {
+    "name": "RAG Systems",
+    "domain": "AI/ML",
+    "aliases": ["rag", "retrieval augmented generation", "vector search"],
+    "prerequisites": ["Transformers & LLMs", "PostgreSQL"]
+  },
+  {
+    "name": "Prompt Engineering",
+    "domain": "AI/ML",
+    "aliases": ["prompt engineering", "structured outputs"],
+    "prerequisites": ["Transformers & LLMs"]
+  },
+  {
+    "name": "Docker",
+    "domain": "DevOps",
+    "aliases": ["docker", "containers", "dockerfile"],
+    "prerequisites": ["Linux"]
+  },
+  {
+    "name": "Docker Compose",
+    "domain": "DevOps",
+    "aliases": ["docker-compose", "compose"],
+    "prerequisites": ["Docker"]
+  },
+  {
+    "name": "Kubernetes",
+    "domain": "DevOps",
+    "aliases": ["k8s", "kubernetes"],
+    "prerequisites": ["Docker", "Linux"]
+  },
+  {
+    "name": "CI/CD",
+    "domain": "DevOps",
+    "aliases": ["github actions", "ci/cd", "cicd"],
+    "prerequisites": ["Git", "Docker"]
+  },
+  {
+    "name": "AWS",
+    "domain": "Cloud",
+    "aliases": ["aws", "amazon web services", "ec2", "s3"],
+    "prerequisites": ["Linux", "HTTP"]
+  },
+  {
+    "name": "Unit Testing",
+    "domain": "Testing",
+    "aliases": ["pytest", "unittest", "tdd", "testing"],
+    "prerequisites": ["Python"]
+  },
+  {
+    "name": "Playwright",
+    "domain": "Testing",
+    "aliases": ["playwright", "e2e testing"],
+    "prerequisites": ["JavaScript", "HTML & CSS"]
+  },
+  {
+    "name": "Web Security",
+    "domain": "Security",
+    "aliases": ["owasp", "appsec", "authentication", "csrf"],
+    "prerequisites": ["HTTP", "REST APIs"]
+  }
+]

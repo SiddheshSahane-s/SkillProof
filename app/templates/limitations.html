@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Limitations &amp; Privacy — SkillProof{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1">Transparency &amp; Safeguards</p>
+        <h1 class="text-2xl font-bold text-slate-900 mb-2">System Limitations &amp; Privacy Policy</h1>
+        <p class="text-sm text-slate-600">
+            SkillProof is designed around zero-punishment integrity checks, deterministic scoring, and privacy-by-default.
+            The limitations below document where prototype models and automated heuristics can be imperfect.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <section class="bg-white rounded-xl border border-slate-200 p-5 space-y-2">
+            <h2 class="text-base font-semibold text-slate-900">1. Prototype &amp; Synthetic Data</h2>
+            <p class="text-sm text-slate-600">
+                The current job-description corpus (150 JDs) and synthetic student cohort (65 profiles) are prototype datasets.
+                Real student behavior, skill distributions, and employer requirements may differ from demo metrics.
+            </p>
+        </section>
+
+        <section class="bg-white rounded-xl border border-slate-200 p-5 space-y-2">
+            <h2 class="text-base font-semibold text-slate-900">2. Imperfect Integrity &amp; AI Indicators</h2>
+            <p class="text-sm text-slate-600">
+                Similarity and AI-style detectors can produce false positives. Flags are reported strictly as confidence
+                indicators, never verdicts, and never penalize students: flagged evidence is simply marked "Not accepted"
+                with retry and 3-question viva paths.
+            </p>
+        </section>
+
+        <section class="bg-white rounded-xl border border-slate-200 p-5 space-y-2">
+            <h2 class="text-base font-semibold text-slate-900">3. Proctoring Limits &amp; Short Webcam Retention</h2>
+            <p class="text-sm text-slate-600">
+                Tab-switch detection and opt-in browser face-count reduce casual cheating but cannot eliminate all external
+                assistance. Webcam checks require explicit consent, run locally in the browser, and any temporary snapshot
+                artifacts are purged under a short retention window (default 5 minutes).
+            </p>
+        </section>
+
+        <section class="bg-white rounded-xl border border-slate-200 p-5 space-y-2">
+            <h2 class="text-base font-semibold text-slate-900">4. Self-Declared Locations &amp; Cohort Privacy</h2>
+            <p class="text-sm text-slate-600">
+                Independent learners' locations are self-declared (low trust) and restricted to city/state/global leaderboards.
+                Leaderboards require explicit opt-in, college analytics show aggregates only, and both hide groups below minimum size.
+                Recruiters see no student contact details until a contact request is accepted.
+            </p>
+        </section>
+    </div>
+</div>
+{% endblock %}

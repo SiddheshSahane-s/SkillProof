@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}SkillProof — Verified Engineering Skill Intelligence{% endblock %}
+
+{% block content %}
+<section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 sm:p-12">
+    <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-3">
+            EE-02 &middot; Engineering Employability &amp; Skill-Gap Intelligence
+        </p>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-4">
+            Prove your engineering skills with evidence recruiters can trust.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 mb-6">
+            SkillProof verifies real abilities through assessments, repositories, and integrity-checked projects,
+            turning verified proof into deterministic scores, skill-gap roadmaps, and tamper-evident Skill Passports.
+        </p>
+
+        <div class="flex flex-wrap gap-3 mb-8">
+            {% if current_user.is_authenticated %}
+                {% if current_user.role == 'student' %}
+                    <a href="{{ url_for('skills.student_dashboard') }}" class="px-5 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
+                        Go to Student Dashboard
+                    </a>
+                {% elif current_user.role == 'recruiter' %}
+                    <a href="{{ url_for('recruiter.search') }}" class="px-5 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
+                        Go to Recruiter Search
+                    </a>
+                {% elif current_user.role == 'college_admin' %}
+                    <a href="{{ url_for('analytics.college_dashboard') }}" class="px-5 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
+                        Go to College Dashboard
+                    </a>
+                {% endif %}
+            {% else %}
+                <a href="{{ url_for('auth.signup') }}" class="px-5 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
+                    Create Account
+                </a>
+                <a href="{{ url_for('auth.login') }}" class="px-5 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors">
+                    Log In
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h2 class="font-semibold text-slate-900 mb-1">Verified Skills Only</h2>
+                <p class="text-slate-600">Rankings, matching, and passports rely strictly on verified evidence.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h2 class="font-semibold text-slate-900 mb-1">Deterministic Scoring</h2>
+                <p class="text-slate-600">Formulas compute scores and gaps; the AI assistant only explains them.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h2 class="font-semibold text-slate-900 mb-1">Zero Punishment</h2>
+                <p class="text-slate-600">Integrity flags mean a result is not accepted, with clear retry paths.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

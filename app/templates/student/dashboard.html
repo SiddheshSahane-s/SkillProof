@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard — SkillProof{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1">Student Workspace</p>
+            <h1 class="text-2xl font-bold text-slate-900">{{ current_user.email }}</h1>
+            <p class="text-sm text-slate-600 mt-1">
+                Account type:
+                <span class="font-medium text-slate-900">
+                    {{ "College student" if onboarding_status.account_type == "college" else "Independent learner" }}
+                </span>
+            </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <a href="{{ url_for('skills.student_skills') }}" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
+                Manage &amp; Verify Skills
+            </a>
+            <a href="{{ url_for('gap_engine.student_gaps') }}" class="px-4 py-2 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 text-sm font-medium hover:bg-indigo-100">
+                View Skill-Gap Report
+            </a>
+            <a href="{{ url_for('passport.student_passport') }}" class="px-4 py-2 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm font-medium hover:bg-emerald-100">
+                Skill Passport
+            </a>
+            <a href="{{ url_for('auth.student_onboarding') }}" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Edit Onboarding &amp; College Link
+            </a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+            <h2 class="text-sm font-semibold text-slate-900 mb-2">College Linking Status</h2>
+            {% if onboarding_status.college_name %}
+                <p class="text-base font-medium text-slate-900">{{ onboarding_status.college_name }}</p>
+                {% if onboarding_status.college_joined %}
+                    <span class="inline-block mt-2 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        Verified by college
+                    </span>
+                {% else %}
+                    <span class="inline-block mt-2 text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                        Not verified by college
+                    </span>
+                {% endif %}
+            {% else %}
+                <p class="text-sm text-slate-600">Independent learner (no college linked)</p>
+            {% endif %}
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+            <h2 class="text-sm font-semibold text-slate-900 mb-2">Location &amp; Verified Points</h2>
+            <p class="text-base font-medium text-slate-900">
+                {{ onboarding_status.location or "Not specified" }}
+            </p>
+            <p class="mt-1 text-xs text-slate-500">
+                {{ onboarding_status.location_trust_note }}
+            </p>
+            <p class="mt-3 text-sm font-semibold text-indigo-700">
+                {{ points_summary.verified_points if points_summary else 0 }} Verified Points
+                <a href="{{ url_for('leaderboard.student_leaderboard') }}" class="ml-2 text-xs font-medium underline">View Leaderboard</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <h2 class="text-lg font-semibold text-slate-900">Skill Verification Summary</h2>
+                <p class="text-xs text-slate-500">Only verified skills (Tested, Evidence-backed, or Fully verified) count toward rankings and matching.</p>
+            </div>
+            <a href="{{ url_for('skills.student_skills') }}" class="text-sm font-medium text-indigo-600 hover:underline">
+                View Status Timeline &rarr;
+            </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <p class="text-xs text-slate-500">Unverified</p>
+                <p class="text-2xl font-bold text-slate-900">{{ skill_summary.counts.unverified }}</p>
+            </div>
+            <div class="p-3 rounded-lg bg-sky-50 border border-sky-200">
+                <p class="text-xs text-sky-700">Tested</p>
+                <p class="text-2xl font-bold text-sky-900">{{ skill_summary.counts.tested }}</p>
+            </div>
+            <div class="p-3 rounded-lg bg-indigo-50 border border-indigo-200">
+                <p class="text-xs text-indigo-700">Evidence-backed</p>
+                <p class="text-2xl font-bold text-indigo-900">{{ skill_summary.counts.evidence_backed }}</p>
+            </div>
+            <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+                <p class="text-xs text-emerald-700">Fully verified</p>
+                <p class="text-2xl font-bold text-emerald-900">{{ skill_summary.counts.fully_verified }}</p>
+            </div>
+        </div>
+
+        {% if skill_summary.verified_skills %}
+            <h3 class="text-sm font-semibold text-slate-800 mb-2">Verified Skills</h3>
+            <div class="flex flex-wrap gap-2">
+                {% for skill in skill_summary.verified_skills %}
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        {{ skill.skill_name }} &middot; {{ skill.status_label }}
+                    </span>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-sm text-slate-500">
+                No verified skills yet. Add skills on your <a href="{{ url_for('skills.student_skills') }}" class="text-indigo-600 hover:underline">My Skills</a> page to begin verification.
+            </p>
+        {% endif %}
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <h2 class="text-lg font-semibold text-slate-900 mb-1">Recruiter Contact Requests</h2>
+        <p class="text-xs text-slate-500 mb-4">Your email and contact details stay hidden until you accept a request.</p>
+
+        {% if contact_requests %}
+            <ul class="divide-y divide-slate-100 text-sm">
+                {% for req in contact_requests %}
+                    <li class="py-3 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <p class="font-medium text-slate-900">Recruiter: {{ req.recruiter_email }}</p>
+                            <p class="text-xs text-slate-500 uppercase">Status: {{ req.status }}</p>
+                        </div>
+                        {% if req.status == 'pending' %}
+                            <div class="flex gap-2">
+                                <form method="post" action="{{ url_for('recruiter.api_respond_contact_request', request_id=req.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="decision" value="accepted">
+                                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700">
+                                        Accept
+                                    </button>
+                                </form>
+                                <form method="post" action="{{ url_for('recruiter.api_respond_contact_request', request_id=req.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="decision" value="declined">
+                                    <button type="submit" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                                        Decline
+                                    </button>
+                                </form>
+                            </div>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-sm text-slate-500">No recruiter contact requests yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

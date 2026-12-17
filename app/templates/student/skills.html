@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}My Skills &amp; Status Timeline — SkillProof{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h1 class="text-2xl font-bold text-slate-900 mb-1">My Skills &amp; Verification Timeline</h1>
+        <p class="text-sm text-slate-600 mb-4">
+            Every skill starts as <span class="font-medium text-slate-900">Unverified</span> and advances strictly through accepted proof:
+            Unverified &rarr; Tested &rarr; Evidence-backed &rarr; Fully verified.
+        </p>
+
+        {% if available_count > 0 %}
+            <form method="post" action="{{ url_for('skills.student_skills') }}" class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+                {{ form.hidden_tag() }}
+                <div class="flex-1">
+                    <label for="skill_id" class="block text-xs font-medium text-slate-700 mb-1">Add a Skill from Ontology</label>
+                    {{ form.skill_id(class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500") }}
+                </div>
+                <button type="submit" class="px-5 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
+                    {{ form.submit.label.text }}
+                </button>
+            </form>
+        {% else %}
+            <p class="text-sm text-emerald-700">All ontology skills have been added to your profile.</p>
+        {% endif %}
+    </div>
+
+    {% if skills_timeline %}
+        <div class="space-y-4">
+            {% for item in skills_timeline %}
+                {% set badge_styles = {
+                    'unverified': 'bg-slate-100 text-slate-700 border-slate-300',
+                    'tested': 'bg-sky-50 text-sky-800 border-sky-200',
+                    'evidence_backed': 'bg-indigo-50 text-indigo-800 border-indigo-200',
+                    'fully_verified': 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                } %}
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h2 class="text-lg font-semibold text-slate-900">{{ item.skill_name }}</h2>
+                                <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">{{ item.domain }}</span>
+                            </div>
+                            {% if item.prerequisites %}
+                                <p class="text-xs text-slate-500 mt-1">
+                                    Prerequisites:
+                                    {% for prereq in item.prerequisites %}
+                                        <span class="{% if prereq.met %}text-emerald-700 font-medium{% else %}text-slate-600{% endif %}">
+                                            {{ prereq.name }} ({{ prereq.status_label }})
+                                        </span>{% if not loop.last %}, {% endif %}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="{{ url_for('evidence.student_assessment', skill_id=item.skill_id) }}" class="text-xs font-medium px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">
+                                Take Assessment
+                            </a>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full border {{ badge_styles[item.status] }}">
+                                {{ item.status_label }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <ol class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        {% for step in item.timeline %}
+                            {% if step.state == 'completed' %}
+                                {% set step_card = 'bg-emerald-50 border-emerald-200 text-emerald-900' %}
+                                {% set step_dot = 'bg-emerald-600 text-white' %}
+                            {% elif step.state == 'current' %}
+                                {% set step_card = 'bg-indigo-50 border-indigo-300 text-indigo-950' %}
+                                {% set step_dot = 'bg-indigo-600 text-white' %}
+                            {% else %}
+                                {% set step_card = 'bg-slate-50 border-slate-200 text-slate-500' %}
+                                {% set step_dot = 'bg-slate-300 text-slate-700' %}
+                            {% endif %}
+                            <li class="p-3 rounded-xl border {{ step_card }}">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="w-5 h-5 rounded-full text-xs font-bold flex items-center justify-center {{ step_dot }}">
+                                        {{ loop.index }}
+                                    </span>
+                                    <span class="text-xs font-semibold">{{ step.label }}</span>
+                                </div>
+                                <p class="text-xs opacity-80">{{ step.requirement }}</p>
+                            </li>
+                        {% endfor %}
+                    </ol>
+
+                    {% if item.evidence_items %}
+                        <div class="pt-3 border-t border-slate-100">
+                            <p class="text-xs font-semibold text-slate-700 mb-2">Submitted Evidence</p>
+                            <ul class="space-y-1 text-xs">
+                                {% for ev in item.evidence_items %}
+                                    <li class="flex items-center justify-between text-slate-600">
+                                        <span class="uppercase font-medium text-slate-700">{{ ev.type }}</span>
+                                        <span class="{% if ev.accepted %}text-emerald-700{% else %}text-amber-700{% endif %}">
+                                            {{ ev.status_note }}
+                                        </span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+            You have not added any skills yet. Select a skill above to start your verification timeline.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

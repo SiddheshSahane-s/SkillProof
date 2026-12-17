@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}{{ assessment.skill_name }} Assessment — SkillProof{% endblock %}
+
+{% block content %}
+<div id="assessment-app"
+     data-skill-id="{{ assessment.skill_id }}"
+     data-duration-seconds="{{ assessment.duration_seconds }}"
+     class="max-w-3xl mx-auto space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Timed Skill Assessment</p>
+            <h1 class="text-2xl font-bold text-slate-900">{{ assessment.skill_name }} ({{ assessment.domain }})</h1>
+            <p class="text-xs text-slate-500 mt-1">
+                Pass score: {{ assessment.pass_score }}%. First tab switch triggers a warning; a second skips this attempt without penalty.
+            </p>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-slate-900 text-white font-mono text-lg font-semibold" id="timer-display">
+            10:00
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-slate-600 space-y-1">
+                <p>
+                    <span class="font-semibold text-slate-800">Optional Webcam Face-Count Consent (Privacy-by-Default):</span>
+                    Runs locally in your browser only after explicit consent. No raw video is uploaded, and any temporary snapshot data is purged within 5 minutes.
+                </p>
+                <label class="inline-flex items-center gap-2 text-slate-700">
+                    <input type="checkbox" id="webcam-consent-checkbox" class="rounded border-slate-300 text-indigo-600">
+                    <span>I consent to local browser face-count checking for this timed assessment.</span>
+                </label>
+                <p id="webcam-status" class="text-slate-500"></p>
+            </div>
+            <div class="flex items-center gap-3">
+                <video id="webcam-preview" autoplay muted playsinline class="hidden w-24 h-16 rounded border border-slate-300 object-cover"></video>
+                <button type="button" id="webcam-opt-in-btn" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                    Enable Optional Webcam Check
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="proctor-warning" class="hidden px-4 py-3 rounded-lg border bg-amber-50 border-amber-200 text-amber-800 text-sm" role="alert"></div>
+    <div id="assessment-result" class="hidden px-4 py-3 rounded-lg border bg-indigo-50 border-indigo-200 text-indigo-900 text-sm font-medium" role="status"></div>
+
+    <form id="assessment-form" class="space-y-6 bg-white rounded-2xl border border-slate-200 p-6">
+        <div class="space-y-5">
+            <h2 class="text-lg font-semibold text-slate-900">Multiple Choice Questions</h2>
+            {% for q in assessment.questions %}
+                <fieldset class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <legend class="text-sm font-medium text-slate-900">{{ loop.index }}. {{ q.prompt }}</legend>
+                    <div class="space-y-1.5 pt-1">
+                        {% for opt in q.options %}
+                            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                                <input type="radio" name="{{ q.id }}" value="{{ loop.index0 }}" class="text-indigo-600">
+                                <span>{{ opt }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+            {% endfor %}
+        </div>
+
+        <div class="space-y-2">
+            <h2 class="text-lg font-semibold text-slate-900">Coding Task</h2>
+            <p class="text-sm text-slate-600">{{ assessment.coding_task.prompt }}</p>
+            <textarea id="coding_answer" rows="7" class="w-full rounded-xl border border-slate-300 p-3 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">{{ assessment.coding_task.starter_code }}</textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+            <a href="{{ url_for('skills.student_skills') }}" class="text-sm text-slate-600 hover:underline">
+                &larr; Back to My Skills
+            </a>
+            <button type="submit" class="px-5 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
+                Submit Assessment
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/proctoring.js') }}"></script>
+{% endblock %}

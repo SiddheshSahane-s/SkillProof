@@ -1,0 +1,65 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-skillproof}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skillproof}
+      POSTGRES_DB: ${POSTGRES_DB:-skillproof}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-skillproof} -d ${POSTGRES_DB:-skillproof}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    command: gunicorn --bind 0.0.0.0:5000 --workers 2 wsgi:app
+    env_file:
+      - .env
+    environment:
+      FLASK_APP: wsgi.py
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-postgresql://skillproof:skillproof@db:5432/skillproof}
+      REDIS_URL: ${DOCKER_REDIS_URL:-redis://redis:6379/0}
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: .
+    command: celery -A celery_worker.celery worker --loglevel=info
+    env_file:
+      - .env
+    environment:
+      FLASK_APP: wsgi.py
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-postgresql://skillproof:skillproof@db:5432/skillproof}
+      REDIS_URL: ${DOCKER_REDIS_URL:-redis://redis:6379/0}
+    volumes:
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:

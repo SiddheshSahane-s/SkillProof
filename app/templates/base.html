@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{% block title %}SkillProof{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    {% block head %}{% endblock %}
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <nav class="bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <a href="{{ url_for('index') }}" class="text-xl font-bold tracking-tight text-indigo-600">
+                        SkillProof
+                    </a>
+                    <span class="hidden sm:inline-block text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
+                        Verified Skill Intelligence
+                    </span>
+                </div>
+                <div class="flex items-center gap-4 text-sm font-medium text-slate-600">
+                    <a href="{{ url_for('index') }}" class="hover:text-indigo-600 transition-colors">Home</a>
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.role == 'student' %}
+                            <a href="{{ url_for('skills.student_dashboard') }}" class="hover:text-indigo-600 transition-colors">Dashboard</a>
+                            <a href="{{ url_for('skills.student_skills') }}" class="hover:text-indigo-600 transition-colors">My Skills</a>
+                            <a href="{{ url_for('evidence.student_evidence') }}" class="hover:text-indigo-600 transition-colors">Evidence</a>
+                            <a href="{{ url_for('integrity.student_integrity') }}" class="hover:text-indigo-600 transition-colors">Integrity &amp; Viva</a>
+                            <a href="{{ url_for('leaderboard.student_leaderboard') }}" class="hover:text-indigo-600 transition-colors">Leaderboard</a>
+                            <a href="{{ url_for('gap_engine.student_gaps') }}" class="hover:text-indigo-600 transition-colors">Skill Gaps</a>
+                            <a href="{{ url_for('passport.student_passport') }}" class="hover:text-indigo-600 transition-colors">Passport</a>
+                            <a href="{{ url_for('auth.student_onboarding') }}" class="hover:text-indigo-600 transition-colors">Onboarding</a>
+                        {% elif current_user.role == 'recruiter' %}
+                            <a href="{{ url_for('recruiter.search') }}" class="hover:text-indigo-600 transition-colors">Recruiter Search</a>
+                        {% elif current_user.role == 'college_admin' %}
+                            <a href="{{ url_for('analytics.college_dashboard') }}" class="hover:text-indigo-600 transition-colors">College Dashboard</a>
+                        {% endif %}
+                        <span class="hidden md:inline-block text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                            {{ current_user.role }}
+                        </span>
+                        <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="text-slate-600 hover:text-rose-600 transition-colors">
+                                Log out
+                            </button>
+                        </form>
+                    {% else %}
+                        <a href="{{ url_for('auth.login') }}" class="hover:text-indigo-600 transition-colors">Log in</a>
+                        <a href="{{ url_for('auth.signup') }}" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition-colors">
+                            Sign up
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="space-y-3 mb-6">
+                    {% for category, message in messages %}
+                        {% set alert_styles = {
+                            'success': 'bg-emerald-50 border-emerald-200 text-emerald-800',
+                            'error': 'bg-rose-50 border-rose-200 text-rose-800',
+                            'danger': 'bg-rose-50 border-rose-200 text-rose-800',
+                            'warning': 'bg-amber-50 border-amber-200 text-amber-800',
+                            'info': 'bg-sky-50 border-sky-200 text-sky-800'
+                        } %}
+                        <div class="px-4 py-3 rounded-lg border text-sm {{ alert_styles.get(category, 'bg-slate-100 border-slate-300 text-slate-800') }}" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
+            <span>SkillProof</span>
+            <div class="flex items-center gap-4">
+                <span>Verified skills only &middot; Formulas compute, LLM explains</span>
+                <a href="{{ url_for('limitations') }}" class="text-indigo-600 hover:underline">Limitations &amp; Privacy</a>
+            </div>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

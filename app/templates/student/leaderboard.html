@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Points &amp; Leaderboard — SkillProof{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Points Summary -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Points &amp; Ledger</p>
+                <h1 class="text-2xl font-bold text-slate-900">
+                    {{ points_summary.verified_points }} Verified Points
+                </h1>
+                <p class="text-xs text-slate-500">
+                    Computed deterministically: base &times; difficulty &times; integrity &times; recency decay. Only verified skills count on leaderboards.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {% for cat, val in points_summary.by_category.items() %}
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <p class="text-xs uppercase font-medium text-slate-500">{{ cat }}</p>
+                    <p class="text-lg font-bold text-slate-900">
+                        {{ val }} <span class="text-xs font-normal text-slate-500">/ {{ points_summary.category_caps[cat] }}</span>
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Opt-in & Username Preferences -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <h2 class="text-lg font-semibold text-slate-900 mb-1">Leaderboard Privacy &amp; Display</h2>
+        <p class="text-xs text-slate-500 mb-4">
+            Leaderboards are opt-in only and hidden whenever the group is below the minimum size ({{ board.min_group_size }}). Independent learners appear at city/state/global levels only.
+        </p>
+
+        <form method="post" action="{{ url_for('leaderboard.student_leaderboard') }}" class="flex flex-col sm:flex-row gap-4 sm:items-end">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="flex items-center gap-2 text-sm text-slate-700 pb-2">
+                <input type="checkbox" name="leaderboard_opt_in" {% if profile and profile.leaderboard_opt_in %}checked{% endif %} class="rounded border-slate-300 text-indigo-600">
+                <span>Opt in to public leaderboards</span>
+            </label>
+            <div class="flex-1">
+                <label for="username" class="block text-xs font-medium text-slate-700 mb-1">Optional Public Username</label>
+                <input type="text" id="username" name="username" value="{{ profile.username if profile and profile.username else '' }}" placeholder="e.g., rust_wizard (optional)" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
+                Save Preferences
+            </button>
+        </form>
+    </div>
+
+    <!-- Leaderboard Filter & Table -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+        <form method="get" action="{{ url_for('leaderboard.student_leaderboard') }}" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+            <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Scope</label>
+                <select name="scope" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                    {% for s in scopes %}
+                        <option value="{{ s }}" {% if s == selected_scope %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Skill</label>
+                <select name="skill" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                    <option value="">All (Overall / Domain)</option>
+                    {% for sk in skills %}
+                        <option value="{{ sk.id }}" {% if selected_skill == (sk.id | string) or selected_skill == sk.name %}selected{% endif %}>{{ sk.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Domain</label>
+                <select name="domain" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                    <option value="">All Domains</option>
+                    {% for dom in domains %}
+                        <option value="{{ dom }}" {% if dom == selected_domain %}selected{% endif %}>{{ dom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Location Key</label>
+                <input type="text" name="location" value="{{ selected_location }}" placeholder="global or pune" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Filter
+            </button>
+        </form>
+
+        {% if board.visible %}
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-sm text-left">
+                    <thead class="text-xs uppercase text-slate-500 border-b border-slate-200">
+                        <tr>
+                            <th class="py-2 pr-4">Rank</th>
+                            <th class="py-2 pr-4">Participant</th>
+                            <th class="py-2 text-right">Verified Points</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        {% for row in board.entries %}
+                            <tr class="{% if row.is_me %}bg-indigo-50/70 font-semibold{% endif %}">
+                                <td class="py-2.5 pr-4">#{{ row.rank }}</td>
+                                <td class="py-2.5 pr-4">
+                                    {{ row.display_name }}
+                                    {% if row.is_me %}
+                                        <span class="ml-1 text-xs text-indigo-600">(You)</span>
+                                    {% endif %}
+                                </td>
+                                <td class="py-2.5 text-right">{{ row.points }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-800">
+                {{ board.reason }}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Append-only Points Ledger -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <h2 class="text-lg font-semibold text-slate-900 mb-3">Recent Points Ledger (Immutable)</h2>
+        {% if points_summary.ledger %}
+            <ul class="divide-y divide-slate-100 text-xs">
+                {% for item in points_summary.ledger %}
+                    <li class="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-slate-700">
+                            <span class="uppercase font-semibold">{{ item.category }}</span>
+                            &middot; Evidence #{{ item.evidence_id }}
+                            &middot; base {{ item.factors.base }}, diff &times;{{ item.factors.difficulty_multiplier }}, decay {{ item.factors.recency_decay }}
+                        </span>
+                        <span class="font-semibold text-emerald-700">+{{ item.points }} pts</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-sm text-slate-500">No points recorded yet. Complete an assessment or accepted submission to earn points.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

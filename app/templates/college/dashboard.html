@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}College Dashboard — SkillProof{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1">College Admin Workspace</p>
+            <h1 class="text-2xl font-bold text-slate-900">
+                Aggregate Cohort Analytics
+                {% if analytics.college %}
+                    <span class="text-base font-normal text-slate-500">&mdash; {{ analytics.college.name }}</span>
+                {% endif %}
+            </h1>
+            <p class="text-xs text-slate-500 mt-1">
+                Aggregates only for linked students; individual profiles are never exposed and metrics stay hidden below minimum group size.
+            </p>
+        </div>
+
+        {% if colleges %}
+            <form method="get" action="{{ url_for('analytics.college_dashboard') }}" class="flex items-center gap-2">
+                <select name="college_id" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                    {% for col in colleges %}
+                        <option value="{{ col.id }}" {% if analytics.college and analytics.college.id == col.id %}selected{% endif %}>
+                            {{ col.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
+                    Load
+                </button>
+            </form>
+        {% endif %}
+    </div>
+
+    {% if not analytics.visible %}
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-sm text-amber-900">
+            <p class="font-semibold mb-1">Analytics Hidden for Privacy</p>
+            <p>{{ analytics.reason }}</p>
+        </div>
+    {% else %}
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-4">
+                <p class="text-xs text-slate-500">Linked Students</p>
+                <p class="text-2xl font-bold text-slate-900">{{ analytics.kpis.linked_students }}</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4">
+                <p class="text-xs text-slate-500">Verified Skill Records</p>
+                <p class="text-2xl font-bold text-indigo-700">{{ analytics.kpis.total_verified_skills }}</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4">
+                <p class="text-xs text-slate-500">Avg Verified / Student</p>
+                <p class="text-2xl font-bold text-slate-900">{{ analytics.kpis.avg_verified_skills }}</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4">
+                <p class="text-xs text-slate-500">Avg Verified Points</p>
+                <p class="text-2xl font-bold text-emerald-700">{{ analytics.kpis.avg_verified_points }}</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                <h2 class="text-sm font-semibold text-slate-900 mb-3">Verification Status Distribution</h2>
+                <canvas id="statusChart" height="220"></canvas>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                <h2 class="text-sm font-semibold text-slate-900 mb-3">Top Verified Skills in Cohort</h2>
+                <canvas id="skillsChart" height="220"></canvas>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                <h2 class="text-sm font-semibold text-slate-900 mb-3">Average Role-Fit (%)</h2>
+                <canvas id="roleFitChart" height="220"></canvas>
+            </div>
+        </div>
+
+        <script type="application/json" id="college-charts-data">{{ analytics.charts | tojson }}</script>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if analytics.visible %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    (function () {
+        const raw = document.getElementById("college-charts-data");
+        if (!raw || typeof Chart === "undefined") return;
+        const charts = JSON.parse(raw.textContent);
+
+        new Chart(document.getElementById("statusChart"), {
+            type: "doughnut",
+            data: {
+                labels: charts.status_distribution.labels,
+                datasets: [{
+                    data: charts.status_distribution.values,
+                    backgroundColor: ["#94a3b8", "#38bdf8", "#6366f1", "#10b981"]
+                }]
+            }
+        });
+
+        new Chart(document.getElementById("skillsChart"), {
+            type: "bar",
+            data: {
+                labels: charts.top_verified_skills.labels,
+                datasets: [{
+                    label: "Verified Students",
+                    data: charts.top_verified_skills.values,
+                    backgroundColor: "#6366f1"
+                }]
+            },
+            options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+        });
+
+        new Chart(document.getElementById("roleFitChart"), {
+            type: "bar",
+            data: {
+                labels: charts.role_fit_averages.labels,
+                datasets: [{
+                    label: "Avg Role Fit %",
+                    data: charts.role_fit_averages.values,
+                    backgroundColor: "#10b981"
+                }]
+            },
+            options: { scales: { y: { beginAtZero: true, max: 100 } } }
+        });
+    })();
+</script>
+{% endif %}
+{% endblock %}
