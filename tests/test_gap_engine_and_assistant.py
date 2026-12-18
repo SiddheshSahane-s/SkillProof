@@ -130,7 +130,9 @@ class GapEngineAndAssistantTests(unittest.TestCase):
 
         page_resp = self.client.get("/student/gaps?role=ML%20Test%20Role")
         self.assertEqual(page_resp.status_code, 200)
-        self.assertIn(b"Role Fit: 16.0%", page_resp.data)
+        self.assertIn(b"16.0% Ready", page_resp.data)
+        self.assertIn(b"assistant-chat-form", page_resp.data)
+        self.assertIn(b"gapComparisonChart", page_resp.data)
 
         explain_resp = self.client.post(
             "/api/assistant/explain",

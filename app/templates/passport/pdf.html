@@ -2,42 +2,91 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>SkillProof Passport — {{ report.job_ref }}</title>
+    <title>SkillProof Passport — {{ report.candidate_label }} ({{ report.job_ref }})</title>
     <style>
-        body { font-family: sans-serif; color: #0f172a; margin: 32px; font-size: 13px; }
-        h1 { color: #3730a3; margin-bottom: 4px; font-size: 20px; }
-        h2 { margin-top: 20px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; font-size: 15px; }
-        .meta { color: #475569; margin-bottom: 16px; }
-        .card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; margin-bottom: 8px; }
-        .qr { float: right; width: 110px; height: 110px; }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { font-family: Arial, Helvetica, sans-serif; color: #0f172a; background: #f8fafc; margin: 28px; font-size: 13px; }
+        .hero { background: #1e1b4b; color: #ffffff; border-radius: 16px; padding: 24px; display: flex; justify-content: space-between; align-items: center; }
+        .pill { display: inline-block; background: #065f46; color: #d1fae5; padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: bold; letter-spacing: 0.05em; }
+        .hero h1 { color: #ffffff; margin: 8px 0 4px 0; font-size: 24px; }
+        .hero p { color: #c7d2fe; margin: 2px 0; font-size: 12px; }
+        .qr-box { background: #ffffff; padding: 8px; border-radius: 12px; }
+        .qr { width: 105px; height: 105px; display: block; }
+        .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+        .metric { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px 14px; }
+        .metric-label { font-size: 10px; font-weight: bold; color: #64748b; text-transform: uppercase; }
+        .metric-val { font-size: 20px; font-weight: bold; color: #312e81; margin-top: 4px; }
+        h2 { margin-top: 18px; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; font-size: 15px; color: #0f172a; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+        .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; }
+        .status { display: inline-block; background: #d1fae5; color: #065f46; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 999px; float: right; }
+        .gap-row { background: #fff1f2; border: 1px solid #fecdd3; border-radius: 8px; padding: 7px 12px; margin-bottom: 6px; color: #881337; font-size: 12px; }
+        .footer { margin-top: 20px; border-top: 1px solid #cbd5e1; padding-top: 8px; font-size: 11px; color: #64748b; }
     </style>
 </head>
 <body>
-    <img src="{{ qr_uri }}" class="qr" alt="QR Code">
-    <h1>SkillProof — Verified Skill Passport</h1>
-    <div class="meta">
-        <div><strong>Candidate:</strong> {{ report.candidate_label }} | <strong>Target Role:</strong> {{ report.job_ref }}</div>
-        <div><strong>Match Score:</strong> {{ report.match_score_pct }}%{% if report.verified_points is not none %} | <strong>Verified Points:</strong> {{ report.verified_points }}{% endif %}</div>
-        <div><strong>Verify Live:</strong> {{ verify_url }}</div>
+    <div class="hero">
+        <div>
+            <span class="pill">LIVE SIGNATURE VERIFIED</span>
+            <h1>{{ report.candidate_label }}</h1>
+            <p>Target Role: <strong>{{ report.job_ref }}</strong></p>
+            <p>
+                {% if report.username %}@{{ report.username }} &middot; {% endif %}
+                {% if report.college_name %}{{ report.college_name }} ({{ report.college_verification_label }}) &middot; {% endif %}
+                {% if report.location %}{{ report.location }}{% endif %}
+            </p>
+        </div>
+        <div class="qr-box">
+            <img src="{{ qr_uri }}" class="qr" alt="QR Code">
+        </div>
     </div>
 
-    <h2>Verified Skills</h2>
-    {% for sk in report.verified_skills %}
-        <div class="card">
-            <strong>{{ sk.skill_name }}</strong> ({{ sk.status_label }}) &mdash; {{ sk.points }} pts<br>
-            <small>Integrity: {{ sk.integrity_summary }}</small>
+    <div class="metrics">
+        <div class="metric">
+            <div class="metric-label">Role Match Score</div>
+            <div class="metric-val">{{ report.match_score_pct }}%</div>
         </div>
+        <div class="metric">
+            <div class="metric-label">Verified Points</div>
+            <div class="metric-val">{% if report.verified_points is not none %}{{ report.verified_points }} pts{% else %}Hidden{% endif %}</div>
+        </div>
+        <div class="metric">
+            <div class="metric-label">Verified Skills</div>
+            <div class="metric-val">{{ report.verified_skills | length }}</div>
+        </div>
+    </div>
+
+    <h2>Verified Skills for {{ report.job_ref }}</h2>
+    {% if report.verified_skills %}
+        <div class="grid">
+            {% for sk in report.job_matched_skills %}
+                <div class="card">
+                    <span class="status">{{ sk.status_label }}</span>
+                    <strong>{{ sk.skill_name }}</strong><br>
+                    <small>{{ sk.domain }}{% if report.verified_points is not none %} &middot; {{ sk.points }} pts{% endif %}{% if sk.job_demand_pct %} &middot; {{ sk.job_demand_pct }}% JDs{% endif %}</small><br>
+                    <small style="color:#475569;">{{ sk.integrity_summary }}</small>
+                </div>
+            {% endfor %}
+        </div>
+        {% if report.additional_skills %}
+            <p style="margin-top:12px; color:#475569; font-size:12px;">
+                <strong>Additional Verified Skills:</strong>
+                {% for sk in report.additional_skills %}{{ sk.skill_name }} ({{ sk.status_label }}){% if not loop.last %}, {% endif %}{% endfor %}
+            </p>
+        {% endif %}
     {% else %}
         <p>No visible verified skills.</p>
-    {% endfor %}
+    {% endif %}
 
     {% if report.gaps %}
         <h2>Remaining Role Gaps</h2>
-        <ul>
-            {% for g in report.gaps[:8] %}
-                <li>{{ g.skill_name }} — Gap {{ g.gap }} (Demand {{ g.demand_pct }}%)</li>
-            {% endfor %}
-        </ul>
+        {% for g in report.gaps[:8] %}
+            <div class="gap-row">{{ g.skill_name }} ({{ g.verified_status_label }}) &mdash; Gap {{ g.gap }} &middot; Demand {{ g.demand_pct }}%</div>
+        {% endfor %}
     {% endif %}
+
+    <div class="footer">
+        Verify live online: {{ verify_url }}
+    </div>
 </body>
 </html>

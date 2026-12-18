@@ -11,6 +11,11 @@ from app.extensions import csrf, db, init_celery, limiter, login_manager, migrat
 
 def create_app(config_class=None):
     """Create and configure the Flask application instance."""
+    if config_class is None:
+        from dotenv import load_dotenv
+
+        load_dotenv(override=False)
+
     app = Flask(__name__)
     if config_class is None and os.environ.get("FLASK_ENV") == "production":
         ProductionConfig.validate()

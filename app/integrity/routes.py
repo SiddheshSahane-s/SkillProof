@@ -91,11 +91,15 @@ def api_answer_viva(evidence_id: int):
     if error:
         abort(404)
     if result["viva_passed"]:
-        flash(f"Viva passed ({result['viva_score']}%). Evidence accepted!", "success")
+        pts = (result.get("points_award") or {}).get("points", 0)
+        flash(
+            f"Viva passed ({result['viva_score']}/100)! Evidence accepted and +{pts} points awarded.",
+            "success",
+        )
     else:
         flash(
-            f"Viva score {result['viva_score']}% did not meet pass threshold (60%). "
-            "No penalty — you can retry anytime.",
+            f"Viva score {result['viva_score']}/100 did not meet pass threshold (70/100). "
+            "No points awarded yet — you can retry the viva anytime.",
             "warning",
         )
     return redirect(url_for("skills.student_skills"))

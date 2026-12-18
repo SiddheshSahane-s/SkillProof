@@ -148,19 +148,124 @@ _DEFAULT_QUESTIONS = [
 ]
 
 
-def get_assessment_for_skill(skill_id: int) -> dict | None:
-    """Return timed MCQ + coding assessment spec for a skill."""
+def _build_skill_fallback_questions(skill: Skill) -> list[dict]:
+    """Return skill-personalized deterministic questions when offline."""
+    if skill.domain in _DOMAIN_QUESTION_TEMPLATES:
+        base = list(_DOMAIN_QUESTION_TEMPLATES[skill.domain])
+        # Personalize first question prompt with exact skill name so skills look distinct even offline
+        first = dict(base[0])
+        first["prompt"] = f"[{skill.name}] {first['prompt']}"
+        return [first, dict(base[1]), dict(base[2])]
+
+    return [
+        {
+            "id": "q1",
+            "prompt": f"When building a production module with {skill.name}, why separate business logic into services rather than keeping it inside HTTP routes?",
+            "options": [
+                "To duplicate validation in every template",
+                "To make logic unit-testable and reusable across web routes and background jobs",
+                "To bypass CSRF protection",
+                "To avoid database transactions",
+            ],
+            "answer_index": 1,
+        },
+        {
+            "id": "q2",
+            "prompt": f"Which practice best prevents regressions after refactoring {skill.name} code?",
+            "options": [
+                "Removing assertions",
+                "Automated deterministic unit tests covering edge cases",
+                "Disabling logging",
+                "Skipping input validation",
+            ],
+            "answer_index": 1,
+        },
+        {
+            "id": "q3",
+            "prompt": f"In a {skill.name} backend/service API, what HTTP status should be returned when an authenticated user lacks permission?",
+            "options": ["200 OK", "403 Forbidden", "500 Internal Server Error", "304 Not Modified"],
+            "answer_index": 1,
+        },
+    ]
+
+
+def get_assessment_for_skill(skill_id: int, *, use_llm: bool = True) -> dict | None:
+    """Return timed MCQ + coding assessment spec for a skill (uses Gemini when active)."""
+    import random
+    import uuid
+
     skill = db.session.get(Skill, skill_id)
     if skill is None:
         return None
 
-    questions = _DOMAIN_QUESTION_TEMPLATES.get(skill.domain, _DEFAULT_QUESTIONS)
+    questions = None
+    coding_prompt = (
+        f"Write a clean Python function `solve(items)` for {skill.name} ({skill.domain}) that accepts a list of "
+        "numbers and returns the count of positive numbers (greater than 0)."
+    )
+
+    if use_llm:
+        import json as _json
+        from app.llm_client import chat_completion
+
+        focus_angles = [
+            "practical debugging, runtime edge cases, and core syntax/concepts",
+            "architecture trade-offs, performance, and common pitfalls",
+            "testing, error handling, and real-world production scenarios",
+        ]
+        angle = random.choice(focus_angles)
+        nonce = uuid.uuid4().hex[:8]
+        content = chat_completion(
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "Generate 3 fresh, distinct, non-trivial multiple-choice questions specifically testing the requested technical skill. "
+                        "Vary question style and avoid repeating generic textbook trivia. "
+                        'Return strictly JSON: {"questions": [{"id": "q1", "prompt": "...", "options": ["A", "B", "C", "D"], "answer_index": 0}]}. '
+                        "Each question must have exactly 4 concise options and answer_index between 0 and 3."
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": (
+                        f"Skill: {skill.name}\nDomain: {skill.domain}\n"
+                        f"Focus area: {angle}\nAttempt nonce: {nonce}"
+                    ),
+                },
+            ],
+            temperature=0.7,
+            json_mode=True,
+        )
+        if content:
+            try:
+                parsed = _json.loads(content)
+                raw_qs = parsed.get("questions", [])
+                if isinstance(raw_qs, list) and len(raw_qs) == 3:
+                    valid_qs = []
+                    for idx, q in enumerate(raw_qs):
+                        opts = [str(o) for o in q.get("options", [])]
+                        ans = int(q.get("answer_index", 0))
+                        if len(opts) == 4 and 0 <= ans < 4 and str(q.get("prompt", "")).strip():
+                            valid_qs.append(
+                                {
+                                    "id": f"q{idx + 1}",
+                                    "prompt": str(q["prompt"]).strip(),
+                                    "options": opts,
+                                    "answer_index": ans,
+                                }
+                            )
+                    if len(valid_qs) == 3:
+                        questions = valid_qs
+            except Exception:
+                questions = None
+
+    if questions is None:
+        questions = _build_skill_fallback_questions(skill)
+
     coding_task = {
-        "prompt": (
-            f"Write a clean function `solve(items)` for {skill.name} that accepts a list of "
-            "numbers and returns the count of positive numbers (greater than 0)."
-        ),
-        "starter_code": "def solve(items):\n    # return count of positive numbers\n    return 0\n",
+        "prompt": coding_prompt,
+        "starter_code": "def solve(items):\n    # Use consistent 4-space indentation\n    return 0\n",
         "required_keywords": ["def solve", "return"],
     }
     return {
@@ -174,16 +279,54 @@ def get_assessment_for_skill(skill_id: int) -> dict | None:
     }
 
 
+def _check_indentation_issues(code: str) -> str | None:
+    """Detect mixed tabs/spaces and inconsistent indentation before execution."""
+    for lineno, line in enumerate(code.splitlines(), start=1):
+        if not line.strip():
+            continue
+        leading = line[: len(line) - len(line.lstrip(" \t"))]
+        if "\t" in leading and " " in leading:
+            return (
+                f"IndentationError on line {lineno}: mixed tabs and spaces. "
+                "Use consistent 4-space indentation."
+            )
+        if "\t" in leading:
+            return (
+                f"IndentationError on line {lineno}: tab character used for indentation. "
+                "Use 4 spaces instead of tabs."
+            )
+        if len(leading) % 4 != 0:
+            return (
+                f"IndentationError on line {lineno}: expected a multiple of 4 spaces "
+                f"(found {len(leading)} spaces)."
+            )
+    return None
+
+
 def evaluate_coding_submission(code: str) -> dict:
-    """Deterministically check syntax and required structure of a coding answer."""
-    cleaned = (code or "").strip()
-    if not cleaned:
+    """Deterministically check indentation, syntax, and test cases of a coding answer."""
+    cleaned = (code or "").strip("\r\n")
+    if not cleaned.strip():
         return {"passed": False, "score": 0.0, "reason": "No code submitted."}
+
+    indent_issue = _check_indentation_issues(cleaned)
+    if indent_issue:
+        return {"passed": False, "score": 0.0, "reason": indent_issue}
 
     try:
         tree = ast.parse(cleaned)
+    except IndentationError as exc:
+        return {
+            "passed": False,
+            "score": 0.0,
+            "reason": f"IndentationError (line {exc.lineno}): {exc.msg}. Use consistent 4-space indentation.",
+        }
     except SyntaxError as exc:
-        return {"passed": False, "score": 0.0, "reason": f"SyntaxError: {exc.msg}"}
+        return {
+            "passed": False,
+            "score": 0.0,
+            "reason": f"SyntaxError (line {exc.lineno}): {exc.msg}",
+        }
 
     func_defs = [
         node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)
@@ -320,9 +463,10 @@ def submit_assessment(
     coding_answer: str = "",
     proctoring_state: dict | None = None,
     skipped: bool = False,
+    spec_override: dict | None = None,
 ) -> dict:
     """Grade MCQ + coding tasks, apply proctoring rules, and persist Evidence."""
-    spec = get_assessment_for_skill(skill_id)
+    spec = spec_override or get_assessment_for_skill(skill_id, use_llm=False)
     if spec is None:
         raise ValueError("Skill not found.")
 
@@ -590,6 +734,134 @@ def analyze_github_commits(commits: list[dict], expected_owner: str) -> dict:
     }
 
 
+def fetch_github_repo_files(
+    repo_full_name: str,
+    token: str | None = None,
+    max_files: int = 5,
+) -> dict[str, str]:
+    """Fetch repository file tree and key source/README files via GitHub REST API."""
+    headers = {"Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    try:
+        repo_resp = requests.get(
+            f"https://api.github.com/repos/{repo_full_name}",
+            headers=headers,
+            timeout=10,
+        )
+        repo_resp.raise_for_status()
+        default_branch = repo_resp.json().get("default_branch") or "main"
+
+        tree_resp = requests.get(
+            f"https://api.github.com/repos/{repo_full_name}/git/trees/{default_branch}?recursive=1",
+            headers=headers,
+            timeout=10,
+        )
+        tree_resp.raise_for_status()
+        tree_items = [
+            item.get("path", "")
+            for item in tree_resp.json().get("tree", [])
+            if item.get("type") == "blob"
+        ]
+    except Exception:
+        return {}
+
+    priority_exts = (".py", ".js", ".ts", ".jsx", ".tsx", ".sql", ".md", ".yml", ".yaml")
+    chosen = [
+        p for p in tree_items
+        if p.lower().endswith(priority_exts) and not p.startswith(("node_modules/", ".git/", "venv/", ".venv/"))
+    ][:max_files]
+
+    files: dict[str, str] = {}
+    for path in chosen:
+        try:
+            raw_url = f"https://raw.githubusercontent.com/{repo_full_name}/{default_branch}/{path}"
+            f_resp = requests.get(raw_url, headers=headers, timeout=8)
+            if f_resp.status_code == 200 and f_resp.text:
+                files[path] = f_resp.text[:3000]
+        except Exception:
+            continue
+    return files
+
+
+def analyze_submission_with_ai(
+    *,
+    skill_name: str,
+    evidence_type: str,
+    title: str,
+    files: dict[str, str] | None = None,
+    description: str = "",
+    use_llm: bool = True,
+) -> dict:
+    """Analyze codebase structure, cleanliness, and tech structure via Gemini AI (or fallback)."""
+    import json as _json
+
+    file_names = list((files or {}).keys())
+    combined_len = sum(len(v) for v in (files or {}).values()) + len(description or "")
+
+    if use_llm and (files or description.strip()):
+        from app.llm_client import chat_completion
+
+        corpus_preview = "\n\n".join(
+            f"File: {fname}\n{content[:1000]}"
+            for fname, content in list((files or {}).items())[:4]
+        )
+        prompt_text = (
+            f"Skill: {skill_name}\nSubmission Type: {evidence_type}\nTitle: {title}\n"
+            f"Description: {description[:800]}\n"
+            f"Files ({len(file_names)}): {', '.join(file_names[:15])}\n\n{corpus_preview}"
+        )
+        content = chat_completion(
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "Evaluate the engineering submission's codebase structure, cleanliness, and technical architecture. "
+                        'Return strictly JSON: {"structure_score": 0-100, "cleanliness": "...", '
+                        '"tech_structure": "...", "difficulty": "easy"|"medium"|"hard"}.'
+                    ),
+                },
+                {"role": "user", "content": prompt_text},
+            ],
+            temperature=0.2,
+            json_mode=True,
+        )
+        if content:
+            try:
+                parsed = _json.loads(content)
+                score = float(parsed.get("structure_score", 70.0))
+                score = round(max(0.0, min(100.0, score)), 1)
+                diff = str(parsed.get("difficulty", "")).lower()
+                if diff not in ("easy", "medium", "hard"):
+                    diff = "hard" if score >= 80 else ("medium" if score >= 55 else "easy")
+                return {
+                    "structure_score": score,
+                    "cleanliness": str(parsed.get("cleanliness", "Clean modular layout.")),
+                    "tech_structure": str(parsed.get("tech_structure", f"{skill_name} implementation")),
+                    "difficulty": diff,
+                    "analyzed_by": "gemini",
+                }
+            except Exception:
+                pass
+
+    # Deterministic fallback when Gemini is unavailable
+    if len(file_names) >= 3 or combined_len >= 600:
+        score, diff = 82.0, "hard"
+    elif len(file_names) >= 1 or combined_len >= 120:
+        score, diff = 68.0, "medium"
+    else:
+        score, diff = 50.0, "easy"
+
+    return {
+        "structure_score": score,
+        "cleanliness": "Structured submission with clear separation of concerns." if score >= 65 else "Minimal submission structure.",
+        "tech_structure": f"{skill_name} ({evidence_type}) — {len(file_names) or 1} component(s) analyzed.",
+        "difficulty": diff,
+        "analyzed_by": "deterministic",
+    }
+
+
 def submit_github_evidence(
     user_id: int,
     skill_id: int,
@@ -598,9 +870,11 @@ def submit_github_evidence(
     github_login: str,
     token: str | None = None,
     commits_override: list[dict] | None = None,
+    files_override: dict[str, str] | None = None,
     viva_passed: bool = False,
+    defer_points_until_viva: bool = False,
 ) -> tuple[dict | None, str | None]:
-    """Analyze a GitHub repository's commits and ownership and persist Evidence."""
+    """Analyze a GitHub repository's commits, ownership, and codebase structure."""
     skill = db.session.get(Skill, skill_id)
     if skill is None:
         return None, "Selected skill does not exist."
@@ -619,15 +893,29 @@ def submit_github_evidence(
 
     if commits_override is not None:
         commits = commits_override
+        repo_files = files_override or {}
     else:
         try:
             commits = fetch_repo_commits(repo_clean, token=token)
         except requests.RequestException as exc:
             return None, f"Could not fetch repository commits from GitHub: {exc}"
+        repo_files = files_override if files_override is not None else fetch_github_repo_files(repo_clean, token=token)
 
     analysis = analyze_github_commits(commits, expected_owner=login_clean)
     flags = analysis["flags"]
-    accepted = len(flags) == 0
+    code_review = analyze_submission_with_ai(
+        skill_name=skill.name,
+        evidence_type="github",
+        title=repo_clean,
+        files=repo_files,
+        description=f"GitHub repository {repo_clean} by {login_clean}",
+        use_llm=(commits_override is None),
+    )
+
+    if defer_points_until_viva:
+        accepted = bool(viva_passed) and (len(flags) == 0)
+    else:
+        accepted = len(flags) == 0
 
     evidence = Evidence(
         user_id=user_id,
@@ -637,11 +925,15 @@ def submit_github_evidence(
             "repo_url": f"https://github.com/{repo_clean}",
             "repo_full_name": repo_clean,
             "github_login": login_clean,
+            "files": repo_files,
             "commit_count": analysis["commit_count"],
             "time_spread_days": analysis["time_spread_days"],
             "largest_commit_share": analysis["largest_commit_share"],
             "ownership_ratio": analysis["ownership_ratio"],
+            "codebase_review": code_review,
+            "difficulty": code_review["difficulty"],
             "viva_passed": bool(viva_passed),
+            "defer_points_until_viva": bool(defer_points_until_viva),
         },
         accepted=accepted,
     )
@@ -664,13 +956,19 @@ def submit_github_evidence(
     transition = transition_skill_status(
         user_id, skill_id, trigger_evidence=evidence, passed_viva=viva_passed
     )
-    from app.scoring.services import award_points_for_evidence
+    points_result = {"awarded": False, "points": 0.0, "reason": "Complete 3-question viva (70/100+) to unlock points."}
+    if not defer_points_until_viva or viva_passed:
+        from app.scoring.services import award_points_for_evidence
 
-    points_result = award_points_for_evidence(evidence.id)
+        points_result = award_points_for_evidence(
+            evidence.id, difficulty=code_review["difficulty"]
+        )
+
     return {
         "evidence_id": evidence.id,
         "accepted": accepted,
         "analysis": analysis,
+        "codebase_review": code_review,
         "status_transition": transition,
         "points_award": points_result,
     }, None
@@ -707,6 +1005,166 @@ def _match_text_to_skills(text: str) -> list[dict]:
     return sorted(matched.values(), key=lambda m: -m["confidence"])
 
 
+def verify_certificate_with_ai(
+    *,
+    raw_bytes: bytes,
+    ext: str,
+    skill: Skill,
+    title: str,
+    issuer: str,
+    extracted_text: str,
+    matched_skills: list[dict],
+    use_llm: bool = True,
+) -> dict:
+    """Verify whether uploaded file is a genuine certificate matching the selected skill."""
+    import base64
+    import json as _json
+    from app.skills.models import SkillAlias
+
+    alias_rows = SkillAlias.query.filter_by(skill_id=skill.id).all()
+    skill_terms = {skill.name.lower()} | {row.alias.lower() for row in alias_rows}
+    matched_ids = {m["skill_id"] for m in (matched_skills or [])}
+
+    if use_llm:
+        from app.llm_client import chat_completion
+
+        if ext in (".png", ".jpg", ".jpeg"):
+            mime = "image/png" if ext == ".png" else "image/jpeg"
+            b64 = base64.b64encode(raw_bytes).decode("ascii")
+            content = chat_completion(
+                messages=[
+                    {
+                        "role": "system",
+                        "content": (
+                            "Inspect the uploaded certificate image carefully. Determine: "
+                            "(1) whether the image is genuinely a course certificate, credential, transcript, or badge; "
+                            "(2) whether it verifies or clearly relates to the requested technical skill; and "
+                            "(3) extract the visible text (title, recipient, issuer, skills/topics). "
+                            'Return strictly JSON: {"is_certificate": bool, "matches_skill": bool, '
+                            '"extracted_text": "...", "reason": "..."}.'
+                        ),
+                    },
+                    {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": (
+                                    f"Requested Skill: {skill.name} (Domain: {skill.domain}, Aliases: {', '.join(sorted(skill_terms))})\n"
+                                    f"User-declared Title: {title}\nUser-declared Issuer: {issuer}"
+                                ),
+                            },
+                            {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}},
+                        ],
+                    },
+                ],
+                temperature=0.1,
+                json_mode=True,
+            )
+            if content:
+                try:
+                    parsed = _json.loads(content)
+                    is_cert = bool(parsed.get("is_certificate", False))
+                    matches_skill = bool(parsed.get("matches_skill", False))
+                    ocr_text = str(parsed.get("extracted_text", "") or "").strip()
+                    reason = str(parsed.get("reason", "") or "").strip()
+                    passed = is_cert and matches_skill
+                    if not passed and not reason:
+                        reason = (
+                            f"Uploaded image does not appear to be a valid certificate for {skill.name}."
+                        )
+                    return {
+                        "passed": passed,
+                        "is_certificate": is_cert,
+                        "matches_skill": matches_skill,
+                        "extracted_text": ocr_text,
+                        "reason": reason or "Verified by Gemini Vision.",
+                        "checked_by": "gemini_vision",
+                    }
+                except Exception:
+                    pass
+        elif extracted_text.strip():
+            content = chat_completion(
+                messages=[
+                    {
+                        "role": "system",
+                        "content": (
+                            "Inspect the extracted document text and verify: "
+                            "(1) whether this document looks like a genuine certificate/transcript/completion record; and "
+                            "(2) whether the document content actually certifies or teaches the requested skill. "
+                            'Return strictly JSON: {"is_certificate": bool, "matches_skill": bool, "reason": "..."}.'
+                        ),
+                    },
+                    {
+                        "role": "user",
+                        "content": (
+                            f"Requested Skill: {skill.name} (Domain: {skill.domain})\n"
+                            f"Declared Title: {title}\nDeclared Issuer: {issuer}\n"
+                            f"Document Content:\n{extracted_text[:3000]}"
+                        ),
+                    },
+                ],
+                temperature=0.1,
+                json_mode=True,
+            )
+            if content:
+                try:
+                    parsed = _json.loads(content)
+                    is_cert = bool(parsed.get("is_certificate", False))
+                    matches_skill = bool(parsed.get("matches_skill", False))
+                    reason = str(parsed.get("reason", "") or "").strip()
+                    passed = is_cert and matches_skill
+                    if not passed and not reason:
+                        reason = (
+                            f"Uploaded document content does not appear to verify {skill.name}."
+                        )
+                    return {
+                        "passed": passed,
+                        "is_certificate": is_cert,
+                        "matches_skill": matches_skill,
+                        "extracted_text": extracted_text,
+                        "reason": reason or "Verified by Gemini document check.",
+                        "checked_by": "gemini_text",
+                    }
+                except Exception:
+                    pass
+
+    # Deterministic fallback check when Gemini is unavailable or file is readable text
+    lowered_text = extracted_text.lower()
+    skill_in_text = skill.id in matched_ids or any(term in lowered_text for term in skill_terms)
+    if ext in (".txt", ".md", ".pdf") and extracted_text.strip():
+        passed = skill_in_text
+        reason = (
+            f"Document text mentions {skill.name}."
+            if passed
+            else f"Uploaded document text does not mention '{skill.name}' or related keywords."
+        )
+        return {
+            "passed": passed,
+            "is_certificate": passed,
+            "matches_skill": passed,
+            "extracted_text": extracted_text,
+            "reason": reason,
+            "checked_by": "deterministic",
+        }
+
+    # Image certificate without Gemini Vision available: require title/skill match + viva
+    lowered_title = f"{title} {issuer}".lower()
+    title_matches = any(term in lowered_title for term in skill_terms)
+    return {
+        "passed": title_matches,
+        "is_certificate": title_matches,
+        "matches_skill": title_matches,
+        "extracted_text": extracted_text,
+        "reason": (
+            f"Certificate title matches {skill.name}; confirm knowledge via viva."
+            if title_matches
+            else f"Could not verify {skill.name} from uploaded image/file."
+        ),
+        "checked_by": "deterministic",
+    }
+
+
 def submit_certificate_evidence(
     user_id: int,
     skill_id: int,
@@ -716,8 +1174,11 @@ def submit_certificate_evidence(
     issuer: str = "",
     notes: str = "",
     upload_root: Path | str | None = None,
+    defer_points_until_viva: bool = False,
+    viva_passed: bool = False,
+    strict_validation: bool = False,
 ) -> tuple[dict | None, str | None]:
-    """Validate uploaded certificate, extract metadata, match skills, and persist Evidence."""
+    """Validate uploaded certificate, check content/skill match, and persist Evidence."""
     skill = db.session.get(Skill, skill_id)
     if skill is None:
         return None, "Selected skill does not exist."
@@ -749,10 +1210,39 @@ def submit_certificate_evidence(
     combined_text = f"Required skills: {title}. Issuer: {issuer}. {notes}. {extracted_text}"
     matched_skills = _match_text_to_skills(combined_text)
 
+    cert_verification = verify_certificate_with_ai(
+        raw_bytes=raw_bytes,
+        ext=ext,
+        skill=skill,
+        title=title.strip() or safe_name,
+        issuer=issuer.strip(),
+        extracted_text=extracted_text,
+        matched_skills=matched_skills,
+        use_llm=defer_points_until_viva or strict_validation,
+    )
+    if cert_verification.get("extracted_text") and not extracted_text:
+        extracted_text = cert_verification["extracted_text"]
+        matched_skills = _match_text_to_skills(f"{combined_text}\n{extracted_text}")
+
+    if strict_validation and not cert_verification.get("passed", False):
+        saved_path.unlink(missing_ok=True)
+        return None, (
+            f"Certificate verification failed: {cert_verification.get('reason') or 'Does not verify selected skill.'}"
+        )
+
+    cert_review = analyze_submission_with_ai(
+        skill_name=skill.name,
+        evidence_type="certificate",
+        title=title.strip() or safe_name,
+        description=f"Issuer: {issuer}. Notes: {notes}. Content: {extracted_text}",
+        use_llm=defer_points_until_viva,
+    )
+
     if db.session.get(UserSkill, (user_id, skill_id)) is None:
         db.session.add(UserSkill(user_id=user_id, skill_id=skill_id, status="unverified"))
         db.session.flush()
 
+    accepted = bool(viva_passed) if defer_points_until_viva else True
     certificate_id = f"cert:{sha256_hex[:16]}"
     evidence = Evidence(
         user_id=user_id,
@@ -764,11 +1254,17 @@ def submit_certificate_evidence(
             "extension": ext,
             "size_bytes": len(raw_bytes),
             "sha256": sha256_hex,
-            "title": title.strip(),
+            "title": title.strip() or safe_name,
             "issuer": issuer.strip(),
+            "extracted_text": extracted_text[:2000],
             "matched_skills": matched_skills,
+            "certificate_verification": cert_verification,
+            "codebase_review": cert_review,
+            "difficulty": cert_review["difficulty"],
+            "viva_passed": bool(viva_passed),
+            "defer_points_until_viva": bool(defer_points_until_viva),
         },
-        accepted=True,
+        accepted=accepted,
     )
     db.session.add(evidence)
     db.session.commit()
@@ -776,15 +1272,21 @@ def submit_certificate_evidence(
     from app.skills.services import transition_skill_status
 
     transition = transition_skill_status(
-        user_id, skill_id, trigger_evidence=evidence
+        user_id, skill_id, trigger_evidence=evidence, passed_viva=viva_passed
     )
-    from app.scoring.services import award_points_for_evidence
+    points_result = {"awarded": False, "points": 0.0, "reason": "Complete 3-question viva (70/100+) to unlock points."}
+    if not defer_points_until_viva or viva_passed:
+        from app.scoring.services import award_points_for_evidence
 
-    points_result = award_points_for_evidence(evidence.id)
+        points_result = award_points_for_evidence(
+            evidence.id, difficulty=cert_review["difficulty"]
+        )
     return {
         "evidence_id": evidence.id,
-        "accepted": True,
+        "accepted": accepted,
         "matched_skills": matched_skills,
+        "certificate_verification": cert_verification,
+        "codebase_review": cert_review,
         "metadata": {
             "filename": safe_name,
             "size_bytes": len(raw_bytes),
@@ -793,6 +1295,69 @@ def submit_certificate_evidence(
         "status_transition": transition,
         "points_award": points_result,
     }, None
+
+
+_ALLOWED_CODE_EXTENSIONS = {
+    ".py", ".js", ".ts", ".tsx", ".jsx", ".html", ".css", ".scss",
+    ".java", ".cpp", ".cc", ".c", ".h", ".go", ".rs", ".rb", ".php",
+    ".sql", ".json", ".yaml", ".yml", ".toml", ".md", ".txt", ".sh",
+}
+
+
+def extract_uploaded_project_files(file_storages: list) -> dict[str, str]:
+    """Read uploaded source files or .zip archives into {relative_path: code_text}."""
+    import io as _io
+    import zipfile
+
+    files: dict[str, str] = {}
+    total_bytes = 0
+    max_files = 12
+
+    for storage in file_storages or []:
+        filename = getattr(storage, "filename", "") or ""
+        if not filename:
+            continue
+        safe_name = secure_filename(filename)
+        if not safe_name:
+            continue
+        ext = Path(safe_name).suffix.lower()
+        raw = storage.read()
+        if not raw:
+            continue
+        total_bytes += len(raw)
+        if total_bytes > MAX_CERT_BYTES:
+            break
+
+        if ext == ".zip":
+            try:
+                with zipfile.ZipFile(_io.BytesIO(raw)) as zf:
+                    for info in zf.infolist():
+                        if info.is_dir() or len(files) >= max_files:
+                            continue
+                        member_name = info.filename.lstrip("/\\")
+                        if ".." in member_name or any(
+                            skip in member_name.lower()
+                            for skip in ("node_modules/", ".git/", "__pycache__/", "venv/", ".venv/")
+                        ):
+                            continue
+                        if Path(member_name).suffix.lower() not in _ALLOWED_CODE_EXTENSIONS:
+                            continue
+                        if info.file_size > 250_000:
+                            continue
+                        data = zf.read(info)
+                        text = data.decode("utf-8", errors="ignore").strip()
+                        if text:
+                            files[member_name] = text[:4000]
+            except Exception:
+                continue
+        elif ext in _ALLOWED_CODE_EXTENSIONS:
+            if len(files) >= max_files:
+                continue
+            text = raw.decode("utf-8", errors="ignore").strip()
+            if text:
+                files[safe_name] = text[:4000]
+
+    return files
 
 
 def _is_valid_http_url(url: str) -> bool:
@@ -809,9 +1374,11 @@ def submit_project_evidence(
     title: str,
     description: str,
     project_url: str = "",
+    project_files: dict[str, str] | None = None,
     viva_passed: bool = False,
+    defer_points_until_viva: bool = False,
 ) -> tuple[dict | None, str | None]:
-    """Validate a manual project submission, match skills, and persist Evidence."""
+    """Validate a manual project submission, analyze uploaded files/structure, and persist Evidence."""
     skill = db.session.get(Skill, skill_id)
     if skill is None:
         return None, "Selected skill does not exist."
@@ -819,20 +1386,33 @@ def submit_project_evidence(
     clean_title = (title or "").strip()
     clean_desc = (description or "").strip()
     clean_url = (project_url or "").strip()
+    uploaded_files = {str(k): str(v) for k, v in (project_files or {}).items() if str(v).strip()}
 
     if len(clean_title) < 3:
         return None, "Project title must be at least 3 characters."
-    if len(clean_desc) < 20:
-        return None, "Project description must be at least 20 characters."
+    if len(clean_desc) < 20 and not uploaded_files:
+        return None, "Provide at least a 20-character description or upload source files."
     if not _is_valid_http_url(clean_url):
         return None, "Project URL must start with http:// or https://."
 
-    matched_skills = _match_text_to_skills(f"Required skills: {clean_title}. {clean_desc}")
+    combined_text = f"Required skills: {clean_title}. {clean_desc}\n" + "\n".join(
+        f"{name}: {code[:600]}" for name, code in list(uploaded_files.items())[:5]
+    )
+    matched_skills = _match_text_to_skills(combined_text)
+    proj_review = analyze_submission_with_ai(
+        skill_name=skill.name,
+        evidence_type="project",
+        title=clean_title,
+        files=uploaded_files or None,
+        description=clean_desc,
+        use_llm=defer_points_until_viva,
+    )
 
     if db.session.get(UserSkill, (user_id, skill_id)) is None:
         db.session.add(UserSkill(user_id=user_id, skill_id=skill_id, status="unverified"))
         db.session.flush()
 
+    accepted = bool(viva_passed) if defer_points_until_viva else True
     evidence = Evidence(
         user_id=user_id,
         skill_id=skill_id,
@@ -841,10 +1421,14 @@ def submit_project_evidence(
             "title": clean_title,
             "description": clean_desc,
             "project_url": clean_url or f"project:{clean_title.lower()}",
+            "files": uploaded_files,
             "matched_skills": matched_skills,
+            "codebase_review": proj_review,
+            "difficulty": proj_review["difficulty"],
             "viva_passed": bool(viva_passed),
+            "defer_points_until_viva": bool(defer_points_until_viva),
         },
-        accepted=True,
+        accepted=accepted,
     )
     db.session.add(evidence)
     db.session.commit()
@@ -854,13 +1438,18 @@ def submit_project_evidence(
     transition = transition_skill_status(
         user_id, skill_id, trigger_evidence=evidence, passed_viva=viva_passed
     )
-    from app.scoring.services import award_points_for_evidence
+    points_result = {"awarded": False, "points": 0.0, "reason": "Complete 3-question viva (70/100+) to unlock points."}
+    if not defer_points_until_viva or viva_passed:
+        from app.scoring.services import award_points_for_evidence
 
-    points_result = award_points_for_evidence(evidence.id)
+        points_result = award_points_for_evidence(
+            evidence.id, difficulty=proj_review["difficulty"]
+        )
     return {
         "evidence_id": evidence.id,
-        "accepted": True,
+        "accepted": accepted,
         "matched_skills": matched_skills,
+        "codebase_review": proj_review,
         "status_transition": transition,
         "points_award": points_result,
     }, None

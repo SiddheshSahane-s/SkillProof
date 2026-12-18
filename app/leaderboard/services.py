@@ -83,25 +83,38 @@ def _zset_revrange(key: str, limit: int = 50) -> list[tuple[str, float]]:
 
 
 def _location_keys_for_profile(profile: StudentProfile) -> dict[str, str]:
-    """Derive scope -> location_key respecting independent learner city/state rule."""
+    """Derive scope -> location_key for Maharashtra -> Pune -> Pune Areas."""
     keys: dict[str, str] = {"global": "global"}
+
+    if profile.area and profile.area.strip():
+        keys["area"] = _slugify(profile.area)
+        keys["district"] = _slugify(profile.district or "Pune")
+        keys["city"] = _slugify(profile.district or "Pune")
+        keys["state"] = _slugify(profile.state or "Maharashtra")
+
     raw = (profile.location or "").strip()
-    if not raw:
-        return keys
+    if raw:
+        parts = [p.strip() for p in raw.split(",") if p.strip()]
+        if len(parts) == 2:
+            # e.g., "Pune, Maharashtra"
+            keys.setdefault("city", _slugify(parts[0]))
+            keys.setdefault("district", _slugify(parts[0]))
+            keys.setdefault("state", _slugify(parts[1]))
+        elif len(parts) >= 3:
+            # e.g., "Kothrud, Pune, Maharashtra"
+            keys.setdefault("area", _slugify(parts[0]))
+            keys.setdefault("city", _slugify(parts[1]))
+            keys.setdefault("district", _slugify(parts[1]))
+            keys.setdefault("state", _slugify(parts[2]))
+        elif len(parts) == 1:
+            keys.setdefault("city", _slugify(parts[0]))
+            keys.setdefault("district", _slugify(parts[0]))
 
-    parts = [p.strip() for p in raw.split(",") if p.strip()]
-    if len(parts) >= 1:
-        keys["city"] = _slugify(parts[0])
-    if len(parts) >= 2:
-        keys["state"] = _slugify(parts[1])
-    if len(parts) >= 3:
-        keys["country"] = _slugify(parts[2])
+    if profile.state and profile.state.strip():
+        keys.setdefault("state", _slugify(profile.state))
+    if profile.district and profile.district.strip() and (profile.area or raw):
+        keys.setdefault("district", _slugify(profile.district))
 
-    # Independent / self-declared locations are restricted to city/state level only.
-    if profile.location_source == "verified":
-        if len(parts) >= 1:
-            keys["area"] = _slugify(parts[0])
-            keys["district"] = _slugify(parts[0])
     return keys
 
 
@@ -275,9 +288,7 @@ def query_leaderboard(
             "visible": False,
             "group_size": group_size,
             "min_group_size": threshold,
-            "reason": (
-                f"Leaderboard hidden below minimum group size ({group_size}/{threshold})."
-            ),
+            "reason": "Not enough participants in this area or category yet.",
             "entries": [],
         }
 
@@ -296,12 +307,19 @@ def query_leaderboard(
     for idx, (member, score) in enumerate(raw_entries, start=1):
         uid = int(member)
         prof = profiles.get(uid)
-        display_name = (prof.username if prof and prof.username else f"Learner #{uid}")
+        if prof and prof.full_name and prof.full_name.strip():
+            display_name = prof.full_name.strip()
+        elif prof and prof.username and prof.username.strip():
+            display_name = prof.username.strip()
+        else:
+            display_name = f"Learner #{uid}"
         entries.append(
             {
                 "rank": idx,
                 "user_id": uid,
                 "display_name": display_name,
+                "username": prof.username if prof else None,
+                "area": prof.area if prof else None,
                 "points": round(float(score), 2),
                 "is_me": viewer_user_id is not None and uid == viewer_user_id,
             }
@@ -333,16 +351,16 @@ def update_leaderboard_preferences(
     cleaned_username = username.strip() if username and username.strip() else None
     if cleaned_username:
         if len(cleaned_username) < 3:
-            return None, "Public username must be at least 3 characters."
+            return None, "Username must be at least 3 characters."
         existing = StudentProfile.query.filter(
             StudentProfile.username == cleaned_username,
             StudentProfile.user_id != user_id,
         ).first()
         if existing is not None:
-            return None, "That public username is already taken."
+            return None, "That username is already taken."
+        profile.username = cleaned_username
 
     profile.leaderboard_opt_in = bool(opt_in)
-    profile.username = cleaned_username
     db.session.commit()
     rebuild_leaderboards()
     return profile, None

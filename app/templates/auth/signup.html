@@ -6,11 +6,13 @@
 <div class="max-w-lg mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
     <h1 class="text-2xl font-bold text-slate-900 mb-1">Create your SkillProof account</h1>
     <p class="text-sm text-slate-600 mb-6">
-        Students can join independently or optionally link a college. No college approval is ever required.
+        Set up your profile and start proving your skills with verified projects and assessments.
     </p>
 
     <form method="post" action="{{ url_for('auth.signup') }}" class="space-y-4">
         {{ form.hidden_tag() }}
+        <input type="hidden" id="require_username" name="require_username" value="1">
+        <input type="hidden" id="require_college_name" name="require_college_name" value="0">
 
         <div>
             <label for="email" class="block text-sm font-medium text-slate-700 mb-1">{{ form.email.label.text }}</label>
@@ -36,31 +38,49 @@
             {% endfor %}
         </div>
 
-        <div id="student-fields" class="space-y-4 pt-2 border-t border-slate-200">
+        <div id="college-field-wrap" class="pt-3 border-t border-slate-200">
+            <label for="college_name" id="college-name-label" class="block text-sm font-medium text-slate-700 mb-1">
+                College Name (optional)
+            </label>
+            {{ form.college_name(id="college-name-input", class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500", placeholder="e.g., XYZ Engineering College") }}
+            <p id="college-name-hint" class="mt-1 text-xs text-slate-500">
+                Each College Admin profile is strictly linked to its own college workspace.
+            </p>
+        </div>
+
+        <div id="student-fields" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="full_name" class="block text-sm font-medium text-slate-700 mb-1">{{ form.full_name.label.text }}</label>
+                    {{ form.full_name(class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500", placeholder="Your full name") }}
+                </div>
+                <div>
+                    <label for="username" class="block text-sm font-medium text-slate-700 mb-1">{{ form.username.label.text }} <span class="text-rose-500">*</span></label>
+                    {{ form.username(id="username-input", class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500", placeholder="e.g., aarav_dev") }}
+                    {% for error in form.username.errors %}
+                        <p class="mt-1 text-xs text-rose-600">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            </div>
+
             <div>
                 <label for="student_type" class="block text-sm font-medium text-slate-700 mb-1">{{ form.student_type.label.text }}</label>
                 {{ form.student_type(class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500") }}
-                <p class="mt-1 text-xs text-slate-500">Choose "Independent learner" if you are learning outside a college.</p>
             </div>
 
-            <div>
-                <label for="college_name" class="block text-sm font-medium text-slate-700 mb-1">{{ form.college_name.label.text }}</label>
-                {{ form.college_name(class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500", placeholder="e.g., Pune Institute of Computer Technology") }}
-                <p class="mt-1 text-xs text-slate-500">Optional. If the college has not joined SkillProof, it will display as "Not verified by college".</p>
-            </div>
-
-            <div>
-                <label for="city_or_state" class="block text-sm font-medium text-slate-700 mb-1">{{ form.city_or_state.label.text }}</label>
-                {{ form.city_or_state(class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500", placeholder="e.g., Pune, Maharashtra") }}
-                <p class="mt-1 text-xs text-slate-500">City/state level only; self-declared locations are marked low trust.</p>
-            </div>
-
-            <div>
-                <label for="username" class="block text-sm font-medium text-slate-700 mb-1">{{ form.username.label.text }}</label>
-                {{ form.username(class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500", placeholder="Optional leaderboard handle") }}
-                {% for error in form.username.errors %}
-                    <p class="mt-1 text-xs text-rose-600">{{ error }}</p>
-                {% endfor %}
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                    <label for="state" class="block text-xs font-medium text-slate-700 mb-1">{{ form.state.label.text }}</label>
+                    {{ form.state(class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-slate-50") }}
+                </div>
+                <div>
+                    <label for="district" class="block text-xs font-medium text-slate-700 mb-1">{{ form.district.label.text }}</label>
+                    {{ form.district(class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-slate-50") }}
+                </div>
+                <div>
+                    <label for="area" class="block text-xs font-medium text-slate-700 mb-1">{{ form.area.label.text }}</label>
+                    {{ form.area(class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white") }}
+                </div>
             </div>
         </div>
 
@@ -81,11 +101,34 @@
     (function () {
         var roleSelect = document.getElementById("role-select");
         var studentFields = document.getElementById("student-fields");
-        function toggleStudentFields() {
-            studentFields.style.display = roleSelect.value === "student" ? "block" : "none";
+        var collegeWrap = document.getElementById("college-field-wrap");
+        var collegeLabel = document.getElementById("college-name-label");
+        var collegeHint = document.getElementById("college-name-hint");
+        var collegeInput = document.getElementById("college-name-input");
+        var usernameInput = document.getElementById("username-input");
+        var requireUsername = document.getElementById("require_username");
+        var requireCollege = document.getElementById("require_college_name");
+        function toggleRoleFields() {
+            var role = roleSelect.value;
+            var isStudent = role === "student";
+            var isCollege = role === "college_admin";
+            studentFields.style.display = isStudent ? "block" : "none";
+            collegeWrap.style.display = (isStudent || isCollege) ? "block" : "none";
+            if (usernameInput) usernameInput.required = isStudent;
+            if (requireUsername) requireUsername.value = isStudent ? "1" : "0";
+            if (collegeInput) collegeInput.required = isCollege;
+            if (requireCollege) requireCollege.value = isCollege ? "1" : "0";
+            if (collegeLabel) {
+                collegeLabel.innerHTML = isCollege
+                    ? 'Your College Name <span class="text-rose-500">*</span>'
+                    : 'College Name (optional)';
+            }
+            if (collegeHint) {
+                collegeHint.style.display = isCollege ? "block" : "none";
+            }
         }
-        roleSelect.addEventListener("change", toggleStudentFields);
-        toggleStudentFields();
+        roleSelect.addEventListener("change", toggleRoleFields);
+        toggleRoleFields();
     })();
 </script>
 {% endblock %}

@@ -7,8 +7,7 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
         <h1 class="text-2xl font-bold text-slate-900 mb-1">Integrity Status &amp; Viva Verification</h1>
         <p class="text-sm text-slate-600">
-            Similarity and AI-style checks are reported strictly as confidence indicators — never a verdict or punishment.
-            If a submission is marked <span class="font-medium text-slate-900">Not accepted</span>, no points are awarded, your skill status remains unchanged, and you can retry or take a 3-question viva.
+            Review AI codebase structure assessments, integrity status, and complete your 3-question viva (70/100+ required) to unlock points.
         </p>
     </div>
 
@@ -18,10 +17,20 @@
                 <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <h2 class="text-base font-semibold text-slate-900 uppercase">
-                                {{ item.type }} Evidence #{{ item.evidence_id }}
-                            </h2>
-                            <p class="text-xs text-slate-500 mt-0.5">{{ item.status_message }}</p>
+                            <div class="flex items-center gap-2">
+                                <h2 class="text-base font-semibold text-slate-900">
+                                    {{ item.display_title }}
+                                </h2>
+                                {% if item.skill_domain %}
+                                    <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">{{ item.skill_domain }}</span>
+                                {% endif %}
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                {{ item.status_message }}
+                                {% if item.viva_score is not none %}
+                                    &middot; Last Viva Score: <span class="font-semibold text-slate-700">{{ item.viva_score }}/100</span>
+                                {% endif %}
+                            </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button"
@@ -29,7 +38,7 @@
                                     class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50">
                                 Run Integrity Check
                             </button>
-                            {% if item.type in ('github', 'project') %}
+                            {% if item.type in ('github', 'project', 'certificate') %}
                                 <a href="{{ url_for('integrity.student_viva', evidence_id=item.evidence_id) }}"
                                    class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-700">
                                     {{ "Retake Viva" if item.viva_passed else "Take 3-Question Viva" }}
@@ -38,11 +47,24 @@
                             {% if not item.accepted %}
                                 <a href="{{ url_for('evidence.student_evidence') }}"
                                    class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 text-xs font-medium hover:bg-amber-100">
-                                    Retry Submission
+                                    Resubmit
                                 </a>
                             {% endif %}
                         </div>
                     </div>
+
+                    {% if item.codebase_review %}
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-semibold text-slate-900">Structure &amp; Quality Analysis</span>
+                                <span class="font-semibold text-indigo-700">
+                                    Score: {{ item.codebase_review.structure_score }}/100 &middot; Tier: {{ item.codebase_review.difficulty | upper }}
+                                </span>
+                            </div>
+                            <p>{{ item.codebase_review.cleanliness }}</p>
+                            <p class="text-slate-500">{{ item.codebase_review.tech_structure }}</p>
+                        </div>
+                    {% endif %}
 
                     {% if item.flags %}
                         <div class="space-y-2 pt-2 border-t border-slate-100">

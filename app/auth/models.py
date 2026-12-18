@@ -24,6 +24,12 @@ class User(UserMixin, db.Model):
     email = db.Column(db.String(255), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(255), nullable=False)
     role = db.Column(db.String(32), nullable=False, default="student", index=True)
+    college_id = db.Column(
+        db.Integer,
+        db.ForeignKey("colleges.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=_utcnow)
 
     __table_args__ = (
@@ -38,6 +44,11 @@ class User(UserMixin, db.Model):
         back_populates="user",
         uselist=False,
         cascade="all, delete-orphan",
+    )
+    administered_college = db.relationship(
+        "College",
+        foreign_keys=[college_id],
+        back_populates="admins",
     )
 
 
@@ -56,6 +67,11 @@ class College(db.Model):
     )
 
     students = db.relationship("StudentProfile", back_populates="college")
+    admins = db.relationship(
+        "User",
+        foreign_keys=[User.college_id],
+        back_populates="administered_college",
+    )
 
 
 class StudentProfile(db.Model):
@@ -75,10 +91,18 @@ class StudentProfile(db.Model):
         nullable=True,
         index=True,
     )
+    full_name = db.Column(db.String(120), nullable=True)
+    avatar_filename = db.Column(db.String(255), nullable=True)
+    bio = db.Column(db.Text, nullable=True)
+    state = db.Column(db.String(80), nullable=False, default="Maharashtra")
+    district = db.Column(db.String(80), nullable=False, default="Pune")
+    area = db.Column(db.String(120), nullable=True)
     location = db.Column(db.String(255), nullable=True)
     location_source = db.Column(db.String(32), nullable=False, default="self_declared")
     leaderboard_opt_in = db.Column(db.Boolean, nullable=False, default=False)
     username = db.Column(db.String(64), unique=True, nullable=True)
+    github_username = db.Column(db.String(120), nullable=True)
+    linkedin_url = db.Column(db.String(255), nullable=True)
 
     __table_args__ = (
         db.CheckConstraint(

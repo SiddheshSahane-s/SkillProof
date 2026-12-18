@@ -66,6 +66,7 @@
         <div class="space-y-2">
             <h2 class="text-lg font-semibold text-slate-900">Coding Task</h2>
             <p class="text-sm text-slate-600">{{ assessment.coding_task.prompt }}</p>
+            <p class="text-xs text-slate-500">Use consistent 4-space indentation (pressing <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200">Tab</kbd> inserts 4 spaces; indentation errors are checked automatically).</p>
             <textarea id="coding_answer" rows="7" class="w-full rounded-xl border border-slate-300 p-3 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">{{ assessment.coding_task.starter_code }}</textarea>
         </div>
 

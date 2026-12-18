@@ -25,10 +25,50 @@
         {% else %}
             <p class="text-sm text-emerald-700">All ontology skills have been added to your profile.</p>
         {% endif %}
+
+        {% if point_guide %}
+            <div class="mt-5 pt-4 border-t border-slate-100">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Points Per Verification Method</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    {% for pg in point_guide %}
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 interactive-card" data-reveal>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-semibold text-slate-900">{{ pg.method }}</span>
+                                <span class="text-xs font-bold text-indigo-600">+{{ pg.base }}–{{ pg.max_single }} pts</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1">{{ pg.summary }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
     </div>
 
     {% if skills_timeline %}
-        <div class="space-y-4">
+        <!-- Interactive Live Filter & Search Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5" id="skill-status-filters">
+                {% for status_key, label in [
+                    ('all', 'All'),
+                    ('unverified', 'Unverified'),
+                    ('tested', 'Tested'),
+                    ('evidence_backed', 'Evidence-backed'),
+                    ('fully_verified', 'Fully verified')
+                ] %}
+                    <button type="button" data-filter-status="{{ status_key }}"
+                            class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 {% if status_key == 'all' %}is-active{% endif %}">
+                        {{ label }}
+                    </button>
+                {% endfor %}
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="text" id="skill-search-input" placeholder="Search skills or domains..."
+                       class="w-full md:w-56 rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <span id="skill-visible-count" class="text-xs text-slate-500 shrink-0">{{ skills_timeline | length }} shown</span>
+            </div>
+        </div>
+
+        <div class="space-y-4" id="skills-timeline-list">
             {% for item in skills_timeline %}
                 {% set badge_styles = {
                     'unverified': 'bg-slate-100 text-slate-700 border-slate-300',
@@ -36,7 +76,23 @@
                     'evidence_backed': 'bg-indigo-50 text-indigo-800 border-indigo-200',
                     'fully_verified': 'bg-emerald-50 text-emerald-800 border-emerald-200'
                 } %}
-                <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+                {% set pct_map = {
+                    'unverified': 12,
+                    'tested': 40,
+                    'evidence_backed': 75,
+                    'fully_verified': 100
+                } %}
+                {% set bar_map = {
+                    'unverified': 'bg-slate-400',
+                    'tested': 'bg-sky-500',
+                    'evidence_backed': 'bg-indigo-600',
+                    'fully_verified': 'bg-emerald-500'
+                } %}
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 interactive-card"
+                     data-reveal
+                     data-skill-card
+                     data-status="{{ item.status }}"
+                     data-search="{{ (item.skill_name ~ ' ' ~ item.domain) | lower }}">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <div class="flex items-center gap-2">
@@ -62,6 +118,13 @@
                                 {{ item.status_label }}
                             </span>
                         </div>
+                    </div>
+
+                    <!-- Animated Verification Progress Bar -->
+                    <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                        <div class="h-full rounded-full progress-fill-animated {{ bar_map[item.status] }}"
+                             style="width: 0%"
+                             data-progress-width="{{ pct_map[item.status] }}%"></div>
                     </div>
 
                     <ol class="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -112,4 +175,39 @@
         </div>
     {% endif %}
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        const cards = Array.from(document.querySelectorAll("[data-skill-card]"));
+        const filterBtns = Array.from(document.querySelectorAll("[data-filter-status]"));
+        const searchInput = document.getElementById("skill-search-input");
+        const countEl = document.getElementById("skill-visible-count");
+        if (!cards.length) return;
+
+        let activeStatus = "all";
+        function applyFilters() {
+            const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+            let shown = 0;
+            cards.forEach((card) => {
+                const matchStatus = activeStatus === "all" || card.dataset.status === activeStatus;
+                const matchText = !q || (card.dataset.search || "").includes(q);
+                const visible = matchStatus && matchText;
+                card.classList.toggle("hidden", !visible);
+                if (visible) shown += 1;
+            });
+            if (countEl) countEl.textContent = `${shown} shown`;
+        }
+
+        filterBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                activeStatus = btn.dataset.filterStatus || "all";
+                filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+                applyFilters();
+            });
+        });
+        if (searchInput) searchInput.addEventListener("input", applyFilters);
+    })();
+</script>
 {% endblock %}

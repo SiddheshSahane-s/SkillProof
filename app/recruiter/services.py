@@ -129,10 +129,16 @@ def rank_candidates_for_requirement(
         contact_req = contact_by_student.get(student.id)
         contact_status = contact_req.status if contact_req else None
 
-        # Contact details stay strictly hidden until contact_requests.status == 'accepted'.
+        prof = profiles_by_id.get(student.id)
+        if prof and prof.full_name and prof.full_name.strip():
+            display_label = prof.full_name.strip()
+        elif prof and prof.username and prof.username.strip():
+            display_label = prof.username.strip()
+        else:
+            display_label = student.email.split("@", 1)[0]
+
         contact_details = None
         if contact_status == "accepted":
-            prof = profiles_by_id.get(student.id)
             contact_details = {
                 "email": student.email,
                 "username": prof.username if prof else None,
@@ -141,7 +147,10 @@ def rank_candidates_for_requirement(
         candidates.append(
             {
                 "student_id": student.id,
-                "anonymous_label": f"Candidate #{student.id}",
+                "anonymous_label": display_label,
+                "display_name": display_label,
+                "username": prof.username if prof else None,
+                "area": prof.area if prof else None,
                 "match_score": match_score,
                 "match_score_pct": match_score_pct,
                 "matched_count": matched_count,
@@ -256,11 +265,16 @@ def get_recruiter_sent_requests(recruiter_id: int) -> list[dict]:
     for req, student in rows:
         accepted = req.status == "accepted"
         prof = profiles.get(student.id)
+        display_label = (
+            prof.full_name.strip()
+            if prof and prof.full_name and prof.full_name.strip()
+            else (prof.username if prof and prof.username else student.email.split("@", 1)[0])
+        )
         items.append(
             {
                 "id": req.id,
                 "student_id": student.id,
-                "candidate_label": f"Candidate #{student.id}",
+                "candidate_label": display_label,
                 "status": req.status,
                 "contact_details": (
                     {

@@ -153,14 +153,14 @@ class RecruiterAndCollegeTests(unittest.TestCase):
                 password="StrongPassword123",
                 role="student",
                 student_type="college",
-                college_name="PICT",
+                college_name="XYZ College",
             )
             linked.append(u)
             db.session.add(
                 UserSkill(user_id=u.id, skill_id=self.python.id, status="tested")
             )
 
-        college = College.query.filter_by(name="PICT").one()
+        college = College.query.filter_by(name="XYZ College").one()
         college.joined = True
         college.min_group_size = 3
         db.session.commit()
@@ -179,7 +179,7 @@ class RecruiterAndCollegeTests(unittest.TestCase):
             password="StrongPassword123",
             role="student",
             student_type="college",
-            college_name="PICT",
+            college_name="XYZ College",
         )
         db.session.add(
             UserSkill(user_id=u3.id, skill_id=self.flask.id, status="evidence_backed")

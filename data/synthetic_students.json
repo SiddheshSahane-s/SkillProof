@@ -1,12 +1,12 @@
 {
   "sample_college": {
-    "name": "PICT Engineering College",
+    "name": "XYZ Engineering College",
     "joined": true,
     "min_group_size": 5
   },
   "demo_accounts": {
     "recruiter_email": "recruiter_demo@skillproof.dev",
-    "college_admin_email": "admin_demo@pict.edu",
+    "college_admin_email": "admin_demo@xyzcollege.edu",
     "default_password": "DemoPassword123!"
   },
   "students": [
@@ -15,7 +15,7 @@
       "username": "indie_builder",
       "account_type": "independent",
       "college_name": null,
-      "location": "Pune, Maharashtra",
+      "location": "Kothrud, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -34,14 +34,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Indie Builder",
+      "area": "Kothrud",
+      "profile_usage": "login_genuine"
     },
     {
-      "email": "genuine_01@pict.edu",
-      "username": "pict_dev_01",
+      "email": "aarav.deshmukh@xyzcollege.edu",
+      "username": "aarav_xyz",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Baner, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -55,14 +58,17 @@
           "status": "tested",
           "difficulty": "easy"
         }
-      ]
+      ],
+      "full_name": "Aarav Deshmukh",
+      "area": "Baner",
+      "profile_usage": "login_genuine"
     },
     {
-      "email": "genuine_02@pict.edu",
-      "username": "pict_dev_02",
+      "email": "meera.kulkarni@xyzcollege.edu",
+      "username": "meera_xyz",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Hinjewadi, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -81,14 +87,17 @@
           "status": "evidence_backed",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Meera Kulkarni",
+      "area": "Hinjewadi",
+      "profile_usage": "login_genuine"
     },
     {
-      "email": "genuine_03@pict.edu",
-      "username": "pict_dev_03",
+      "email": "genuine_03@xyzcollege.edu",
+      "username": "xyz_dev_03",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Camp, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -107,14 +116,17 @@
           "status": "evidence_backed",
           "difficulty": "easy"
         }
-      ]
+      ],
+      "full_name": "Ananya Kale",
+      "area": "Camp",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_04@pict.edu",
+      "email": "genuine_04@xyzcollege.edu",
       "username": null,
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Deccan Gymkhana, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -128,14 +140,17 @@
           "status": "tested",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Vivaan Naik",
+      "area": "Deccan Gymkhana",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_05@pict.edu",
-      "username": "pict_dev_05",
+      "email": "genuine_05@xyzcollege.edu",
+      "username": "xyz_dev_05",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Hadapsar, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -149,14 +164,17 @@
           "status": "fully_verified",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Isha Phadke",
+      "area": "Hadapsar",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_06@pict.edu",
-      "username": "pict_dev_06",
+      "email": "genuine_06@xyzcollege.edu",
+      "username": "xyz_dev_06",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Hinjewadi, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -175,14 +193,17 @@
           "status": "fully_verified",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Kabir Joshi",
+      "area": "Hinjewadi",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_07@pict.edu",
-      "username": "pict_dev_07",
+      "email": "genuine_07@xyzcollege.edu",
+      "username": "xyz_dev_07",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Katraj, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -206,14 +227,17 @@
           "status": "fully_verified",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Sneha Gokhale",
+      "area": "Katraj",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_08@pict.edu",
+      "email": "genuine_08@xyzcollege.edu",
       "username": null,
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Kharadi, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -232,14 +256,17 @@
           "status": "tested",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Aditya Pawar",
+      "area": "Kharadi",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_09@pict.edu",
-      "username": "pict_dev_09",
+      "email": "genuine_09@xyzcollege.edu",
+      "username": "xyz_dev_09",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Kothrud, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -253,14 +280,17 @@
           "status": "evidence_backed",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Tanvi Sawant",
+      "area": "Kothrud",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_10@pict.edu",
-      "username": "pict_dev_10",
+      "email": "genuine_10@xyzcollege.edu",
+      "username": "xyz_dev_10",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Pimpri-Chinchwad, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -284,14 +314,17 @@
           "status": "fully_verified",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Siddharth Dixit",
+      "area": "Pimpri-Chinchwad",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_11@pict.edu",
-      "username": "pict_dev_11",
+      "email": "genuine_11@xyzcollege.edu",
+      "username": "xyz_dev_11",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Shivajinagar, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -305,14 +338,17 @@
           "status": "fully_verified",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Pooja Kulkarni",
+      "area": "Shivajinagar",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_12@pict.edu",
+      "email": "genuine_12@xyzcollege.edu",
       "username": null,
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Viman Nagar, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -326,14 +362,17 @@
           "status": "fully_verified",
           "difficulty": "easy"
         }
-      ]
+      ],
+      "full_name": "Pranav Sharma",
+      "area": "Viman Nagar",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_13@pict.edu",
-      "username": "pict_dev_13",
+      "email": "genuine_13@xyzcollege.edu",
+      "username": "xyz_dev_13",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Wakad, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -357,14 +396,17 @@
           "status": "evidence_backed",
           "difficulty": "easy"
         }
-      ]
+      ],
+      "full_name": "Neha Shinde",
+      "area": "Wakad",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_14@pict.edu",
-      "username": "pict_dev_14",
+      "email": "genuine_14@xyzcollege.edu",
+      "username": "xyz_dev_14",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Warje, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -378,14 +420,17 @@
           "status": "evidence_backed",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Kunal Chavan",
+      "area": "Warje",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_15@pict.edu",
-      "username": "pict_dev_15",
+      "email": "genuine_15@xyzcollege.edu",
+      "username": "xyz_dev_15",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Aundh, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -404,14 +449,17 @@
           "status": "tested",
           "difficulty": "easy"
         }
-      ]
+      ],
+      "full_name": "Riya Bhat",
+      "area": "Aundh",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_16@pict.edu",
+      "email": "genuine_16@xyzcollege.edu",
       "username": null,
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Baner, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -430,14 +478,17 @@
           "status": "evidence_backed",
           "difficulty": "easy"
         }
-      ]
+      ],
+      "full_name": "Arjun Deshmukh",
+      "area": "Baner",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_17@pict.edu",
-      "username": "pict_dev_17",
+      "email": "genuine_17@xyzcollege.edu",
+      "username": "xyz_dev_17",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Bavdhan, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -456,14 +507,17 @@
           "status": "tested",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Kavya Patil",
+      "area": "Bavdhan",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_18@pict.edu",
-      "username": "pict_dev_18",
+      "email": "genuine_18@xyzcollege.edu",
+      "username": "xyz_dev_18",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Camp, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -487,14 +541,17 @@
           "status": "tested",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Dev Bhosale",
+      "area": "Camp",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_19@pict.edu",
-      "username": "pict_dev_19",
+      "email": "genuine_19@xyzcollege.edu",
+      "username": "xyz_dev_19",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Deccan Gymkhana, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -513,14 +570,17 @@
           "status": "tested",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Shruti Kale",
+      "area": "Deccan Gymkhana",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_20@pict.edu",
+      "email": "genuine_20@xyzcollege.edu",
       "username": null,
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Hadapsar, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -539,14 +599,17 @@
           "status": "fully_verified",
           "difficulty": "easy"
         }
-      ]
+      ],
+      "full_name": "Nikhil Naik",
+      "area": "Hadapsar",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_21@pict.edu",
-      "username": "pict_dev_21",
+      "email": "genuine_21@xyzcollege.edu",
+      "username": "xyz_dev_21",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Hinjewadi, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -565,14 +628,17 @@
           "status": "fully_verified",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Aditi Phadke",
+      "area": "Hinjewadi",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_22@pict.edu",
-      "username": "pict_dev_22",
+      "email": "genuine_22@xyzcollege.edu",
+      "username": "xyz_dev_22",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Katraj, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -591,14 +657,17 @@
           "status": "fully_verified",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Omkar Joshi",
+      "area": "Katraj",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_23@pict.edu",
-      "username": "pict_dev_23",
+      "email": "genuine_23@xyzcollege.edu",
+      "username": "xyz_dev_23",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Kharadi, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -612,14 +681,17 @@
           "status": "fully_verified",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Sakshi Gokhale",
+      "area": "Kharadi",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_24@pict.edu",
+      "email": "genuine_24@xyzcollege.edu",
       "username": null,
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Kothrud, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -633,14 +705,17 @@
           "status": "fully_verified",
           "difficulty": "easy"
         }
-      ]
+      ],
+      "full_name": "Harsh Pawar",
+      "area": "Kothrud",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_25@pict.edu",
-      "username": "pict_dev_25",
+      "email": "genuine_25@xyzcollege.edu",
+      "username": "xyz_dev_25",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Pimpri-Chinchwad, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -654,14 +729,17 @@
           "status": "fully_verified",
           "difficulty": "easy"
         }
-      ]
+      ],
+      "full_name": "Divya Sawant",
+      "area": "Pimpri-Chinchwad",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_26@pict.edu",
-      "username": "pict_dev_26",
+      "email": "genuine_26@xyzcollege.edu",
+      "username": "xyz_dev_26",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Shivajinagar, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -675,14 +753,17 @@
           "status": "evidence_backed",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Tejas Dixit",
+      "area": "Shivajinagar",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_27@pict.edu",
-      "username": "pict_dev_27",
+      "email": "genuine_27@xyzcollege.edu",
+      "username": "xyz_dev_27",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Viman Nagar, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -696,14 +777,17 @@
           "status": "evidence_backed",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Nandini Kulkarni",
+      "area": "Viman Nagar",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_28@pict.edu",
+      "email": "genuine_28@xyzcollege.edu",
       "username": null,
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Wakad, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -727,14 +811,17 @@
           "status": "fully_verified",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Yash Sharma",
+      "area": "Wakad",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_29@pict.edu",
-      "username": "pict_dev_29",
+      "email": "genuine_29@xyzcollege.edu",
+      "username": "xyz_dev_29",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Warje, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -753,14 +840,17 @@
           "status": "fully_verified",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Aishwarya Shinde",
+      "area": "Warje",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_30@pict.edu",
-      "username": "pict_dev_30",
+      "email": "genuine_30@xyzcollege.edu",
+      "username": "xyz_dev_30",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Aundh, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -779,14 +869,17 @@
           "status": "evidence_backed",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Varun Chavan",
+      "area": "Aundh",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_31@pict.edu",
-      "username": "pict_dev_31",
+      "email": "genuine_31@xyzcollege.edu",
+      "username": "xyz_dev_31",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Baner, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -805,14 +898,17 @@
           "status": "evidence_backed",
           "difficulty": "easy"
         }
-      ]
+      ],
+      "full_name": "Komal Bhat",
+      "area": "Baner",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_32@pict.edu",
+      "email": "genuine_32@xyzcollege.edu",
       "username": null,
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Bavdhan, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -831,14 +927,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Aarav Deshmukh",
+      "area": "Bavdhan",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_33@pict.edu",
-      "username": "pict_dev_33",
+      "email": "genuine_33@xyzcollege.edu",
+      "username": "xyz_dev_33",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Camp, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -852,14 +951,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Meera Patil",
+      "area": "Camp",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_34@pict.edu",
-      "username": "pict_dev_34",
+      "email": "genuine_34@xyzcollege.edu",
+      "username": "xyz_dev_34",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Deccan Gymkhana, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -873,14 +975,17 @@
           "status": "evidence_backed",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Rohan Bhosale",
+      "area": "Deccan Gymkhana",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_35@pict.edu",
-      "username": "pict_dev_35",
+      "email": "genuine_35@xyzcollege.edu",
+      "username": "xyz_dev_35",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Hadapsar, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -904,14 +1009,17 @@
           "status": "evidence_backed",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Ananya Kale",
+      "area": "Hadapsar",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_36@pict.edu",
+      "email": "genuine_36@xyzcollege.edu",
       "username": null,
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Hinjewadi, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -935,14 +1043,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Vivaan Naik",
+      "area": "Hinjewadi",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_37@pict.edu",
-      "username": "pict_dev_37",
+      "email": "genuine_37@xyzcollege.edu",
+      "username": "xyz_dev_37",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Katraj, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -966,14 +1077,17 @@
           "status": "fully_verified",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Isha Phadke",
+      "area": "Katraj",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_38@pict.edu",
-      "username": "pict_dev_38",
+      "email": "genuine_38@xyzcollege.edu",
+      "username": "xyz_dev_38",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Kharadi, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -992,14 +1106,17 @@
           "status": "fully_verified",
           "difficulty": "easy"
         }
-      ]
+      ],
+      "full_name": "Kabir Joshi",
+      "area": "Kharadi",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_39@pict.edu",
-      "username": "pict_dev_39",
+      "email": "genuine_39@xyzcollege.edu",
+      "username": "xyz_dev_39",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Kothrud, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1018,14 +1135,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Sneha Gokhale",
+      "area": "Kothrud",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_40@pict.edu",
+      "email": "genuine_40@xyzcollege.edu",
       "username": null,
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Pimpri-Chinchwad, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -1049,14 +1169,17 @@
           "status": "evidence_backed",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Aditya Pawar",
+      "area": "Pimpri-Chinchwad",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_41@pict.edu",
-      "username": "pict_dev_41",
+      "email": "genuine_41@xyzcollege.edu",
+      "username": "xyz_dev_41",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Shivajinagar, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": true,
       "skills": [
@@ -1070,14 +1193,17 @@
           "status": "evidence_backed",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Tanvi Sawant",
+      "area": "Shivajinagar",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "genuine_42@pict.edu",
-      "username": "pict_dev_42",
+      "email": "genuine_42@xyzcollege.edu",
+      "username": "xyz_dev_42",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Viman Nagar, Pune, Maharashtra",
       "profile_kind": "genuine",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1101,14 +1227,17 @@
           "status": "tested",
           "difficulty": "hard"
         }
-      ]
+      ],
+      "full_name": "Siddharth Dixit",
+      "area": "Viman Nagar",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "copied_01@pict.edu",
+      "email": "copied_01@xyzcollege.edu",
       "username": "copied_student_01",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Wakad, Pune, Maharashtra",
       "profile_kind": "copied",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1117,14 +1246,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Pooja Kulkarni",
+      "area": "Wakad",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "copied_02@pict.edu",
+      "email": "copied_02@xyzcollege.edu",
       "username": "copied_student_02",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Warje, Pune, Maharashtra",
       "profile_kind": "copied",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1133,14 +1265,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Pranav Sharma",
+      "area": "Warje",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "copied_03@pict.edu",
+      "email": "copied_03@xyzcollege.edu",
       "username": "copied_student_03",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Aundh, Pune, Maharashtra",
       "profile_kind": "copied",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1149,14 +1284,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Neha Shinde",
+      "area": "Aundh",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "copied_04@pict.edu",
+      "email": "copied_04@xyzcollege.edu",
       "username": "copied_student_04",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Baner, Pune, Maharashtra",
       "profile_kind": "copied",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1165,14 +1303,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Kunal Chavan",
+      "area": "Baner",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "copied_05@pict.edu",
+      "email": "copied_05@xyzcollege.edu",
       "username": "copied_student_05",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Bavdhan, Pune, Maharashtra",
       "profile_kind": "copied",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1181,14 +1322,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Riya Bhat",
+      "area": "Bavdhan",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "copied_06@pict.edu",
+      "email": "copied_06@xyzcollege.edu",
       "username": "copied_student_06",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Camp, Pune, Maharashtra",
       "profile_kind": "copied",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1197,14 +1341,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Arjun Deshmukh",
+      "area": "Camp",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "copied_07@pict.edu",
+      "email": "copied_07@xyzcollege.edu",
       "username": "copied_student_07",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Deccan Gymkhana, Pune, Maharashtra",
       "profile_kind": "copied",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1213,14 +1360,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Kavya Patil",
+      "area": "Deccan Gymkhana",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "copied_08@pict.edu",
+      "email": "copied_08@xyzcollege.edu",
       "username": "copied_student_08",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Hadapsar, Pune, Maharashtra",
       "profile_kind": "copied",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1229,14 +1379,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Dev Bhosale",
+      "area": "Hadapsar",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "copied_09@pict.edu",
+      "email": "copied_09@xyzcollege.edu",
       "username": "copied_student_09",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Hinjewadi, Pune, Maharashtra",
       "profile_kind": "copied",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1245,14 +1398,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Shruti Kale",
+      "area": "Hinjewadi",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "copied_10@pict.edu",
+      "email": "copied_10@xyzcollege.edu",
       "username": "copied_student_10",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Katraj, Pune, Maharashtra",
       "profile_kind": "copied",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1261,14 +1417,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Nikhil Naik",
+      "area": "Katraj",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "copied_11@pict.edu",
+      "email": "copied_11@xyzcollege.edu",
       "username": "copied_student_11",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Kharadi, Pune, Maharashtra",
       "profile_kind": "copied",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1277,14 +1436,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Aditi Phadke",
+      "area": "Kharadi",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "copied_12@pict.edu",
+      "email": "copied_12@xyzcollege.edu",
       "username": "copied_student_12",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Kothrud, Pune, Maharashtra",
       "profile_kind": "copied",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1293,14 +1455,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Omkar Joshi",
+      "area": "Kothrud",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "ai_repo_01@pict.edu",
+      "email": "ai_repo_01@xyzcollege.edu",
       "username": "ai_style_01",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Pimpri-Chinchwad, Pune, Maharashtra",
       "profile_kind": "ai_made",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1309,14 +1474,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Sakshi Gokhale",
+      "area": "Pimpri-Chinchwad",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "ai_repo_02@pict.edu",
+      "email": "ai_repo_02@xyzcollege.edu",
       "username": "ai_style_02",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Shivajinagar, Pune, Maharashtra",
       "profile_kind": "ai_made",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1325,14 +1493,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Harsh Pawar",
+      "area": "Shivajinagar",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "ai_repo_03@pict.edu",
+      "email": "ai_repo_03@xyzcollege.edu",
       "username": "ai_style_03",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Viman Nagar, Pune, Maharashtra",
       "profile_kind": "ai_made",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1341,14 +1512,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Divya Sawant",
+      "area": "Viman Nagar",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "ai_repo_04@pict.edu",
+      "email": "ai_repo_04@xyzcollege.edu",
       "username": "ai_style_04",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Wakad, Pune, Maharashtra",
       "profile_kind": "ai_made",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1357,14 +1531,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Tejas Dixit",
+      "area": "Wakad",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "ai_repo_05@pict.edu",
+      "email": "ai_repo_05@xyzcollege.edu",
       "username": "ai_style_05",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Warje, Pune, Maharashtra",
       "profile_kind": "ai_made",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1373,14 +1550,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Nandini Kulkarni",
+      "area": "Warje",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "ai_repo_06@pict.edu",
+      "email": "ai_repo_06@xyzcollege.edu",
       "username": "ai_style_06",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Aundh, Pune, Maharashtra",
       "profile_kind": "ai_made",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1389,14 +1569,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Yash Sharma",
+      "area": "Aundh",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "ai_repo_07@pict.edu",
+      "email": "ai_repo_07@xyzcollege.edu",
       "username": "ai_style_07",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Mumbai, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Baner, Pune, Maharashtra",
       "profile_kind": "ai_made",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1405,14 +1588,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Aishwarya Shinde",
+      "area": "Baner",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "ai_repo_08@pict.edu",
+      "email": "ai_repo_08@xyzcollege.edu",
       "username": "ai_style_08",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Pune, Maharashtra",
+      "college_name": "XYZ Engineering College",
+      "location": "Bavdhan, Pune, Maharashtra",
       "profile_kind": "ai_made",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1421,14 +1607,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Varun Chavan",
+      "area": "Bavdhan",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "ai_repo_09@pict.edu",
+      "email": "ai_repo_09@xyzcollege.edu",
       "username": "ai_style_09",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Bengaluru, Karnataka",
+      "college_name": "XYZ Engineering College",
+      "location": "Camp, Pune, Maharashtra",
       "profile_kind": "ai_made",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1437,14 +1626,17 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Komal Bhat",
+      "area": "Camp",
+      "profile_usage": "simulation_only"
     },
     {
-      "email": "ai_repo_10@pict.edu",
+      "email": "ai_repo_10@xyzcollege.edu",
       "username": "ai_style_10",
       "account_type": "college",
-      "college_name": "PICT Engineering College",
-      "location": "Hyderabad, Telangana",
+      "college_name": "XYZ Engineering College",
+      "location": "Deccan Gymkhana, Pune, Maharashtra",
       "profile_kind": "ai_made",
       "leaderboard_opt_in": false,
       "skills": [
@@ -1453,7 +1645,10 @@
           "status": "tested",
           "difficulty": "medium"
         }
-      ]
+      ],
+      "full_name": "Aarav Deshmukh",
+      "area": "Deccan Gymkhana",
+      "profile_usage": "simulation_only"
     }
   ]
 }

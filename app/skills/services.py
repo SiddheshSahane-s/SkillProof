@@ -357,4 +357,89 @@ def get_student_dashboard_summary(user_id: int) -> dict:
         "verified_count": len(verified_skills),
         "counts": counts,
         "verified_skills": verified_skills,
+        "all_skills": items,
+    }
+
+
+POINT_INCREASE_GUIDE = [
+    {
+        "method": "Skill Assessment",
+        "key": "assessment",
+        "base": 100,
+        "max_single": 200,
+        "cap": 300,
+        "stage_unlock": "Unverified -> Tested",
+        "summary": "+100 to +200 pts on passing timed MCQ + coding test (70%+).",
+    },
+    {
+        "method": "GitHub Repository",
+        "key": "github",
+        "base": 150,
+        "max_single": 300,
+        "cap": 450,
+        "stage_unlock": "Tested -> Evidence-backed",
+        "summary": "+150 to +300 pts after AI codebase review & clearing viva (70/100+).",
+    },
+    {
+        "method": "Manual Project",
+        "key": "project",
+        "base": 120,
+        "max_single": 240,
+        "cap": 360,
+        "stage_unlock": "Tested -> Evidence-backed",
+        "summary": "+120 to +240 pts after project analysis & clearing viva (70/100+).",
+    },
+    {
+        "method": "Certificate",
+        "key": "certificate",
+        "base": 80,
+        "max_single": 160,
+        "cap": 240,
+        "stage_unlock": "Evidence-backed -> Fully verified",
+        "summary": "+80 to +160 pts after certificate verification & clearing viva (70/100+).",
+    },
+]
+
+
+def get_student_dashboard_charts(skill_summary: dict, points_summary: dict) -> dict:
+    """Build Chart.js payloads for the student dashboard."""
+    counts = skill_summary.get("counts", {})
+    by_cat = points_summary.get("by_category", {})
+    by_skill = points_summary.get("by_skill", {})
+    all_skills = skill_summary.get("all_skills", [])
+
+    skill_labels = [item["skill_name"] for item in all_skills[:8]]
+    skill_levels = [
+        round(STATUS_LEVELS.get(item["status"], 0.0) * 100.0, 1)
+        for item in all_skills[:8]
+    ]
+    skill_points = [
+        round(float(by_skill.get(item["skill_id"], 0.0)), 1)
+        for item in all_skills[:8]
+    ]
+
+    return {
+        "status_distribution": {
+            "labels": ["Unverified", "Tested", "Evidence-backed", "Fully verified"],
+            "values": [
+                counts.get("unverified", 0),
+                counts.get("tested", 0),
+                counts.get("evidence_backed", 0),
+                counts.get("fully_verified", 0),
+            ],
+        },
+        "points_by_category": {
+            "labels": ["Assessment", "GitHub Repo", "Project", "Certificate"],
+            "values": [
+                by_cat.get("assessment", 0.0),
+                by_cat.get("github", 0.0),
+                by_cat.get("project", 0.0),
+                by_cat.get("certificate", 0.0),
+            ],
+        },
+        "skill_progress": {
+            "labels": skill_labels,
+            "levels": skill_levels,
+            "points": skill_points,
+        },
     }

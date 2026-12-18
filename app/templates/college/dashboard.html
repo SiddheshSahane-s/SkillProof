@@ -14,24 +14,21 @@
                 {% endif %}
             </h1>
             <p class="text-xs text-slate-500 mt-1">
-                Aggregates only for linked students; individual profiles are never exposed and metrics stay hidden below minimum group size.
+                Scoped exclusively to your college&apos;s linked students; individual profiles are never exposed and metrics stay hidden below minimum group size.
             </p>
         </div>
 
-        {% if colleges %}
-            <form method="get" action="{{ url_for('analytics.college_dashboard') }}" class="flex items-center gap-2">
-                <select name="college_id" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
-                    {% for col in colleges %}
-                        <option value="{{ col.id }}" {% if analytics.college and analytics.college.id == col.id %}selected{% endif %}>
-                            {{ col.name }}
-                        </option>
-                    {% endfor %}
-                </select>
-                <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
-                    Load
-                </button>
-            </form>
-        {% endif %}
+        <div class="flex items-center gap-3 shrink-0">
+            {% if analytics.college %}
+                <span class="text-xs font-semibold px-3 py-1.5 rounded-full {% if analytics.college.joined %}bg-emerald-50 text-emerald-700 border border-emerald-200{% else %}bg-slate-100 text-slate-700 border border-slate-200{% endif %}">
+                    {{ "Verified Partner College" if analytics.college.joined else "Pending Verification" }}
+                </span>
+            {% endif %}
+            <a href="{{ url_for('analytics.college_profile') }}"
+               class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-medium hover:bg-slate-50">
+                College Profile
+            </a>
+        </div>
     </div>
 
     {% if not analytics.visible %}
@@ -41,34 +38,34 @@
         </div>
     {% else %}
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 interactive-card" data-reveal>
                 <p class="text-xs text-slate-500">Linked Students</p>
-                <p class="text-2xl font-bold text-slate-900">{{ analytics.kpis.linked_students }}</p>
+                <p class="text-2xl font-bold text-slate-900 count-up" data-target="{{ analytics.kpis.linked_students }}">{{ analytics.kpis.linked_students }}</p>
             </div>
-            <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 interactive-card" data-reveal>
                 <p class="text-xs text-slate-500">Verified Skill Records</p>
-                <p class="text-2xl font-bold text-indigo-700">{{ analytics.kpis.total_verified_skills }}</p>
+                <p class="text-2xl font-bold text-indigo-700 count-up" data-target="{{ analytics.kpis.total_verified_skills }}">{{ analytics.kpis.total_verified_skills }}</p>
             </div>
-            <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 interactive-card" data-reveal>
                 <p class="text-xs text-slate-500">Avg Verified / Student</p>
-                <p class="text-2xl font-bold text-slate-900">{{ analytics.kpis.avg_verified_skills }}</p>
+                <p class="text-2xl font-bold text-slate-900 count-up" data-target="{{ analytics.kpis.avg_verified_skills }}">{{ analytics.kpis.avg_verified_skills }}</p>
             </div>
-            <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 interactive-card" data-reveal>
                 <p class="text-xs text-slate-500">Avg Verified Points</p>
-                <p class="text-2xl font-bold text-emerald-700">{{ analytics.kpis.avg_verified_points }}</p>
+                <p class="text-2xl font-bold text-emerald-700 count-up" data-target="{{ analytics.kpis.avg_verified_points }}">{{ analytics.kpis.avg_verified_points }}</p>
             </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 interactive-card" data-reveal>
                 <h2 class="text-sm font-semibold text-slate-900 mb-3">Verification Status Distribution</h2>
                 <canvas id="statusChart" height="220"></canvas>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 interactive-card" data-reveal>
                 <h2 class="text-sm font-semibold text-slate-900 mb-3">Top Verified Skills in Cohort</h2>
                 <canvas id="skillsChart" height="220"></canvas>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 interactive-card" data-reveal>
                 <h2 class="text-sm font-semibold text-slate-900 mb-3">Average Role-Fit (%)</h2>
                 <canvas id="roleFitChart" height="220"></canvas>
             </div>

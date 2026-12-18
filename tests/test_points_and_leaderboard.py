@@ -205,18 +205,45 @@ class PointsAndLeaderboardTests(unittest.TestCase):
 
         # Now Student 3 opts in -> group size reaches 3 -> visible!
         update_leaderboard_preferences(students[3].id, opt_in=True, username="coder_3")
-        city_board = self.client.get("/api/leaderboard?scope=city&location=pune").get_json()
-        self.assertTrue(city_board["visible"])
-        self.assertEqual(city_board["group_size"], 3)
-        names = [e["display_name"] for e in city_board["entries"]]
+        district_board = self.client.get(
+            "/api/leaderboard?scope=district&location=Pune"
+        ).get_json()
+        self.assertTrue(district_board["visible"])
+        self.assertEqual(district_board["group_size"], 3)
+        names = [e["display_name"] for e in district_board["entries"]]
         self.assertNotIn("unverified_u", names)
         self.assertIn("coder_1", names)
-        self.assertIn(f"Learner #{students[2].id}", names)  # optional username fallback
+        self.assertIn("coder_3", names)
+        # Student 2 kept auto-generated profile username (no anonymous Learner #id)
+        self.assertIn(students[2].student_profile.username, names)
 
-        # Independent learners are never placed on area/district scopes
-        area_board = query_leaderboard(scope="area", location_key="pune", min_group_size=1)
-        self.assertFalse(area_board["visible"])
-        self.assertEqual(area_board["group_size"], 0)
+        # Pune area filtering works for students with a Pune area set
+        u_area, _ = register_user(
+            email="kothrud_user@example.com",
+            password="StrongPassword123",
+            role="student",
+            student_type="independent",
+            area="Kothrud",
+            username="kothrud_dev",
+            leaderboard_opt_in=True,
+        )
+        db.session.add(
+            UserSkill(user_id=u_area.id, skill_id=self.python_skill.id, status="tested")
+        )
+        ev_area = Evidence(
+            user_id=u_area.id,
+            skill_id=self.python_skill.id,
+            type="assessment",
+            payload={},
+            accepted=True,
+        )
+        db.session.add(ev_area)
+        db.session.commit()
+        award_points_for_evidence(ev_area.id, difficulty="hard", age_in_days=0.0)
+
+        area_board = query_leaderboard(scope="area", location_key="Kothrud", min_group_size=1)
+        self.assertTrue(area_board["visible"])
+        self.assertEqual(area_board["entries"][0]["display_name"], "kothrud_dev")
 
 
 if __name__ == "__main__":

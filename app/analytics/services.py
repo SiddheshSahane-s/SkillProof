@@ -4,7 +4,9 @@ Golden Rule 5: College dashboard shows aggregates only for linked students and
 hides all metrics below the college's minimum group size.
 """
 
-from app.auth.models import College, StudentProfile
+from sqlalchemy import func
+
+from app.auth.models import College, StudentProfile, User
 from app.extensions import db
 from app.gap_engine.services import compute_role_gap_report, get_available_roles
 from app.scoring.services import get_user_points_summary
@@ -17,7 +19,91 @@ def list_colleges() -> list[College]:
     return College.query.order_by(College.joined.desc(), College.name.asc()).all()
 
 
-def get_college_aggregate_analytics(college_id: int | None = None) -> dict:
+def get_college_profile_data(user: User) -> dict:
+    """Return profile metadata for the college assigned to this college_admin user."""
+    college = db.session.get(College, user.college_id) if user.college_id else None
+    if college is None:
+        return {
+            "linked": False,
+            "college_id": None,
+            "name": "",
+            "joined": False,
+            "min_group_size": 5,
+            "linked_students": 0,
+            "admin_email": user.email,
+        }
+    linked_students = StudentProfile.query.filter_by(college_id=college.id).count()
+    return {
+        "linked": True,
+        "college_id": college.id,
+        "name": college.name,
+        "joined": bool(college.joined),
+        "min_group_size": int(college.min_group_size or 5),
+        "linked_students": linked_students,
+        "admin_email": user.email,
+    }
+
+
+def update_college_profile(
+    user: User,
+    *,
+    college_name: str,
+    min_group_size: int = 5,
+) -> tuple[College | None, str | None]:
+    """Update the college_admin's own college profile (never switch across other colleges)."""
+    clean_name = (college_name or "").strip()
+    if len(clean_name) < 2:
+        return None, "College name must be at least 2 characters."
+    if min_group_size < 1 or min_group_size > 1000:
+        return None, "Minimum cohort group size must be between 1 and 1000."
+
+    if user.college_id is not None:
+        college = db.session.get(College, user.college_id)
+        if college is None:
+            return None, "Assigned college record was not found."
+        duplicate = College.query.filter(
+            func.lower(College.name) == clean_name.lower(),
+            College.id != college.id,
+        ).first()
+        if duplicate is not None:
+            return None, "Another college already uses that name."
+        college.name = clean_name[:255]
+        college.joined = True
+        college.min_group_size = int(min_group_size)
+        db.session.commit()
+        return college, None
+
+    # Unlinked admin can claim or create a college once (only if no other admin owns it)
+    college = College.query.filter(func.lower(College.name) == clean_name.lower()).first()
+    if college is not None:
+        other_admin = User.query.filter(
+            User.role == "college_admin",
+            User.college_id == college.id,
+            User.id != user.id,
+        ).first()
+        if other_admin is not None:
+            return None, "This college already has a registered College Admin profile."
+        college.joined = True
+        college.min_group_size = int(min_group_size)
+    else:
+        college = College(
+            name=clean_name[:255],
+            joined=True,
+            min_group_size=int(min_group_size),
+        )
+        db.session.add(college)
+        db.session.flush()
+
+    user.college_id = college.id
+    db.session.commit()
+    return college, None
+
+
+def get_college_aggregate_analytics(
+    college_id: int | None = None,
+    *,
+    allow_fallback_first: bool = True,
+) -> dict:
     """Compute aggregate-only analytics for linked students of a college.
 
     Never exposes individual student rows or PII, and hides metrics whenever
@@ -25,10 +111,12 @@ def get_college_aggregate_analytics(college_id: int | None = None) -> dict:
     """
     if college_id is not None:
         college = db.session.get(College, college_id)
-    else:
+    elif allow_fallback_first:
         college = (
             College.query.order_by(College.joined.desc(), College.id.asc()).first()
         )
+    else:
+        college = None
 
     if college is None:
         return {
@@ -36,7 +124,7 @@ def get_college_aggregate_analytics(college_id: int | None = None) -> dict:
             "college": None,
             "linked_students": 0,
             "min_group_size": 5,
-            "reason": "No colleges registered yet.",
+            "reason": "No college profile is linked to this admin account yet. Set up your College Profile first.",
             "kpis": None,
             "charts": None,
         }

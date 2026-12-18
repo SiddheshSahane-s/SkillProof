@@ -54,16 +54,16 @@ class AuthAndOnboardingTests(unittest.TestCase):
                 "password": "StrongPassword123",
                 "role": "student",
                 "student_type": "college",
-                "college_name": "PICT Pune",
+                "college_name": "XYZ Engineering College",
                 "city_or_state": "Pune",
             },
             follow_redirects=True,
         )
         self.assertEqual(resp.status_code, 200)
-        self.assertIn(b"PICT Pune", resp.data)
+        self.assertIn(b"XYZ Engineering College", resp.data)
         self.assertIn(b"Not verified by college", resp.data)
 
-        college = College.query.filter_by(name="PICT Pune").one()
+        college = College.query.filter_by(name="XYZ Engineering College").one()
         self.assertFalse(college.joined)
 
         college.joined = True
@@ -87,13 +87,13 @@ class AuthAndOnboardingTests(unittest.TestCase):
             "/student/onboarding",
             data={
                 "student_type": "college",
-                "college_name": "COEP Tech",
+                "college_name": "Alpha Institute of Technology",
                 "city_or_state": "Pune, MH",
             },
             follow_redirects=True,
         )
         self.assertEqual(resp.status_code, 200)
-        self.assertIn(b"COEP Tech", resp.data)
+        self.assertIn(b"Alpha Institute of Technology", resp.data)
         self.assertIn(b"Not verified by college", resp.data)
         self.assertIn(b"Pune, MH", resp.data)
 

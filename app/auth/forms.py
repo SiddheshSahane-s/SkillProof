@@ -1,12 +1,23 @@
-"""Flask-WTF forms for authentication and student onboarding."""
+"""Flask-WTF forms for authentication and student profile settings."""
 
 from flask_wtf import FlaskForm
-from wtforms import PasswordField, SelectField, StringField, SubmitField
+from flask_wtf.file import FileAllowed, FileField
+from wtforms import (
+    BooleanField,
+    PasswordField,
+    RadioField,
+    SelectField,
+    StringField,
+    SubmitField,
+    TextAreaField,
+)
 from wtforms.validators import DataRequired, Email, Length, Optional
+
+from app.locations import DEFAULT_DISTRICT, DEFAULT_STATE, get_area_choices
 
 
 class SignupForm(FlaskForm):
-    """User registration form with student type, optional college, and location."""
+    """User registration form with student profile details, college, and Pune area."""
 
     email = StringField(
         "Email",
@@ -26,6 +37,14 @@ class SignupForm(FlaskForm):
         default="student",
         validators=[DataRequired()],
     )
+    full_name = StringField(
+        "Full Name",
+        validators=[Optional(), Length(max=120)],
+    )
+    username = StringField(
+        "Username",
+        validators=[Optional(), Length(min=3, max=64)],
+    )
     student_type = SelectField(
         "Learner Type",
         choices=[
@@ -39,20 +58,44 @@ class SignupForm(FlaskForm):
         "College Name (optional)",
         validators=[Optional(), Length(max=255)],
     )
-    city_or_state = StringField(
-        "City / State (self-declared)",
-        validators=[Optional(), Length(max=255)],
+    state = SelectField(
+        "State",
+        choices=[(DEFAULT_STATE, DEFAULT_STATE)],
+        default=DEFAULT_STATE,
+        validators=[Optional()],
     )
-    username = StringField(
-        "Public Handle (optional)",
-        validators=[Optional(), Length(min=3, max=64)],
+    district = SelectField(
+        "District",
+        choices=[(DEFAULT_DISTRICT, DEFAULT_DISTRICT)],
+        default=DEFAULT_DISTRICT,
+        validators=[Optional()],
+    )
+    area = SelectField(
+        "Pune Area",
+        choices=get_area_choices(),
+        default="",
+        validators=[Optional()],
+    )
+    city_or_state = StringField(
+        "Location Summary (optional)",
+        validators=[Optional(), Length(max=255)],
     )
     submit = SubmitField("Create Account")
 
 
 class LoginForm(FlaskForm):
-    """Email and password login form."""
+    """Email, password, and account role login form."""
 
+    role = RadioField(
+        "Sign in as",
+        choices=[
+            ("student", "Student"),
+            ("college_admin", "College"),
+            ("recruiter", "Recruiter"),
+        ],
+        default="student",
+        validators=[Optional()],
+    )
     email = StringField(
         "Email",
         validators=[DataRequired(), Email(), Length(max=255)],
@@ -64,9 +107,28 @@ class LoginForm(FlaskForm):
     submit = SubmitField("Log In")
 
 
-class StudentOnboardingForm(FlaskForm):
-    """Update optional college linking and self-declared city/state location."""
+class ProfileSettingsForm(FlaskForm):
+    """Full student profile settings form (photo, name, links, college, Pune area)."""
 
+    full_name = StringField(
+        "Full Name",
+        validators=[Optional(), Length(max=120)],
+    )
+    username = StringField(
+        "Username",
+        validators=[Optional(), Length(min=3, max=64)],
+    )
+    bio = TextAreaField(
+        "Bio / Headline",
+        validators=[Optional(), Length(max=500)],
+    )
+    avatar = FileField(
+        "Profile Photo (PNG / JPG / WEBP, max 5 MB)",
+        validators=[
+            Optional(),
+            FileAllowed(["png", "jpg", "jpeg", "webp"], "Images only (PNG, JPG, WEBP)."),
+        ],
+    )
     student_type = SelectField(
         "Learner Type",
         choices=[
@@ -79,8 +141,41 @@ class StudentOnboardingForm(FlaskForm):
         "College Name (optional)",
         validators=[Optional(), Length(max=255)],
     )
+    state = SelectField(
+        "State",
+        choices=[(DEFAULT_STATE, DEFAULT_STATE)],
+        default=DEFAULT_STATE,
+        validators=[Optional()],
+    )
+    district = SelectField(
+        "District",
+        choices=[(DEFAULT_DISTRICT, DEFAULT_DISTRICT)],
+        default=DEFAULT_DISTRICT,
+        validators=[Optional()],
+    )
+    area = SelectField(
+        "Pune Area",
+        choices=get_area_choices(),
+        default="",
+        validators=[Optional()],
+    )
     city_or_state = StringField(
-        "City / State (self-declared, low trust)",
+        "City / State",
         validators=[Optional(), Length(max=255)],
     )
-    submit = SubmitField("Save Onboarding Settings")
+    github_username = StringField(
+        "GitHub Username",
+        validators=[Optional(), Length(max=120)],
+    )
+    linkedin_url = StringField(
+        "LinkedIn URL",
+        validators=[Optional(), Length(max=255)],
+    )
+    leaderboard_opt_in = BooleanField(
+        "Show me on public leaderboards",
+        default=True,
+    )
+    submit = SubmitField("Save Profile Settings")
+
+
+StudentOnboardingForm = ProfileSettingsForm

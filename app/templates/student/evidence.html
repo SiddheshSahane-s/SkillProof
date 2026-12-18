@@ -7,123 +7,155 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
         <h1 class="text-2xl font-bold text-slate-900 mb-1">Submit Skill Evidence</h1>
         <p class="text-sm text-slate-600">
-            Prove skills with GitHub repositories, certificates, or manual project write-ups. Flagged submissions are simply marked "Not accepted" with no penalty.
+            Select a skill from <a href="{{ url_for('skills.student_skills') }}" class="text-indigo-600 font-medium hover:underline">My Skills</a>, submit your GitHub repo, certificate, or project, and clear the AI-generated 3-question viva (70/100+) to earn points based on codebase &amp; project quality.
         </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- GitHub Evidence -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
-            <h2 class="text-lg font-semibold text-slate-900">1. GitHub Repository</h2>
-            <p class="text-xs text-slate-500">Connect GitHub (OAuth or handle) to pick a repository and run commit/ownership analysis.</p>
-
-            <form method="post" action="{{ url_for('evidence.github_connect') }}" class="flex gap-2">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <input type="text" name="github_username" value="{{ github_login or '' }}" placeholder="GitHub username" class="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
-                <button type="submit" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50">
-                    Connect
-                </button>
-            </form>
-
-            {% if github_oauth_enabled %}
-                <a href="{{ url_for('evidence.github_oauth_start') }}" class="inline-block text-xs text-indigo-600 font-medium hover:underline">
-                    Connect via GitHub OAuth &rarr;
-                </a>
-            {% endif %}
-
-            <form method="post" action="{{ url_for('evidence.submit_github_form') }}" class="space-y-3 pt-2 border-t border-slate-100">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if not skills %}
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 space-y-3">
+            <h2 class="text-base font-semibold text-amber-900">No skills in My Skills yet</h2>
+            <p class="text-sm text-amber-800">
+                You can only submit evidence for skills you have added to your My Skills profile.
+            </p>
+            <a href="{{ url_for('skills.student_skills') }}" class="inline-block px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
+                Go to My Skills to Add Skills
+            </a>
+        </div>
+    {% else %}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- GitHub Evidence -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Skill</label>
-                    <select name="skill_id" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white" required>
-                        {% for skill in skills %}
-                            <option value="{{ skill.id }}">{{ skill.name }} ({{ skill.domain }})</option>
-                        {% endfor %}
-                    </select>
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-semibold text-slate-900">1. GitHub Repository</h2>
+                        <span class="text-xs font-semibold text-indigo-600">+150–300 pts</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">AI analyzes repo structure, cleanliness &amp; tech stack, then generates a 3-question viva.</p>
                 </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Repository (owner/repo)</label>
-                    {% if github_repos %}
-                        <select name="repo_full_name" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
-                            {% for repo in github_repos %}
-                                <option value="{{ repo.full_name }}">{{ repo.full_name }}{% if repo.language %} ({{ repo.language }}){% endif %}</option>
+
+                <form method="post" action="{{ url_for('evidence.github_connect') }}" class="flex gap-2">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="text" name="github_username" value="{{ github_login or '' }}" placeholder="GitHub username" class="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+                    <button type="submit" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                        Connect
+                    </button>
+                </form>
+
+                {% if github_oauth_enabled %}
+                    <a href="{{ url_for('evidence.github_oauth_start') }}" class="inline-block text-xs text-indigo-600 font-medium hover:underline">
+                        Connect via GitHub OAuth &rarr;
+                    </a>
+                {% endif %}
+
+                <form method="post" action="{{ url_for('evidence.submit_github_form') }}" class="space-y-3 pt-2 border-t border-slate-100">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Skill (from My Skills)</label>
+                        <select name="skill_id" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white" required>
+                            {% for skill in skills %}
+                                <option value="{{ skill.id }}">{{ skill.name }} ({{ skill.domain }})</option>
                             {% endfor %}
                         </select>
-                    {% else %}
-                        <input type="text" name="repo_full_name" placeholder="octocat/hello-world" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" required>
-                    {% endif %}
-                </div>
-                <button type="submit" class="w-full py-2 px-4 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
-                    Analyze &amp; Submit Repo
-                </button>
-            </form>
-        </section>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Repository (owner/repo)</label>
+                        {% if github_repos %}
+                            <select name="repo_full_name" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                                {% for repo in github_repos %}
+                                    <option value="{{ repo.full_name }}">{{ repo.full_name }}{% if repo.language %} ({{ repo.language }}){% endif %}</option>
+                                {% endfor %}
+                            </select>
+                        {% else %}
+                            <input type="text" name="repo_full_name" placeholder="octocat/hello-world" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" required>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="w-full py-2 px-4 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
+                        Analyze Repo &amp; Start Viva
+                    </button>
+                </form>
+            </section>
 
-        <!-- Certificate Upload -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
-            <h2 class="text-lg font-semibold text-slate-900">2. Certificate Upload</h2>
-            <p class="text-xs text-slate-500">Upload PDF, PNG, JPG, or TXT/MD (max 5 MB). Metadata and matched skills are extracted automatically.</p>
+            <!-- Certificate Upload -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+                <div>
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-semibold text-slate-900">2. Certificate Upload</h2>
+                        <span class="text-xs font-semibold text-indigo-600">+80–160 pts</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Upload PDF, PNG, JPG, or TXT/MD (max 5 MB). Viva is tailored to the certificate topic.</p>
+                </div>
 
-            <form method="post" action="{{ url_for('evidence.submit_certificate_form') }}" enctype="multipart/form-data" class="space-y-3">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Skill</label>
-                    <select name="skill_id" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white" required>
-                        {% for skill in skills %}
-                            <option value="{{ skill.id }}">{{ skill.name }} ({{ skill.domain }})</option>
-                        {% endfor %}
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Certificate Title</label>
-                    <input type="text" name="title" placeholder="e.g., AWS Solutions Architect" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Issuer</label>
-                    <input type="text" name="issuer" placeholder="e.g., Coursera / NPTEL" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Certificate File</label>
-                    <input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.md" class="w-full text-xs text-slate-600" required>
-                </div>
-                <button type="submit" class="w-full py-2 px-4 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
-                    Upload &amp; Extract Skills
-                </button>
-            </form>
-        </section>
+                <form method="post" action="{{ url_for('evidence.submit_certificate_form') }}" enctype="multipart/form-data" class="space-y-3">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Skill (from My Skills)</label>
+                        <select name="skill_id" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white" required>
+                            {% for skill in skills %}
+                                <option value="{{ skill.id }}">{{ skill.name }} ({{ skill.domain }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Certificate Title</label>
+                        <input type="text" name="title" placeholder="e.g., AWS Solutions Architect" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Issuer</label>
+                        <input type="text" name="issuer" placeholder="e.g., Coursera / NPTEL" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Certificate File</label>
+                        <input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.md" class="w-full text-xs text-slate-600" required>
+                    </div>
+                    <button type="submit" class="w-full py-2 px-4 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
+                        Upload &amp; Start Viva
+                    </button>
+                </form>
+            </section>
 
-        <!-- Manual Project -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
-            <h2 class="text-lg font-semibold text-slate-900">3. Manual Project</h2>
-            <p class="text-xs text-slate-500">Describe an engineering project and link a live demo or code mirror for skill matching.</p>
+            <!-- Manual Project -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+                <div>
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-semibold text-slate-900">3. Manual Project</h2>
+                        <span class="text-xs font-semibold text-indigo-600">+120–240 pts</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Upload source files or a ZIP archive alongside your architecture details for AI code &amp; viva analysis (70/100+).</p>
+                </div>
 
-            <form method="post" action="{{ url_for('evidence.submit_project_form') }}" class="space-y-3">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Primary Skill</label>
-                    <select name="skill_id" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white" required>
-                        {% for skill in skills %}
-                            <option value="{{ skill.id }}">{{ skill.name }} ({{ skill.domain }})</option>
-                        {% endfor %}
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Project Title</label>
-                    <input type="text" name="title" placeholder="e.g., Distributed Task Queue" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" required>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Project URL (optional)</label>
-                    <input type="url" name="project_url" placeholder="https://example.com/project" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Description &amp; Stack</label>
-                    <textarea name="description" rows="3" placeholder="Built with Python, Flask, PostgreSQL, and Docker..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" required></textarea>
-                </div>
-                <button type="submit" class="w-full py-2 px-4 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
-                    Submit Project Evidence
-                </button>
-            </form>
-        </section>
-    </div>
+                <form method="post" action="{{ url_for('evidence.submit_project_form') }}" enctype="multipart/form-data" class="space-y-3">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Primary Skill (from My Skills)</label>
+                        <select name="skill_id" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white" required>
+                            {% for skill in skills %}
+                                <option value="{{ skill.id }}">{{ skill.name }} ({{ skill.domain }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Project Title</label>
+                        <input type="text" name="title" placeholder="e.g., Distributed Task Queue" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Project URL (optional)</label>
+                        <input type="url" name="project_url" placeholder="https://example.com/project" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Project Source Files / ZIP</label>
+                        <input type="file" name="project_files" multiple accept=".py,.js,.ts,.tsx,.jsx,.html,.css,.java,.cpp,.c,.go,.rs,.sql,.json,.md,.txt,.zip" class="w-full text-xs text-slate-600">
+                        <p class="text-[11px] text-slate-400 mt-0.5">Select multiple code files or a .zip folder (max 5 MB). Used for structure scoring &amp; viva questions.</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Description &amp; Stack</label>
+                        <textarea name="description" rows="3" placeholder="Built with Python, Flask, PostgreSQL, and Docker..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-2 px-4 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
+                        Analyze Project &amp; Start Viva
+                    </button>
+                </form>
+            </section>
+        </div>
+    {% endif %}
 </div>
 {% endblock %}

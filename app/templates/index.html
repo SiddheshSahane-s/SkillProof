@@ -1,60 +1,210 @@
 {% extends "base.html" %}
 
-{% block title %}SkillProof — Verified Engineering Skill Intelligence{% endblock %}
+{% block title %}SkillProof — Verified Engineering Skill Credentials{% endblock %}
 
 {% block content %}
-<section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 sm:p-12">
-    <div class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-3">
-            EE-02 &middot; Engineering Employability &amp; Skill-Gap Intelligence
-        </p>
-        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-4">
-            Prove your engineering skills with evidence recruiters can trust.
-        </h1>
-        <p class="text-base sm:text-lg text-slate-600 mb-6">
-            SkillProof verifies real abilities through assessments, repositories, and integrity-checked projects,
-            turning verified proof into deterministic scores, skill-gap roadmaps, and tamper-evident Skill Passports.
-        </p>
+<div class="space-y-10">
+    <!-- Interactive Animated Hero -->
+    <section class="relative overflow-hidden rounded-3xl border border-indigo-200/70 bg-gradient-to-br from-slate-900 via-indigo-950 to-indigo-900 animated-gradient-hero text-white shadow-xl p-8 sm:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white/10 text-indigo-100 border border-white/20 backdrop-blur-xs">
+                    <span class="pulse-dot"></span>
+                    Real-World Skill Verification &amp; Career Intelligence
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                    Prove your engineering skills with <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-sky-200 to-emerald-300">evidence employers trust.</span>
+                </h1>
+                <p class="text-base sm:text-lg text-indigo-100/90 leading-relaxed max-w-2xl">
+                    SkillProof turns hands-on assessments, analyzed codebases, AI-tailored project vivas, and verified certificates into
+                    credible skill scores, personalized career roadmaps, and tamper-evident Skill Passports.
+                </p>
 
-        <div class="flex flex-wrap gap-3 mb-8">
-            {% if current_user.is_authenticated %}
-                {% if current_user.role == 'student' %}
-                    <a href="{{ url_for('skills.student_dashboard') }}" class="px-5 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
-                        Go to Student Dashboard
-                    </a>
-                {% elif current_user.role == 'recruiter' %}
-                    <a href="{{ url_for('recruiter.search') }}" class="px-5 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
-                        Go to Recruiter Search
-                    </a>
-                {% elif current_user.role == 'college_admin' %}
-                    <a href="{{ url_for('analytics.college_dashboard') }}" class="px-5 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
-                        Go to College Dashboard
-                    </a>
-                {% endif %}
-            {% else %}
-                <a href="{{ url_for('auth.signup') }}" class="px-5 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
-                    Create Account
-                </a>
-                <a href="{{ url_for('auth.login') }}" class="px-5 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors">
-                    Log In
-                </a>
-            {% endif %}
-        </div>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.role == 'student' %}
+                            <a href="{{ url_for('skills.student_dashboard') }}" class="px-6 py-3 rounded-xl bg-white text-indigo-700 text-sm font-semibold shadow-sm hover:bg-indigo-50 btn-interactive">
+                                Open My Dashboard &rarr;
+                            </a>
+                        {% elif current_user.role == 'recruiter' %}
+                            <a href="{{ url_for('recruiter.search') }}" class="px-6 py-3 rounded-xl bg-white text-indigo-700 text-sm font-semibold shadow-sm hover:bg-indigo-50 btn-interactive">
+                                Search Verified Talent &rarr;
+                            </a>
+                        {% elif current_user.role == 'college_admin' %}
+                            <a href="{{ url_for('analytics.college_dashboard') }}" class="px-6 py-3 rounded-xl bg-white text-indigo-700 text-sm font-semibold shadow-sm hover:bg-indigo-50 btn-interactive">
+                                Open College Analytics &rarr;
+                            </a>
+                        {% endif %}
+                    {% else %}
+                        <a href="{{ url_for('auth.signup') }}" class="px-6 py-3 rounded-xl bg-white text-indigo-700 text-sm font-semibold shadow-sm hover:bg-indigo-50 btn-interactive">
+                            Get Started Free &rarr;
+                        </a>
+                        <a href="{{ url_for('auth.login') }}" class="px-6 py-3 rounded-xl border border-white/25 bg-white/10 text-white text-sm font-semibold hover:bg-white/20 btn-interactive">
+                            Sign In
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <h2 class="font-semibold text-slate-900 mb-1">Verified Skills Only</h2>
-                <p class="text-slate-600">Rankings, matching, and passports rely strictly on verified evidence.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <h2 class="font-semibold text-slate-900 mb-1">Deterministic Scoring</h2>
-                <p class="text-slate-600">Formulas compute scores and gaps; the AI assistant only explains them.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <h2 class="font-semibold text-slate-900 mb-1">Zero Punishment</h2>
-                <p class="text-slate-600">Integrity flags mean a result is not accepted, with clear retry paths.</p>
+            <!-- Interactive Floating Role Preview Widget -->
+            <div class="lg:col-span-5">
+                <div class="float-slow bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 shadow-2xl space-y-4">
+                    <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-200">Interactive Workflow</span>
+                        <div class="flex gap-1" id="hero-preview-tabs">
+                            <button type="button" data-preview-tab="student"
+                                    class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-indigo-900 transition-all">
+                                Student
+                            </button>
+                            <button type="button" data-preview-tab="college"
+                                    class="px-2.5 py-1 rounded-lg text-xs font-semibold text-indigo-100 hover:bg-white/15 transition-all">
+                                College
+                            </button>
+                            <button type="button" data-preview-tab="recruiter"
+                                    class="px-2.5 py-1 rounded-lg text-xs font-semibold text-indigo-100 hover:bg-white/15 transition-all">
+                                Recruiter
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="preview-student" class="tab-panel-animated space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-bold text-white">Python Developer Passport</p>
+                                <p class="text-xs text-indigo-200">Verified Skills Only &middot; QR Signed</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
+                                88% Ready
+                            </span>
+                        </div>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex items-center justify-between bg-white/10 rounded-lg px-3 py-2">
+                                <span>Python &middot; GitHub + Viva (86/100)</span>
+                                <span class="text-emerald-300 font-semibold">Verified</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white/10 rounded-lg px-3 py-2">
+                                <span>Flask &middot; Codebase Structure Check</span>
+                                <span class="text-sky-300 font-semibold">+260 pts</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="preview-college" class="hidden tab-panel-animated space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-bold text-white">XYZ Engineering College</p>
+                                <p class="text-xs text-indigo-200">Aggregate-Only Cohort Insights</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-400/25 text-indigo-100 border border-indigo-300/30">
+                                Cohort View
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="bg-white/10 rounded-lg p-3">
+                                <p class="text-indigo-200">Linked Cohort</p>
+                                <p class="text-lg font-bold text-white">64 Students</p>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-3">
+                                <p class="text-indigo-200">Privacy Gate</p>
+                                <p class="text-lg font-bold text-emerald-300">Zero PII</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="preview-recruiter" class="hidden tab-panel-animated space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-bold text-white">Verified Talent Matching</p>
+                                <p class="text-xs text-indigo-200">Ranked strictly by proven skills</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30">
+                                Consent Gated
+                            </span>
+                        </div>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex items-center justify-between bg-white/10 rounded-lg px-3 py-2">
+                                <span>#1 Aarav Deshmukh &middot; Baner, Pune</span>
+                                <span class="text-emerald-300 font-semibold">92% Match</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white/10 rounded-lg px-3 py-2">
+                                <span>#2 Meera Kulkarni &middot; Hinjewadi</span>
+                                <span class="text-sky-300 font-semibold">84% Match</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+
+    <!-- Animated Platform Stats -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-4" data-reveal>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs interactive-card">
+            <p class="text-xs font-medium text-slate-500">Verification Stages</p>
+            <p class="text-3xl font-extrabold text-indigo-600 mt-1 count-up" data-target="4">4</p>
+            <p class="text-xs text-slate-500 mt-1">Unverified to Fully Verified</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs interactive-card">
+            <p class="text-xs font-medium text-slate-500">Evidence Modes</p>
+            <p class="text-3xl font-extrabold text-emerald-600 mt-1 count-up" data-target="4">4</p>
+            <p class="text-xs text-slate-500 mt-1">Test, GitHub, Project, Cert</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs interactive-card">
+            <p class="text-xs font-medium text-slate-500">AI Viva Threshold</p>
+            <p class="text-3xl font-extrabold text-sky-600 mt-1 count-up" data-target="70" data-suffix="%">70%</p>
+            <p class="text-xs text-slate-500 mt-1">Required on code &amp; certs</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs interactive-card">
+            <p class="text-xs font-medium text-slate-500">Pune Local Ranking</p>
+            <p class="text-3xl font-extrabold text-slate-900 mt-1 count-up" data-target="15" data-suffix="+">15+</p>
+            <p class="text-xs text-slate-500 mt-1">Maharashtra &middot; Pune Areas</p>
+        </div>
+    </section>
+
+    <!-- Core Feature Pillars -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-5 text-sm">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs interactive-card" data-reveal>
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 font-bold flex items-center justify-center mb-4">1</div>
+            <h2 class="text-base font-semibold text-slate-900 mb-1.5">Verified Proof</h2>
+            <p class="text-slate-600 leading-relaxed">Validate abilities through adaptive skill tests, GitHub repository analysis, certificate vision checks, and interactive AI vivas.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs interactive-card" data-reveal>
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 font-bold flex items-center justify-center mb-4">2</div>
+            <h2 class="text-base font-semibold text-slate-900 mb-1.5">AI Career Roadmap</h2>
+            <p class="text-slate-600 leading-relaxed">Benchmark against live industry roles to uncover exact skill gaps, visual comparisons, and ordered projects to build next.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs interactive-card" data-reveal>
+            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 font-bold flex items-center justify-center mb-4">3</div>
+            <h2 class="text-base font-semibold text-slate-900 mb-1.5">Shareable Passports</h2>
+            <p class="text-slate-600 leading-relaxed">Generate tamper-evident, job-tailored Skill Passports with QR verification links and formatted PDFs for hiring teams.</p>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        const tabs = document.querySelectorAll("[data-preview-tab]");
+        const panels = {
+            student: document.getElementById("preview-student"),
+            college: document.getElementById("preview-college"),
+            recruiter: document.getElementById("preview-recruiter"),
+        };
+        tabs.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const target = btn.dataset.previewTab;
+                tabs.forEach((b) => {
+                    const active = b.dataset.previewTab === target;
+                    b.classList.toggle("bg-white", active);
+                    b.classList.toggle("text-indigo-900", active);
+                    b.classList.toggle("text-indigo-100", !active);
+                });
+                Object.entries(panels).forEach(([key, panel]) => {
+                    if (panel) panel.classList.toggle("hidden", key !== target);
+                });
+            });
+        });
+    })();
+</script>
 {% endblock %}

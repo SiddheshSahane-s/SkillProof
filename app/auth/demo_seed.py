@@ -11,6 +11,7 @@ from app.gap_engine.models import Job
 from app.gap_engine.services import run_jd_pipeline
 from app.integrity.services import REFERENCE_SNIPPETS, run_integrity_pipeline
 from app.leaderboard.services import rebuild_leaderboards
+from app.locations import DEFAULT_DISTRICT, DEFAULT_STATE, PUNE_AREAS
 from app.scoring.services import award_points_for_evidence
 from app.skills.models import Skill, UserSkill
 from app.skills.services import seed_skill_ontology, transition_skill_status
@@ -66,8 +67,17 @@ def seed_synthetic_data(dataset_path: Path | str | None = None) -> dict:
         ("recruiter", demo_accounts["recruiter_email"]),
         ("college_admin", demo_accounts["college_admin_email"]),
     ):
-        if User.query.filter_by(email=email).first() is None:
-            register_user(email=email, password=default_pw, role=role)
+        existing = User.query.filter_by(email=email).first()
+        if existing is None:
+            register_user(
+                email=email,
+                password=default_pw,
+                role=role,
+                college_name=college.name if role == "college_admin" else None,
+            )
+        elif role == "college_admin" and existing.college_id is None:
+            existing.college_id = college.id
+            db.session.commit()
 
     skills_by_name = {s.name: s for s in Skill.query.all()}
 
@@ -79,14 +89,23 @@ def seed_synthetic_data(dataset_path: Path | str | None = None) -> dict:
         if existing_user is not None:
             continue
 
+        area_name = spec.get("area") or PUNE_AREAS[(idx - 1) % len(PUNE_AREAS)]
+        full_name = spec.get("full_name") or (
+            spec.get("username") or spec["email"].split("@", 1)[0]
+        ).replace("_", " ").title()
+
         user, err = register_user(
             email=spec["email"],
             password=default_pw,
             role="student",
             student_type=spec["account_type"],
             college_name=spec["college_name"],
-            city_or_state=spec["location"],
+            city_or_state=f"{area_name}, {DEFAULT_DISTRICT}, {DEFAULT_STATE}",
             username=spec.get("username"),
+            full_name=full_name,
+            state=DEFAULT_STATE,
+            district=DEFAULT_DISTRICT,
+            area=area_name,
         )
         if err or user is None:
             continue
@@ -198,6 +217,31 @@ def seed_synthetic_data(dataset_path: Path | str | None = None) -> dict:
                 flagged_repos += 1
 
     rebuild_leaderboards()
+
+    # Seed a few simulated recruiter contact requests so recruiter dashboard feels alive
+    from app.recruiter.models import ContactRequest
+
+    recruiter_user = User.query.filter_by(email=demo_accounts["recruiter_email"]).first()
+    if recruiter_user is not None and ContactRequest.query.filter_by(recruiter_id=recruiter_user.id).count() == 0:
+        sim_students = (
+            User.query.filter(
+                User.role == "student",
+                User.email.like("%@xyzcollege.edu"),
+            )
+            .order_by(User.id.asc())
+            .limit(4)
+            .all()
+        )
+        for idx_req, st in enumerate(sim_students):
+            db.session.add(
+                ContactRequest(
+                    recruiter_id=recruiter_user.id,
+                    student_id=st.id,
+                    status="accepted" if idx_req == 0 else "pending",
+                )
+            )
+        db.session.commit()
+
     total_students = User.query.filter_by(role="student").count()
     return {
         "students_created": students_created,

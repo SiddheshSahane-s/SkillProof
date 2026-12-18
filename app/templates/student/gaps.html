@@ -1,152 +1,271 @@
 {% extends "base.html" %}
 
-{% block title %}Skill-Gap Report — SkillProof{% endblock %}
+{% block title %}Skill-Gap Roadmap — SkillProof{% endblock %}
 
 {% block content %}
-<div class="space-y-6">
-    <!-- Role Selector & Role-Fit Card -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div class="grid grid-cols-1 lg:grid-cols-10 gap-6 items-start">
+    <!-- LEFT 30%: ChatGPT-Style Career Advisor Panel -->
+    <aside class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[560px] lg:h-[calc(100vh-8.5rem)] lg:sticky lg:top-4 overflow-hidden">
+        <div class="px-4 py-3.5 border-b border-slate-200 bg-slate-900 text-white flex items-center justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Deterministic Gap Engine</p>
-                <h1 class="text-2xl font-bold text-slate-900">
-                    Role Fit: {{ report.role_fit_pct }}%
-                    {% if report.role %}
-                        <span class="text-base font-normal text-slate-500">for {{ report.role }}</span>
-                    {% endif %}
-                </h1>
-                <p class="text-xs text-slate-500 mt-1">
-                    Computed from {{ report.jobs_analyzed }} job descriptions using verified skills only (unverified skills count as level 0.0).
-                </p>
+                <h2 class="text-sm font-semibold">SkillProof AI Advisor</h2>
+                <p class="text-[11px] text-slate-300">Ask anything about your {{ selected_role }} gaps</p>
             </div>
-
-            <form method="get" action="{{ url_for('gap_engine.student_gaps') }}" class="flex items-center gap-2">
-                <select name="role" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
-                    {% for r in roles %}
-                        <option value="{{ r }}" {% if r == selected_role %}selected{% endif %}>{{ r }}</option>
-                    {% endfor %}
-                    {% if not roles %}
-                        <option value="{{ selected_role }}">{{ selected_role }}</option>
-                    {% endif %}
-                </select>
-                <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
-                    Analyze Role
-                </button>
-            </form>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
         </div>
 
-        <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
-            <div class="bg-indigo-600 h-3 rounded-full" style="width: {{ report.role_fit_pct }}%;"></div>
-        </div>
-    </div>
-
-    <!-- AI Explanation Assistant -->
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
-        <div class="flex items-center justify-between gap-3">
-            <div>
-                <h2 class="text-lg font-semibold text-slate-900">Career Explanation Assistant</h2>
-                <p class="text-xs text-slate-500">Receives only the computed JSON report above and explains it without modifying numbers.</p>
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50 text-sm">
+            <div class="flex flex-col items-start">
+                <div class="max-w-[92%] rounded-2xl rounded-tl-sm bg-white border border-slate-200 px-3.5 py-2.5 text-slate-700 shadow-sm text-xs leading-relaxed">
+                    <p class="font-semibold text-indigo-700 mb-1">Summary for {{ selected_role }}</p>
+                    <p>
+                        Your current readiness is <strong>{{ report.role_fit_pct }}%</strong> based on {{ report.jobs_analyzed }} job postings.
+                        {% if report.learning_order %}
+                            Start with <strong>{{ report.learning_order[0].skill_name }}</strong> next to raise your match fastest.
+                        {% else %}
+                            You are fully verified for all tracked skills in this role!
+                        {% endif %}
+                    </p>
+                </div>
             </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-2">
-            <input type="text" id="assistant-question" placeholder="Ask about your role fit or what to build first..." class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm">
-            <button type="button" id="ask-assistant-btn" data-role="{{ selected_role }}" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800">
-                Explain My Gap Report
+        <div class="px-3 pt-2 pb-1 bg-white border-t border-slate-100 flex flex-wrap gap-1.5">
+            <button type="button" class="quick-prompt-btn text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 transition-colors"
+                    data-prompt="What should I learn first and why?">
+                What to learn first?
+            </button>
+            <button type="button" class="quick-prompt-btn text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 transition-colors"
+                    data-prompt="Explain my current role readiness score and biggest gaps.">
+                Explain my score
+            </button>
+            <button type="button" class="quick-prompt-btn text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 transition-colors"
+                    data-prompt="Suggest a concrete project to close my top gap.">
+                Project idea
             </button>
         </div>
-        <div id="assistant-output" class="hidden p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-sm text-indigo-950"></div>
-    </div>
 
-    <!-- Topological Learning Order -->
-    {% if report.learning_order %}
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
-            <h2 class="text-lg font-semibold text-slate-900">Prerequisite-Ordered Learning Path</h2>
-            <p class="text-xs text-slate-500">Ordered by prerequisite dependencies first, then highest gap descending.</p>
-            <div class="flex flex-wrap gap-2">
-                {% for step in report.learning_order %}
-                    <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800">
-                        {{ step.learning_step }}. {{ step.skill_name }} (gap {{ step.gap }})
-                    </span>
-                {% endfor %}
+        <form id="assistant-chat-form" class="p-3 bg-white border-t border-slate-200">
+            <div class="flex items-end gap-2 bg-slate-100 rounded-xl border border-slate-200 px-3 py-2 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:bg-white">
+                <textarea id="assistant-question" rows="2" placeholder="Message SkillProof Advisor..."
+                          class="flex-1 bg-transparent text-xs sm:text-sm text-slate-900 placeholder-slate-400 resize-none focus:outline-none"></textarea>
+                <button type="submit" id="ask-assistant-btn" data-role="{{ selected_role }}"
+                        class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition-colors shrink-0">
+                    Send
+                </button>
+            </div>
+        </form>
+    </aside>
+
+    <!-- RIGHT 70%: Visual Skill-Gap Analysis & Learning Roadmap -->
+    <div class="lg:col-span-7 space-y-6">
+        <!-- Role Header & Readiness Progress -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Role Readiness</p>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">
+                        {{ report.role_fit_pct }}% Ready
+                        {% if report.role %}
+                            <span class="text-base font-normal text-slate-500">for {{ report.role }}</span>
+                        {% endif %}
+                    </h1>
+                </div>
+
+                <form method="get" action="{{ url_for('gap_engine.student_gaps') }}" class="flex items-center gap-2">
+                    <select name="role" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                        {% for r in roles %}
+                            <option value="{{ r }}" {% if r == selected_role %}selected{% endif %}>{{ r }}</option>
+                        {% endfor %}
+                        {% if not roles %}
+                            <option value="{{ selected_role }}">{{ selected_role }}</option>
+                        {% endif %}
+                    </select>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
+                        Switch Role
+                    </button>
+                </form>
+            </div>
+
+            <div class="w-full bg-slate-100 rounded-full h-3.5 overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-500 to-emerald-500 h-3.5 rounded-full transition-all" style="width: {{ report.role_fit_pct }}%;"></div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <p class="text-xs text-emerald-700 font-medium">Verified Strengths</p>
+                    <p class="text-xl font-bold text-emerald-900">{{ report.strengths | length }}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                    <p class="text-xs text-rose-700 font-medium">Skills to Improve</p>
+                    <p class="text-xl font-bold text-rose-900">{{ report.gaps | length }}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <p class="text-xs text-slate-600 font-medium">Jobs Benchmarked</p>
+                    <p class="text-xl font-bold text-slate-900">{{ report.jobs_analyzed }}</p>
+                </div>
             </div>
         </div>
-    {% endif %}
 
-    <!-- Ranked Gaps with Reasons & Suggested Projects -->
-    <div class="space-y-4">
-        <h2 class="text-lg font-semibold text-slate-900">Ranked Skill Gaps</h2>
-        {% if report.gaps %}
-            {% for gap in report.gaps %}
-                <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <span class="text-xs font-semibold text-indigo-600">Step #{{ gap.learning_step }} in roadmap</span>
-                            <h3 class="text-lg font-semibold text-slate-900">
-                                {{ gap.skill_name }}
-                                <span class="ml-1 text-xs font-normal px-2 py-0.5 rounded bg-slate-100 text-slate-600">{{ gap.domain }}</span>
-                            </h3>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-sm font-bold text-rose-700">Gap: {{ gap.gap }}</span>
-                            <p class="text-xs text-slate-500">Demand: {{ gap.demand_pct }}% &middot; {{ gap.verified_status_label }}</p>
-                        </div>
-                    </div>
-
-                    <p class="text-sm text-slate-700">{{ gap.reason }}</p>
-                    <p class="text-xs text-slate-500">{{ gap.evidence }}</p>
-
-                    {% if gap.prerequisites %}
-                        <p class="text-xs text-slate-500">Prerequisites: {{ gap.prerequisites | join(", ") }}</p>
-                    {% endif %}
-
-                    {% if gap.suggested_project %}
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-600">Suggested Project</p>
-                            <p class="text-sm font-semibold text-slate-900 mt-0.5">{{ gap.suggested_project.title }}</p>
-                            <p class="text-xs text-slate-600 mt-1">{{ gap.suggested_project.summary }}</p>
-                            <p class="text-xs text-indigo-700 mt-1">Deliverable: {{ gap.suggested_project.deliverable }}</p>
-                        </div>
-                    {% endif %}
+        <!-- Visual Demand vs Current Level Graph -->
+        {% if report.gaps or report.strengths %}
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <h2 class="text-base font-semibold text-slate-900 mb-1">Role Demand vs. Your Verified Level</h2>
+                <p class="text-xs text-slate-500 mb-4">Compare how frequently employers require each skill against your verified mastery %.</p>
+                <div class="h-64">
+                    <canvas id="gapComparisonChart"></canvas>
                 </div>
-            {% endfor %}
-        {% else %}
-            <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
-                No remaining skill gaps for this role (or no job descriptions loaded yet).
             </div>
         {% endif %}
+
+        <!-- Step-by-Step Learning Path -->
+        <div class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-slate-900">Your Learning Roadmap</h2>
+                <span class="text-xs text-slate-500">Ordered by prerequisites &amp; priority</span>
+            </div>
+
+            {% if report.gaps %}
+                {% for gap in report.gaps %}
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                                    {{ gap.learning_step }}
+                                </span>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h3 class="text-base font-bold text-slate-900">{{ gap.skill_name }}</h3>
+                                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">{{ gap.domain }}</span>
+                                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">{{ gap.verified_status_label }}</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 mt-1">
+                                        Needed in <strong>{{ gap.demand_pct }}%</strong> of {{ selected_role }} roles &middot; Current verification: {{ (gap.verified_level * 100) | round(0) }}%
+                                    </p>
+                                    {% if gap.prerequisites %}
+                                        <p class="text-[11px] text-slate-500 mt-0.5">Learn after: {{ gap.prerequisites | join(", ") }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <a href="{{ url_for('evidence.student_assessment', skill_id=gap.skill_id) }}"
+                               class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold hover:bg-indigo-100 shrink-0">
+                                Verify Skill &rarr;
+                            </a>
+                        </div>
+
+                        {% if gap.suggested_project %}
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+                                <p class="font-semibold text-slate-800">Recommended Project: {{ gap.suggested_project.title }}</p>
+                                <p class="text-slate-600">{{ gap.suggested_project.summary }}</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+                    No remaining skill gaps for this role!
+                </div>
+            {% endif %}
+        </div>
     </div>
 </div>
+
+<script type="application/json" id="gap-chart-data">{{
+    {
+        "labels": ((report.gaps[:7] + report.strengths[:3]) | map(attribute='skill_name') | list),
+        "demand": ((report.gaps[:7] + report.strengths[:3]) | map(attribute='demand_pct') | list),
+        "verified": ((report.gaps[:7] + report.strengths[:3]) | map(attribute='verified_level') | list)
+    } | tojson
+}}</script>
 {% endblock %}
 
 {% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
     (function () {
-        const btn = document.getElementById("ask-assistant-btn");
-        const input = document.getElementById("assistant-question");
-        const out = document.getElementById("assistant-output");
-        if (!btn || !out) return;
+        const rawChart = document.getElementById("gap-chart-data");
+        const canvas = document.getElementById("gapComparisonChart");
+        if (rawChart && canvas && typeof Chart !== "undefined") {
+            const c = JSON.parse(rawChart.textContent);
+            const verifiedPct = c.verified.map((v) => Math.round(v * 100));
+            new Chart(canvas, {
+                type: "bar",
+                data: {
+                    labels: c.labels,
+                    datasets: [
+                        { label: "Employer Demand %", data: c.demand, backgroundColor: "#cbd5e1", borderRadius: 5 },
+                        { label: "Your Verified %", data: verifiedPct, backgroundColor: "#4f46e5", borderRadius: 5 }
+                    ]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, max: 100 } }
+                }
+            });
+        }
 
-        btn.addEventListener("click", async () => {
-            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute("content") || "";
+        const chatForm = document.getElementById("assistant-chat-form");
+        const chatBox = document.getElementById("chat-messages");
+        const input = document.getElementById("assistant-question");
+        const btn = document.getElementById("ask-assistant-btn");
+        if (!chatForm || !chatBox || !input || !btn) return;
+
+        function appendBubble(text, isUser) {
+            const wrap = document.createElement("div");
+            wrap.className = "flex flex-col " + (isUser ? "items-end" : "items-start");
+            const bubble = document.createElement("div");
+            bubble.className = isUser
+                ? "max-w-[88%] rounded-2xl rounded-tr-sm bg-indigo-600 text-white px-3.5 py-2.5 text-xs leading-relaxed shadow-sm"
+                : "max-w-[92%] rounded-2xl rounded-tl-sm bg-white border border-slate-200 px-3.5 py-2.5 text-slate-700 text-xs leading-relaxed shadow-sm whitespace-pre-line";
+            bubble.textContent = text;
+            wrap.appendChild(bubble);
+            chatBox.appendChild(wrap);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            return bubble;
+        }
+
+        async function sendMessage(questionText) {
+            const q = (questionText || "").trim();
+            if (!q) return;
+            appendBubble(q, true);
+            input.value = "";
+            const loadingBubble = appendBubble("Thinking...", false);
             btn.disabled = true;
-            btn.textContent = "Explaining...";
+
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute("content") || "";
             try {
                 const resp = await fetch("/api/assistant/explain", {
                     method: "POST",
                     headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken },
-                    body: JSON.stringify({
-                        role: btn.dataset.role,
-                        question: input?.value || ""
-                    })
+                    body: JSON.stringify({ role: btn.dataset.role, question: q })
                 });
                 const data = await resp.json();
-                out.textContent = data.explanation || "Unable to generate explanation.";
-                out.classList.remove("hidden");
+                loadingBubble.textContent = data.explanation || "Unable to generate explanation.";
+            } catch (_err) {
+                loadingBubble.textContent = "Could not reach advisor right now. Please try again.";
             } finally {
                 btn.disabled = false;
-                btn.textContent = "Explain My Gap Report";
+                chatBox.scrollTop = chatBox.scrollHeight;
             }
+        }
+
+        chatForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            sendMessage(input.value);
+        });
+
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage(input.value);
+            }
+        });
+
+        document.querySelectorAll(".quick-prompt-btn").forEach((chip) => {
+            chip.addEventListener("click", () => {
+                sendMessage(chip.dataset.prompt);
+            });
         });
     })();
 </script>

@@ -148,6 +148,22 @@
         });
     }
 
+    const codingInput = document.getElementById("coding_answer");
+    if (codingInput) {
+        codingInput.addEventListener("keydown", (e) => {
+            if (e.key === "Tab") {
+                e.preventDefault();
+                const start = codingInput.selectionStart;
+                const end = codingInput.selectionEnd;
+                codingInput.value =
+                    codingInput.value.substring(0, start) +
+                    "    " +
+                    codingInput.value.substring(end);
+                codingInput.selectionStart = codingInput.selectionEnd = start + 4;
+            }
+        });
+    }
+
     if (form) {
         form.addEventListener("submit", async (e) => {
             e.preventDefault();

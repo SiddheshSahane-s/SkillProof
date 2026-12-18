@@ -88,4 +88,5 @@ class TestingConfig(Config):
     RATELIMIT_STORAGE_URI = "memory://"
     CELERY_BROKER_URL = "memory://"
     CELERY_RESULT_BACKEND = "cache+memory://"
+    LLM_API_KEY = ""
     WTF_CSRF_ENABLED = False

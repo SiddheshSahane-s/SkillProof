@@ -20,11 +20,12 @@ from flask import current_app, has_app_context
 from app.evidence.models import Evidence
 from app.extensions import db
 from app.integrity.models import IntegrityFlag
+from app.skills.models import Skill
 
 HIGH_CONFIDENCE_THRESHOLD = 0.70
 SIMILARITY_FLAG_THRESHOLD = 0.70
 AI_STYLE_FLAG_THRESHOLD = 0.72
-VIVA_PASS_SCORE = 60.0
+VIVA_PASS_SCORE = 70.0
 
 # Small reference set of common tutorial/boilerplate solutions for similarity checks.
 REFERENCE_SNIPPETS = {
@@ -427,46 +428,124 @@ def _extract_symbols_from_files(files: dict[str, str]) -> list[str]:
     return symbols[:10]
 
 
+def _build_evidence_context_summary(evidence: Evidence, corpus: dict[str, str], skill_name: str) -> str:
+    payload = evidence.payload or {}
+    if evidence.type == "github":
+        title = payload.get("repo_full_name") or "GitHub repository"
+        files_txt = "\n\n".join(
+            f"File: {fname}\n{content[:1200]}"
+            for fname, content in list(corpus.items())[:4]
+        )
+        return (
+            f"Skill: {skill_name}\nType: GitHub Repository ({title})\n"
+            f"AI Codebase Review: {json.dumps(payload.get('codebase_review') or {})}\n"
+            f"Files:\n{files_txt or 'No raw files available; ask about repository architecture, commits, and trade-offs.'}"
+        )
+    if evidence.type == "certificate":
+        title = payload.get("title") or payload.get("filename") or "Certificate"
+        issuer = payload.get("issuer") or "Issuer not specified"
+        extracted = payload.get("extracted_text") or ""
+        return (
+            f"Skill: {skill_name}\nType: Certificate ({title})\n"
+            f"Issuer: {issuer}\nExtracted Content:\n{extracted[:2000]}"
+        )
+    title = payload.get("title") or "Manual Project"
+    desc = payload.get("description") or ""
+    files_txt = "\n\n".join(
+        f"File: {fname}\n{content[:1200]}"
+        for fname, content in list(corpus.items())[:4]
+    )
+    return (
+        f"Skill: {skill_name}\nType: Manual Project ({title})\n"
+        f"URL: {payload.get('project_url', '')}\nDescription:\n{desc[:1500]}\n"
+        f"AI Codebase Review: {json.dumps(payload.get('codebase_review') or {})}\n"
+        f"Uploaded Files:\n{files_txt or 'No files uploaded; focus on project description and design.'}"
+    )
+
+
+def _format_evidence_display_name(ev: Evidence, skill: Skill | None) -> str:
+    skill_label = skill.name if skill else f"Skill #{ev.skill_id}"
+    payload = ev.payload or {}
+    if ev.type == "github":
+        detail = payload.get("repo_full_name") or "GitHub Repository"
+        return f"{skill_label} — GitHub Repo ({detail})"
+    if ev.type == "certificate":
+        detail = payload.get("title") or payload.get("filename") or "Certificate"
+        return f"{skill_label} — Certificate ({detail})"
+    if ev.type == "project":
+        detail = payload.get("title") or "Manual Project"
+        return f"{skill_label} — Project ({detail})"
+    return f"{skill_label} — Assessment"
+
+
 def generate_viva_questions(
     user_id: int,
     evidence_id: int,
     *,
     repo_files: dict[str, str] | None = None,
     use_llm: bool = True,
+    force_regenerate: bool = False,
 ) -> tuple[dict | None, str | None]:
-    """Generate 3 viva questions grounded in the student's own repository/project."""
+    """Generate 3 viva questions tailored to the repo, project, or certificate."""
     evidence = db.session.get(Evidence, evidence_id)
     if evidence is None or evidence.user_id != user_id:
         return None, "Evidence record not found."
+
+    skill = db.session.get(Skill, evidence.skill_id)
+    skill_name = skill.name if skill else f"Skill #{evidence.skill_id}"
 
     payload = dict(evidence.payload or {})
     if repo_files:
         payload["files"] = {str(k): str(v) for k, v in repo_files.items()}
 
+    existing_qs = payload.get("viva_questions")
+    existing_src = payload.get("viva_source")
+    if (
+        not force_regenerate
+        and isinstance(existing_qs, list)
+        and len(existing_qs) == 3
+        and (existing_src == "gemini" or not use_llm)
+    ):
+        return {
+            "evidence_id": evidence.id,
+            "skill_name": skill_name,
+            "skill_domain": skill.domain if skill else "",
+            "evidence_title": _format_evidence_display_name(evidence, skill),
+            "evidence_type": evidence.type,
+            "codebase_review": payload.get("codebase_review"),
+            "questions": [
+                {"id": q["id"], "question": q["question"]} for q in existing_qs
+            ],
+        }, None
+
     corpus = _extract_code_corpus(evidence, files=repo_files)
-    file_names = list(corpus.keys()) or [payload.get("repo_full_name") or payload.get("title") or "submission"]
+    file_names = list(corpus.keys()) or [payload.get("repo_full_name") or payload.get("title") or skill_name]
     symbols = _extract_symbols_from_files(corpus)
 
     questions = None
-    if use_llm and corpus:
+    viva_source = "fallback"
+    if use_llm:
         from app.llm_client import chat_completion
 
-        snippet_summary = "\n\n".join(
-            f"File: {fname}\n{content[:1200]}"
-            for fname, content in list(corpus.items())[:4]
-        )
+        context_summary = _build_evidence_context_summary(evidence, corpus, skill_name)
+        nonce = uuid.uuid4().hex[:8]
         content = chat_completion(
             messages=[
                 {
                     "role": "system",
                     "content": (
-                        "Generate exactly 3 concise viva questions grounded in the student's files. "
+                        "Generate exactly 3 distinct, specific, non-generic technical viva questions strictly tailored "
+                        "to the student's skill AND their submitted repository files, manual project files/architecture, "
+                        "or extracted certificate topics. Never ask generic boilerplate questions. "
                         'Return strictly JSON: {"questions": [{"id": "v1", "question": "...", "expected_keywords": ["k1", "k2"]}]}.'
                     ),
                 },
-                {"role": "user", "content": snippet_summary},
+                {
+                    "role": "user",
+                    "content": f"{context_summary}\nSession nonce: {nonce}",
+                },
             ],
-            temperature=0.2,
+            temperature=0.5,
             json_mode=True,
         )
         if content:
@@ -486,59 +565,106 @@ def generate_viva_questions(
                         }
                         for idx, item in enumerate(raw_qs)
                     ]
+                    viva_source = "gemini"
             except Exception:
                 questions = None
 
     if questions is None:
-        primary_file = file_names[0]
-        primary_symbol = symbols[0] if symbols else "the main entry function"
-        secondary_symbol = symbols[1] if len(symbols) > 1 else "error handling and state flow"
+        if evidence.type == "certificate":
+            cert_title = payload.get("title") or payload.get("filename") or f"{skill_name} Certificate"
+            issuer = payload.get("issuer") or "the issuing organization"
+            questions = [
+                {
+                    "id": "v1",
+                    "question": f"What core {skill_name} concepts did you complete in '{cert_title}' from {issuer}?",
+                    "expected_keywords": [skill_name.lower(), "concept", "learned", "project", "practice"],
+                },
+                {
+                    "id": "v2",
+                    "question": f"Describe one hands-on task or problem you solved during '{cert_title}' and how you validated it.",
+                    "expected_keywords": [skill_name.lower(), "solved", "test", "built", "validate", "issue"],
+                },
+                {
+                    "id": "v3",
+                    "question": f"How would you apply {skill_name} from '{cert_title}' in a production engineering workflow?",
+                    "expected_keywords": [skill_name.lower(), "production", "api", "performance", "error", "design"],
+                },
+            ]
+        elif evidence.type == "project" and not corpus:
+            proj_title = payload.get("title") or f"{skill_name} Project"
+            questions = [
+                {
+                    "id": "v1",
+                    "question": f"Walk through the architecture and main data flow of '{proj_title}'.",
+                    "expected_keywords": [skill_name.lower(), "architecture", "input", "output", "flow"],
+                },
+                {
+                    "id": "v2",
+                    "question": f"How did you handle validation, edge cases, or failures in '{proj_title}'?",
+                    "expected_keywords": ["error", "invalid", "edge", "handle", "validation"],
+                },
+                {
+                    "id": "v3",
+                    "question": f"Why did you choose this {skill_name} stack for '{proj_title}', and how did you test it?",
+                    "expected_keywords": [skill_name.lower(), "test", "because", "verify", "trade"],
+                },
+            ]
+        else:
+            primary_file = file_names[0]
+            primary_symbol = symbols[0] if symbols else "the main entry function"
+            secondary_symbol = symbols[1] if len(symbols) > 1 else "error handling and state flow"
 
-        context_tokens = re.findall(r"[a-zA-Z_]{4,}", " ".join(corpus.values()).lower())
-        freq: dict[str, int] = {}
-        for tok in context_tokens:
-            if tok not in ("return", "import", "from", "class", "true", "false", "none", "self"):
-                freq[tok] = freq.get(tok, 0) + 1
-        top_terms = [
-            term for term, _ in sorted(freq.items(), key=lambda kv: -kv[1])[:6]
-        ] or ["input", "output", "validation"]
+            context_tokens = re.findall(r"[a-zA-Z_]{4,}", " ".join(corpus.values()).lower())
+            freq: dict[str, int] = {}
+            for tok in context_tokens:
+                if tok not in ("return", "import", "from", "class", "true", "false", "none", "self"):
+                    freq[tok] = freq.get(tok, 0) + 1
+            top_terms = [
+                term for term, _ in sorted(freq.items(), key=lambda kv: -kv[1])[:6]
+            ] or ["input", "output", "validation"]
 
-        questions = [
-            {
-                "id": "v1",
-                "question": (
-                    f"In `{primary_file}`, walk through what `{primary_symbol}` receives, "
-                    "transforms, and returns."
-                ),
-                "expected_keywords": list(
-                    {primary_symbol.lower(), primary_file.lower().split(".")[0], *top_terms[:3]}
-                ),
-            },
-            {
-                "id": "v2",
-                "question": (
-                    f"How does your implementation handle edge cases or invalid inputs around `{secondary_symbol}`?"
-                ),
-                "expected_keywords": list(
-                    {"error", "invalid", "empty", "check", "edge", "handle", *top_terms[:3]}
-                ),
-            },
-            {
-                "id": "v3",
-                "question": (
-                    f"Why did you structure `{primary_file}` this way, and what trade-off or test verifies it works?"
-                ),
-                "expected_keywords": list(
-                    {"test", "because", "verify", "structure", "performance", "clean", *top_terms[:3]}
-                ),
-            },
-        ]
+            questions = [
+                {
+                    "id": "v1",
+                    "question": (
+                        f"In `{primary_file}`, walk through what `{primary_symbol}` receives, "
+                        "transforms, and returns."
+                    ),
+                    "expected_keywords": list(
+                        {primary_symbol.lower(), primary_file.lower().split(".")[0], *top_terms[:3]}
+                    ),
+                },
+                {
+                    "id": "v2",
+                    "question": (
+                        f"How does your implementation handle edge cases or invalid inputs around `{secondary_symbol}`?"
+                    ),
+                    "expected_keywords": list(
+                        {"error", "invalid", "empty", "check", "edge", "handle", *top_terms[:3]}
+                    ),
+                },
+                {
+                    "id": "v3",
+                    "question": (
+                        f"Why did you structure `{primary_file}` this way, and what trade-off or test verifies it works?"
+                    ),
+                    "expected_keywords": list(
+                        {"test", "because", "verify", "structure", "performance", "clean", *top_terms[:3]}
+                    ),
+                },
+            ]
 
     payload["viva_questions"] = questions
+    payload["viva_source"] = viva_source
     evidence.payload = payload
     db.session.commit()
     return {
         "evidence_id": evidence.id,
+        "skill_name": skill_name,
+        "skill_domain": skill.domain if skill else "",
+        "evidence_title": _format_evidence_display_name(evidence, skill),
+        "evidence_type": evidence.type,
+        "codebase_review": payload.get("codebase_review"),
         "questions": [
             {"id": q["id"], "question": q["question"]} for q in questions
         ],
@@ -549,11 +675,16 @@ def submit_viva_answers(
     user_id: int,
     evidence_id: int,
     answers: dict[str, str],
+    *,
+    use_llm: bool = True,
 ) -> tuple[dict | None, str | None]:
-    """Score the student's 3 viva answers; passing flips rejected evidence to accepted."""
+    """Score the student's 3 viva answers (70/100+ passes); awards codebase-adjusted points."""
     evidence = db.session.get(Evidence, evidence_id)
     if evidence is None or evidence.user_id != user_id:
         return None, "Evidence record not found."
+
+    skill = db.session.get(Skill, evidence.skill_id)
+    skill_name = skill.name if skill else f"Skill #{evidence.skill_id}"
 
     payload = dict(evidence.payload or {})
     questions = payload.get("viva_questions")
@@ -566,33 +697,83 @@ def submit_viva_answers(
         questions = payload.get("viva_questions", [])
 
     per_question = []
-    total_points = 0.0
-    max_per_q = 100.0 / len(questions) if questions else 100.0
+    final_score = None
+    ai_feedback = None
 
-    for q in questions:
-        ans = str((answers or {}).get(q["id"]) or "").strip()
-        words = re.findall(r"[a-zA-Z0-9_]+", ans.lower())
-        expected_kw = [kw.lower() for kw in q.get("expected_keywords", [])]
-        matched_kw = [kw for kw in expected_kw if kw in ans.lower()]
+    if use_llm and questions:
+        from app.llm_client import chat_completion
 
-        length_score = min(0.5, len(words) / 20.0)
-        keyword_score = 0.5 if matched_kw else (0.25 if len(words) >= 8 else 0.0)
-        q_fraction = min(1.0, length_score + keyword_score) if len(words) >= 4 else 0.0
-        q_score = round(max_per_q * q_fraction, 2)
-        total_points += q_score
-        per_question.append(
+        qa_pairs = [
             {
                 "id": q["id"],
-                "score": q_score,
-                "matched_keywords": matched_kw,
+                "question": q["question"],
+                "student_answer": str((answers or {}).get(q["id"]) or "").strip(),
             }
-        )
+            for q in questions
+        ]
+        # Skip LLM grading if student gave trivial blank answers
+        if all(len(item["student_answer"].split()) >= 4 for item in qa_pairs):
+            eval_prompt = (
+                f"Skill: {skill_name}\nEvidence Type: {evidence.type}\n"
+                f"Submission Context: {payload.get('repo_full_name') or payload.get('title') or skill_name}\n"
+                f"Q&A Pairs:\n{json.dumps(qa_pairs)}"
+            )
+            content = chat_completion(
+                messages=[
+                    {
+                        "role": "system",
+                        "content": (
+                            "Grade the student's 3 viva answers fairly out of 100 based on technical accuracy, "
+                            "specificity to their submission, and clarity. Pass threshold is 70/100. "
+                            'Return strictly JSON: {"total_score": 0-100, "feedback": "...", '
+                            '"per_question": [{"id": "v1", "score": 0-33.3}]}.'
+                        ),
+                    },
+                    {"role": "user", "content": eval_prompt},
+                ],
+                temperature=0.1,
+                json_mode=True,
+            )
+            if content:
+                try:
+                    parsed = json.loads(content)
+                    raw_score = float(parsed.get("total_score", 0.0))
+                    final_score = round(max(0.0, min(100.0, raw_score)), 2)
+                    ai_feedback = str(parsed.get("feedback", "")).strip() or None
+                    per_question = parsed.get("per_question") or []
+                except Exception:
+                    final_score = None
 
-    final_score = round(total_points, 2)
+    if final_score is None:
+        total_points = 0.0
+        max_per_q = 100.0 / len(questions) if questions else 100.0
+        per_question = []
+        for q in questions:
+            ans = str((answers or {}).get(q["id"]) or "").strip()
+            words = re.findall(r"[a-zA-Z0-9_]+", ans.lower())
+            expected_kw = [kw.lower() for kw in q.get("expected_keywords", [])]
+            matched_kw = [kw for kw in expected_kw if kw in ans.lower()]
+
+            length_score = min(0.5, len(words) / 20.0)
+            keyword_score = 0.5 if matched_kw else (0.25 if len(words) >= 8 else 0.0)
+            q_fraction = min(1.0, length_score + keyword_score) if len(words) >= 4 else 0.0
+            q_score = round(max_per_q * q_fraction, 2)
+            total_points += q_score
+            per_question.append(
+                {
+                    "id": q["id"],
+                    "score": q_score,
+                    "matched_keywords": matched_kw,
+                }
+            )
+        final_score = round(total_points, 2)
+
     viva_passed = final_score >= VIVA_PASS_SCORE
 
     payload["viva_score"] = final_score
     payload["viva_passed"] = viva_passed
+    if ai_feedback:
+        payload["viva_feedback"] = ai_feedback
     payload["viva_answers"] = {q["id"]: str((answers or {}).get(q["id"]) or "") for q in questions}
     if viva_passed:
         evidence.accepted = True
@@ -609,12 +790,16 @@ def submit_viva_answers(
     )
     from app.scoring.services import award_points_for_evidence
 
-    points_result = award_points_for_evidence(evidence.id)
+    difficulty = str(payload.get("difficulty") or "medium")
+    points_result = award_points_for_evidence(evidence.id, difficulty=difficulty)
 
     return {
         "evidence_id": evidence.id,
+        "skill_name": skill_name,
         "viva_score": final_score,
+        "pass_threshold": VIVA_PASS_SCORE,
         "viva_passed": viva_passed,
+        "viva_feedback": ai_feedback,
         "accepted": evidence.accepted,
         "per_question": per_question,
         "retry_allowed": True,
@@ -624,14 +809,16 @@ def submit_viva_answers(
 
 
 def get_student_integrity_flags(user_id: int) -> list[dict]:
-    """List integrity flags and evidence acceptance statuses for a student."""
-    evidences = (
-        Evidence.query.filter_by(user_id=user_id)
+    """List integrity flags and evidence acceptance statuses named by uploaded skill."""
+    rows = (
+        db.session.query(Evidence, Skill)
+        .outerjoin(Skill, Skill.id == Evidence.skill_id)
+        .filter(Evidence.user_id == user_id)
         .order_by(Evidence.created_at.desc(), Evidence.id.desc())
         .all()
     )
     items = []
-    for ev in evidences:
+    for ev, skill in rows:
         flags = (
             IntegrityFlag.query.filter_by(evidence_id=ev.id)
             .order_by(IntegrityFlag.confidence.desc())
@@ -642,13 +829,18 @@ def get_student_integrity_flags(user_id: int) -> list[dict]:
             {
                 "evidence_id": ev.id,
                 "skill_id": ev.skill_id,
+                "skill_name": skill.name if skill else f"Skill #{ev.skill_id}",
+                "skill_domain": skill.domain if skill else "",
+                "display_title": _format_evidence_display_name(ev, skill),
                 "type": ev.type,
                 "accepted": ev.accepted,
                 "viva_passed": bool(payload.get("viva_passed", False)),
+                "viva_score": payload.get("viva_score"),
+                "codebase_review": payload.get("codebase_review"),
                 "status_message": (
                     "Accepted"
                     if ev.accepted
-                    else "Not accepted (no points, status unchanged; retry or viva allowed)"
+                    else "Pending viva (70/100+ required) or retry allowed — no penalty"
                 ),
                 "flags": [
                     {

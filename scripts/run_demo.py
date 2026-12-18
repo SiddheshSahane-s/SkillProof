@@ -195,9 +195,9 @@ def run_8_step_demo(verbose: bool = True) -> dict:
 
         client.post(
             "/login",
-            data={"email": "admin_demo@pict.edu", "password": "DemoPassword123!"},
+            data={"email": "admin_demo@xyzcollege.edu", "password": "DemoPassword123!"},
         )
-        college = College.query.filter_by(name="PICT Engineering College").one()
+        college = College.query.filter_by(name="XYZ Engineering College").one()
         college_res = client.get(
             f"/api/college/analytics?college_id={college.id}"
         ).get_json()

@@ -5,54 +5,123 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{% block title %}SkillProof{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo-mark.png') }}">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    <style>
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+            }
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                animation: none !important;
+            }
+        }
+    </style>
     {% block head %}{% endblock %}
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
-    <nav class="bg-white border-b border-slate-200">
+    <div id="scroll-progress-bar" class="no-print" aria-hidden="true"></div>
+    <nav class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-xs no-print">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
-                <div class="flex items-center gap-3">
-                    <a href="{{ url_for('index') }}" class="text-xl font-bold tracking-tight text-indigo-600">
-                        SkillProof
+                <div class="flex items-center gap-3 shrink-0">
+                    <a href="{{ url_for('index') }}" class="flex items-center group" aria-label="SkillProof Home">
+                        <img src="{{ url_for('static', filename='img/logo.png') }}"
+                             alt="SkillProof"
+                             class="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]">
                     </a>
-                    <span class="hidden sm:inline-block text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
-                        Verified Skill Intelligence
+                    <span class="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                        <span class="pulse-dot"></span>
+                        Verified Skills
                     </span>
                 </div>
-                <div class="flex items-center gap-4 text-sm font-medium text-slate-600">
-                    <a href="{{ url_for('index') }}" class="hover:text-indigo-600 transition-colors">Home</a>
+
+                <div class="hidden md:flex items-center gap-1.5 text-sm font-medium text-slate-600">
+                    <a href="{{ url_for('index') }}" class="nav-link-pill hover:text-indigo-600 hover:bg-slate-100">Home</a>
                     {% if current_user.is_authenticated %}
                         {% if current_user.role == 'student' %}
-                            <a href="{{ url_for('skills.student_dashboard') }}" class="hover:text-indigo-600 transition-colors">Dashboard</a>
-                            <a href="{{ url_for('skills.student_skills') }}" class="hover:text-indigo-600 transition-colors">My Skills</a>
-                            <a href="{{ url_for('evidence.student_evidence') }}" class="hover:text-indigo-600 transition-colors">Evidence</a>
-                            <a href="{{ url_for('integrity.student_integrity') }}" class="hover:text-indigo-600 transition-colors">Integrity &amp; Viva</a>
-                            <a href="{{ url_for('leaderboard.student_leaderboard') }}" class="hover:text-indigo-600 transition-colors">Leaderboard</a>
-                            <a href="{{ url_for('gap_engine.student_gaps') }}" class="hover:text-indigo-600 transition-colors">Skill Gaps</a>
-                            <a href="{{ url_for('passport.student_passport') }}" class="hover:text-indigo-600 transition-colors">Passport</a>
-                            <a href="{{ url_for('auth.student_onboarding') }}" class="hover:text-indigo-600 transition-colors">Onboarding</a>
+                            <a href="{{ url_for('skills.student_dashboard') }}" class="nav-link-pill hover:text-indigo-600 hover:bg-slate-100">Dashboard</a>
+                            <a href="{{ url_for('skills.student_skills') }}" class="nav-link-pill hover:text-indigo-600 hover:bg-slate-100">My Skills</a>
+                            <a href="{{ url_for('evidence.student_evidence') }}" class="nav-link-pill hover:text-indigo-600 hover:bg-slate-100">Evidence</a>
+                            <a href="{{ url_for('integrity.student_integrity') }}" class="nav-link-pill hover:text-indigo-600 hover:bg-slate-100">Integrity &amp; Viva</a>
+                            <a href="{{ url_for('leaderboard.student_leaderboard') }}" class="nav-link-pill hover:text-indigo-600 hover:bg-slate-100">Leaderboard</a>
+                            <a href="{{ url_for('gap_engine.student_gaps') }}" class="nav-link-pill hover:text-indigo-600 hover:bg-slate-100">Skill Gaps</a>
+                            <a href="{{ url_for('passport.student_passport') }}" class="nav-link-pill hover:text-indigo-600 hover:bg-slate-100">Passport</a>
+                            <a href="{{ url_for('auth.student_profile') }}" class="nav-link-pill hover:text-indigo-600 hover:bg-slate-100">Profile Settings</a>
                         {% elif current_user.role == 'recruiter' %}
-                            <a href="{{ url_for('recruiter.search') }}" class="hover:text-indigo-600 transition-colors">Recruiter Search</a>
+                            <a href="{{ url_for('recruiter.search') }}" class="nav-link-pill hover:text-indigo-600 hover:bg-slate-100">Recruiter Search</a>
                         {% elif current_user.role == 'college_admin' %}
-                            <a href="{{ url_for('analytics.college_dashboard') }}" class="hover:text-indigo-600 transition-colors">College Dashboard</a>
+                            <a href="{{ url_for('analytics.college_dashboard') }}" class="nav-link-pill hover:text-indigo-600 hover:bg-slate-100">College Dashboard</a>
+                            <a href="{{ url_for('analytics.college_profile') }}" class="nav-link-pill hover:text-indigo-600 hover:bg-slate-100">College Profile</a>
                         {% endif %}
-                        <span class="hidden md:inline-block text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                        <span class="hidden lg:inline-block text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 ml-1">
                             {{ current_user.role }}
                         </span>
-                        <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+                        <button type="button" data-open-cmd title="Quick Jump (Ctrl+K)"
+                                class="ml-1 hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-medium text-slate-500 hover:border-indigo-300 hover:text-indigo-700 transition-colors">
+                            <span>Jump</span>
+                            <kbd class="px-1 py-0.5 rounded bg-white border border-slate-200 text-[10px]">Ctrl K</kbd>
+                        </button>
+                        <form method="post" action="{{ url_for('auth.logout') }}" class="inline ml-1">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <button type="submit" class="text-slate-600 hover:text-rose-600 transition-colors">
+                            <button type="submit" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition-colors">
                                 Log out
                             </button>
                         </form>
                     {% else %}
-                        <a href="{{ url_for('auth.login') }}" class="hover:text-indigo-600 transition-colors">Log in</a>
-                        <a href="{{ url_for('auth.signup') }}" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition-colors">
+                        <a href="{{ url_for('auth.login') }}" class="nav-link-pill hover:text-indigo-600 hover:bg-slate-100">Log in</a>
+                        <a href="{{ url_for('auth.signup') }}" class="ml-1 px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 btn-interactive">
                             Sign up
                         </a>
                     {% endif %}
                 </div>
+
+                <button type="button" id="nav-toggle" aria-expanded="false" aria-label="Toggle Menu"
+                        class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Drawer -->
+            <div id="mobile-nav" class="hidden md:hidden pb-4 pt-2 border-t border-slate-100 space-y-1 text-sm font-medium text-slate-700">
+                <a href="{{ url_for('index') }}" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">Home</a>
+                {% if current_user.is_authenticated %}
+                    {% if current_user.role == 'student' %}
+                        <a href="{{ url_for('skills.student_dashboard') }}" class="block px-3 py-2 rounded-lg hover:bg-indigo-50">Dashboard</a>
+                        <a href="{{ url_for('skills.student_skills') }}" class="block px-3 py-2 rounded-lg hover:bg-indigo-50">My Skills</a>
+                        <a href="{{ url_for('evidence.student_evidence') }}" class="block px-3 py-2 rounded-lg hover:bg-indigo-50">Evidence</a>
+                        <a href="{{ url_for('integrity.student_integrity') }}" class="block px-3 py-2 rounded-lg hover:bg-indigo-50">Integrity &amp; Viva</a>
+                        <a href="{{ url_for('leaderboard.student_leaderboard') }}" class="block px-3 py-2 rounded-lg hover:bg-indigo-50">Leaderboard</a>
+                        <a href="{{ url_for('gap_engine.student_gaps') }}" class="block px-3 py-2 rounded-lg hover:bg-indigo-50">Skill Gaps</a>
+                        <a href="{{ url_for('passport.student_passport') }}" class="block px-3 py-2 rounded-lg hover:bg-indigo-50">Passport</a>
+                        <a href="{{ url_for('auth.student_profile') }}" class="block px-3 py-2 rounded-lg hover:bg-indigo-50">Profile Settings</a>
+                    {% elif current_user.role == 'recruiter' %}
+                        <a href="{{ url_for('recruiter.search') }}" class="block px-3 py-2 rounded-lg hover:bg-indigo-50">Recruiter Search</a>
+                    {% elif current_user.role == 'college_admin' %}
+                        <a href="{{ url_for('analytics.college_dashboard') }}" class="block px-3 py-2 rounded-lg hover:bg-indigo-50">College Dashboard</a>
+                        <a href="{{ url_for('analytics.college_profile') }}" class="block px-3 py-2 rounded-lg hover:bg-indigo-50">College Profile</a>
+                    {% endif %}
+                    <form method="post" action="{{ url_for('auth.logout') }}" class="pt-1">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="w-full text-left px-3 py-2 rounded-lg text-rose-600 hover:bg-rose-50">Log out</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}" class="block px-3 py-2 rounded-lg hover:bg-indigo-50">Log in</a>
+                    <a href="{{ url_for('auth.signup') }}" class="block px-3 py-2 rounded-lg bg-indigo-600 text-white text-center">Sign up</a>
+                {% endif %}
             </div>
         </div>
     </nav>
@@ -60,7 +129,7 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
-                <div class="space-y-3 mb-6">
+                <div class="space-y-3 mb-6 no-print">
                     {% for category, message in messages %}
                         {% set alert_styles = {
                             'success': 'bg-emerald-50 border-emerald-200 text-emerald-800',
@@ -69,8 +138,9 @@
                             'warning': 'bg-amber-50 border-amber-200 text-amber-800',
                             'info': 'bg-sky-50 border-sky-200 text-sky-800'
                         } %}
-                        <div class="px-4 py-3 rounded-lg border text-sm {{ alert_styles.get(category, 'bg-slate-100 border-slate-300 text-slate-800') }}" role="alert">
-                            {{ message }}
+                        <div class="flash-toast flex items-center justify-between gap-3 px-4 py-3 rounded-xl border shadow-xs text-sm {{ alert_styles.get(category, 'bg-slate-100 border-slate-300 text-slate-800') }}" role="alert">
+                            <span>{{ message }}</span>
+                            <button type="button" data-flash-close class="text-xs opacity-60 hover:opacity-100 font-bold px-1.5 py-0.5 rounded">&times;</button>
                         </div>
                     {% endfor %}
                 </div>
@@ -80,16 +150,76 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="border-t border-slate-200 bg-white">
+    <footer class="border-t border-slate-200 bg-white no-print">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
-            <span>SkillProof</span>
+            <div class="flex items-center gap-2">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="SkillProof" class="h-5 w-auto object-contain opacity-85">
+                <span>&mdash; Evidence-Backed Talent Credentials</span>
+            </div>
             <div class="flex items-center gap-4">
-                <span>Verified skills only &middot; Formulas compute, LLM explains</span>
+                <span>Verified skills only &middot; Formulas compute, AI explains</span>
                 <a href="{{ url_for('limitations') }}" class="text-indigo-600 hover:underline">Limitations &amp; Privacy</a>
             </div>
         </div>
     </footer>
 
+    {% if current_user.is_authenticated %}
+    <!-- Quick-Jump Command Palette (Ctrl+K) -->
+    <div id="cmd-palette" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-start justify-center pt-24 px-4 no-print" role="dialog" aria-modal="true" aria-label="Quick navigation">
+        <div class="cmd-panel w-full max-w-lg bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+            <div class="flex items-center gap-3 px-4 py-3 border-b border-slate-100">
+                <span class="text-xs font-semibold text-indigo-600">GO TO</span>
+                <input type="text" id="cmd-palette-input" placeholder="Search pages (e.g., Passport, Viva, Leaderboard)..."
+                       class="flex-1 text-sm outline-none text-slate-900 placeholder:text-slate-400">
+                <button type="button" data-close-cmd="1" class="text-[11px] px-1.5 py-0.5 rounded border border-slate-200 text-slate-500 hover:bg-slate-50">Esc</button>
+            </div>
+            <div id="cmd-palette-list" class="max-h-72 overflow-y-auto p-2 space-y-0.5 text-sm">
+                <a href="{{ url_for('index') }}" data-keywords="home landing overview" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-700 hover:bg-indigo-50">
+                    <span>Home</span><span class="text-xs text-slate-400">/</span>
+                </a>
+                {% if current_user.role == 'student' %}
+                    <a href="{{ url_for('skills.student_dashboard') }}" data-keywords="dashboard profile graphs kpi overview" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-700 hover:bg-indigo-50">
+                        <span>Student Dashboard</span><span class="text-xs text-slate-400">Charts &amp; KPIs</span>
+                    </a>
+                    <a href="{{ url_for('skills.student_skills') }}" data-keywords="skills add assessment test timeline" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-700 hover:bg-indigo-50">
+                        <span>My Skills</span><span class="text-xs text-slate-400">Verify &amp; Test</span>
+                    </a>
+                    <a href="{{ url_for('evidence.student_evidence') }}" data-keywords="evidence github certificate project upload" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-700 hover:bg-indigo-50">
+                        <span>Submit Evidence</span><span class="text-xs text-slate-400">Repo / Cert / Files</span>
+                    </a>
+                    <a href="{{ url_for('integrity.student_integrity') }}" data-keywords="integrity viva review questions" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-700 hover:bg-indigo-50">
+                        <span>Integrity &amp; Viva</span><span class="text-xs text-slate-400">70/100+ Gate</span>
+                    </a>
+                    <a href="{{ url_for('leaderboard.student_leaderboard') }}" data-keywords="leaderboard ranking pune maharashtra points" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-700 hover:bg-indigo-50">
+                        <span>Leaderboard</span><span class="text-xs text-slate-400">Pune Rankings</span>
+                    </a>
+                    <a href="{{ url_for('gap_engine.student_gaps') }}" data-keywords="skill gaps ai advisor roadmap chat" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-700 hover:bg-indigo-50">
+                        <span>Skill Gaps &amp; AI Advisor</span><span class="text-xs text-slate-400">Chat + Roadmap</span>
+                    </a>
+                    <a href="{{ url_for('passport.student_passport') }}" data-keywords="passport qr pdf share verify" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-700 hover:bg-indigo-50">
+                        <span>Skill Passport</span><span class="text-xs text-slate-400">QR &amp; Print</span>
+                    </a>
+                    <a href="{{ url_for('auth.student_profile') }}" data-keywords="profile settings avatar photo edit bio" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-700 hover:bg-indigo-50">
+                        <span>Profile Settings</span><span class="text-xs text-slate-400">Edit Account</span>
+                    </a>
+                {% elif current_user.role == 'college_admin' %}
+                    <a href="{{ url_for('analytics.college_dashboard') }}" data-keywords="college dashboard analytics cohort charts" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-700 hover:bg-indigo-50">
+                        <span>College Dashboard</span><span class="text-xs text-slate-400">Cohort Analytics</span>
+                    </a>
+                    <a href="{{ url_for('analytics.college_profile') }}" data-keywords="college profile settings institution" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-700 hover:bg-indigo-50">
+                        <span>College Profile</span><span class="text-xs text-slate-400">Institution Settings</span>
+                    </a>
+                {% elif current_user.role == 'recruiter' %}
+                    <a href="{{ url_for('recruiter.search') }}" data-keywords="recruiter search candidates talent contact" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-700 hover:bg-indigo-50">
+                        <span>Recruiter Search</span><span class="text-xs text-slate-400">Match Talent</span>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/ui_effects.js') }}"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

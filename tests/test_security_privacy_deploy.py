@@ -75,9 +75,9 @@ class SecurityPrivacyDeployTests(unittest.TestCase):
         self.assertIn(b"webcam-consent-checkbox", test_page.data)
         self.assertIn(b"explicit consent", test_page.data)
 
-        lb_page = self.client.get("/student/leaderboard")
-        self.assertEqual(lb_page.status_code, 200)
-        self.assertIn(b"Opt in to public leaderboards", lb_page.data)
+        profile_page = self.client.get("/student/profile")
+        self.assertEqual(profile_page.status_code, 200)
+        self.assertIn(b"Show me on public leaderboards", profile_page.data)
 
     def test_magic_byte_validation_and_signed_upload_access(self):
         self._login("sec_student@example.com")

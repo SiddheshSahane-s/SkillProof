@@ -25,6 +25,7 @@ from app.evidence import bp
 from app.evidence.services import (
     build_github_oauth_url,
     exchange_github_code,
+    extract_uploaded_project_files,
     fetch_github_repos,
     fetch_github_user,
     generate_signed_upload_token,
@@ -36,12 +37,32 @@ from app.evidence.services import (
     submit_project_evidence,
     verify_signed_upload_token,
 )
-from app.extensions import limiter
-from app.skills.models import Skill
+from app.extensions import db, limiter
+from app.skills.models import Skill, UserSkill
 
 
 def _proctor_session_key(skill_id: int) -> str:
     return f"assessment_proctor_{skill_id}"
+
+
+def _spec_session_key(skill_id: int) -> str:
+    return f"assessment_spec_{skill_id}"
+
+
+def _get_student_listed_skills(user_id: int) -> list[Skill]:
+    return (
+        db.session.query(Skill)
+        .join(UserSkill, UserSkill.skill_id == Skill.id)
+        .filter(UserSkill.user_id == user_id)
+        .order_by(Skill.domain.asc(), Skill.name.asc())
+        .all()
+    )
+
+
+def _student_has_skill(user_id: int, skill_id: int | None) -> bool:
+    if skill_id is None:
+        return False
+    return db.session.get(UserSkill, (user_id, skill_id)) is not None
 
 
 def _upload_root() -> Path:
@@ -51,9 +72,10 @@ def _upload_root() -> Path:
 @bp.get("/student/test/<int:skill_id>")
 @role_required("student")
 def student_assessment(skill_id: int):
-    assessment = get_assessment_for_skill(skill_id)
+    assessment = get_assessment_for_skill(skill_id, use_llm=True)
     if assessment is None:
         abort(404)
+    session[_spec_session_key(skill_id)] = assessment
     session[_proctor_session_key(skill_id)] = {
         "tab_changes": 0,
         "multi_face_events": 0,
@@ -93,6 +115,7 @@ def assessment_submit(skill_id: int):
     payload = request.get_json(silent=True) or {}
     key = _proctor_session_key(skill_id)
     proctor_state = session.pop(key, {})
+    spec_override = session.pop(_spec_session_key(skill_id), None)
     result = submit_assessment(
         current_user.id,
         skill_id,
@@ -100,6 +123,7 @@ def assessment_submit(skill_id: int):
         coding_answer=payload.get("coding_answer") or "",
         proctoring_state=proctor_state,
         skipped=bool(payload.get("skipped", False)),
+        spec_override=spec_override,
     )
     return jsonify(result), 200
 
@@ -107,8 +131,11 @@ def assessment_submit(skill_id: int):
 @bp.get("/student/evidence")
 @role_required("student")
 def student_evidence():
-    skills = Skill.query.order_by(Skill.domain.asc(), Skill.name.asc()).all()
+    skills = _get_student_listed_skills(current_user.id)
     github_login = session.get("github_login")
+    if not github_login and current_user.student_profile and current_user.student_profile.github_username:
+        github_login = current_user.student_profile.github_username
+        session["github_login"] = github_login
     github_token = session.get("github_token")
     github_repos = []
     if github_login:
@@ -193,6 +220,10 @@ def github_oauth_callback():
 @role_required("student")
 def submit_github_form():
     skill_id = request.form.get("skill_id", type=int)
+    if not _student_has_skill(current_user.id, skill_id):
+        flash("Please add this skill in My Skills before submitting evidence for it.", "error")
+        return redirect(url_for("evidence.student_evidence"))
+
     repo_full_name = request.form.get("repo_full_name", "")
     github_login = session.get("github_login") or request.form.get("github_login", "")
     result, error = submit_github_evidence(
@@ -201,17 +232,17 @@ def submit_github_form():
         repo_full_name=repo_full_name,
         github_login=github_login,
         token=session.get("github_token"),
+        defer_points_until_viva=True,
     )
     if error:
         flash(error, "error")
         return redirect(url_for("evidence.student_evidence"))
+
     flash(
-        "GitHub repository accepted."
-        if result["accepted"]
-        else "GitHub repository flagged (not accepted; no penalty, retry or viva allowed).",
-        "success" if result["accepted"] else "warning",
+        "Repository analyzed! Complete the 3-question viva (70/100+) to earn points based on your codebase quality.",
+        "info",
     )
-    return redirect(url_for("skills.student_skills"))
+    return redirect(url_for("integrity.student_viva", evidence_id=result["evidence_id"]))
 
 
 @bp.post("/api/evidence/github")
@@ -242,6 +273,10 @@ def api_submit_github():
 @role_required("student")
 def submit_certificate_form():
     skill_id = request.form.get("skill_id", type=int)
+    if not _student_has_skill(current_user.id, skill_id):
+        flash("Please add this skill in My Skills before submitting evidence for it.", "error")
+        return redirect(url_for("evidence.student_evidence"))
+
     result, error = submit_certificate_evidence(
         current_user.id,
         skill_id,
@@ -250,12 +285,17 @@ def submit_certificate_form():
         issuer=request.form.get("issuer", ""),
         notes=request.form.get("notes", ""),
         upload_root=_upload_root(),
+        defer_points_until_viva=True,
+        strict_validation=True,
     )
     if error:
         flash(error, "error")
         return redirect(url_for("evidence.student_evidence"))
-    flash("Certificate uploaded and skills matched.", "success")
-    return redirect(url_for("skills.student_skills"))
+    flash(
+        "Certificate analyzed! Complete the 3-question viva (70/100+) to earn your points.",
+        "info",
+    )
+    return redirect(url_for("integrity.student_viva", evidence_id=result["evidence_id"]))
 
 
 @bp.post("/api/evidence/certificate")
@@ -284,18 +324,28 @@ def api_submit_certificate():
 @role_required("student")
 def submit_project_form():
     skill_id = request.form.get("skill_id", type=int)
+    if not _student_has_skill(current_user.id, skill_id):
+        flash("Please add this skill in My Skills before submitting evidence for it.", "error")
+        return redirect(url_for("evidence.student_evidence"))
+
+    uploaded_files = extract_uploaded_project_files(request.files.getlist("project_files"))
     result, error = submit_project_evidence(
         current_user.id,
         skill_id,
         title=request.form.get("title", ""),
         description=request.form.get("description", ""),
         project_url=request.form.get("project_url", ""),
+        project_files=uploaded_files,
+        defer_points_until_viva=True,
     )
     if error:
         flash(error, "error")
         return redirect(url_for("evidence.student_evidence"))
-    flash("Project evidence submitted.", "success")
-    return redirect(url_for("skills.student_skills"))
+    flash(
+        "Project analyzed! Complete the 3-question viva (70/100+) to unlock your points.",
+        "info",
+    )
+    return redirect(url_for("integrity.student_viva", evidence_id=result["evidence_id"]))
 
 
 @bp.post("/api/evidence/project")

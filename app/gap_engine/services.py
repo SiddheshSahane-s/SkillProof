@@ -359,21 +359,176 @@ def run_jd_pipeline(
     }
 
 
+_ROLE_SYNONYMS = {
+    "ml": ["machine", "learning"],
+    "ai": ["ai", "llm", "machine", "learning"],
+    "sde": ["backend", "full", "stack", "engineer"],
+    "swe": ["backend", "full", "stack", "engineer"],
+    "software": ["backend", "full", "stack", "engineer"],
+    "web": ["full", "stack", "frontend", "backend"],
+    "frontend": ["full", "stack"],
+    "fullstack": ["full", "stack"],
+    "cloud": ["devops"],
+    "sre": ["devops"],
+    "analytics": ["data", "analyst"],
+    "analyst": ["data", "analyst"],
+    "scientist": ["machine", "learning", "data"],
+    # Backend tech stack terms map to Backend Engineer rather than ML/Data
+    "python": ["backend"],
+    "django": ["backend"],
+    "flask": ["backend"],
+    "fastapi": ["backend"],
+    "java": ["backend"],
+    "go": ["backend"],
+    "golang": ["backend"],
+    "node": ["backend"],
+    "nodejs": ["backend"],
+    "express": ["backend"],
+    "postgresql": ["backend"],
+    "postgres": ["backend"],
+    "redis": ["backend"],
+    "api": ["backend"],
+    "apis": ["backend"],
+    "rest": ["backend"],
+    # Frontend / web stack terms map to Full Stack Developer
+    "react": ["full", "stack"],
+    "nextjs": ["full", "stack"],
+    "typescript": ["full", "stack"],
+    "javascript": ["full", "stack"],
+    "html": ["full", "stack"],
+    "css": ["full", "stack"],
+    "tailwind": ["full", "stack"],
+    # DevOps / infra terms map to DevOps Engineer
+    "docker": ["devops"],
+    "kubernetes": ["devops"],
+    "k8s": ["devops"],
+    "aws": ["devops"],
+    "linux": ["devops"],
+    "cicd": ["devops"],
+    # Data stack terms map to Data Analyst
+    "pandas": ["data", "analyst"],
+    "numpy": ["data", "analyst"],
+    "etl": ["data", "analyst"],
+    "sql": ["data", "analyst"],
+    "bi": ["data", "analyst"],
+    # AI/ML stack terms map to ML / AI Engineer
+    "pytorch": ["machine", "learning"],
+    "scikit": ["machine", "learning"],
+    "sklearn": ["machine", "learning"],
+    "deep": ["machine", "learning"],
+    "llm": ["ai", "application"],
+    "llms": ["ai", "application"],
+    "rag": ["ai", "application"],
+    "nlp": ["ai", "application"],
+    "transformers": ["ai", "application"],
+    "genai": ["ai", "application"],
+    "prompt": ["ai", "application"],
+}
+
+_GENERIC_ROLE_STOPWORDS = {
+    "developer", "engineer", "role", "job", "intern", "junior",
+    "senior", "associate", "lead", "specialist", "programmer", "architect",
+}
+
+
+def _find_named_skill_ids_in_role(needle: str, search_tokens: set[str]) -> set[int]:
+    """Return skill IDs explicitly named inside a custom role title."""
+    matched_skill_ids: set[int] = set()
+    if not search_tokens:
+        return matched_skill_ids
+    for skill in Skill.query.all():
+        sname = skill.name.lower()
+        if sname in needle or any(tok == sname for tok in search_tokens):
+            matched_skill_ids.add(skill.id)
+    for alias in SkillAlias.query.all():
+        al = alias.alias.lower()
+        if al in search_tokens or (len(al) >= 3 and re.search(rf"\b{re.escape(al)}\b", needle)):
+            matched_skill_ids.add(alias.skill_id)
+    return matched_skill_ids
+
+
+def _narrow_jobs_by_named_skills(jobs: list[Job], skill_ids: set[int]) -> list[Job]:
+    """Prefer subset of matched jobs that actually require the explicitly named skill(s)."""
+    if not jobs or not skill_ids:
+        return jobs
+    candidate_ids = [job.id for job in jobs]
+    job_ids_with_skill = {
+        row.job_id
+        for row in JobSkill.query.filter(
+            JobSkill.job_id.in_(candidate_ids),
+            JobSkill.skill_id.in_(skill_ids),
+        ).all()
+    }
+    narrowed = [job for job in jobs if job.id in job_ids_with_skill]
+    return narrowed or jobs
+
+
+def _resolve_jobs_for_role(role_or_domain: str | None) -> list[Job]:
+    """Deterministically resolve Job rows matching exact title/domain or semantic/skill tokens."""
+    if not role_or_domain or not role_or_domain.strip():
+        return Job.query.all()
+
+    needle = role_or_domain.strip().lower()
+    exact_matches = Job.query.filter(
+        (func.lower(Job.title).contains(needle))
+        | (func.lower(Job.domain) == needle)
+    ).all()
+    if exact_matches:
+        return exact_matches
+
+    all_jobs = Job.query.all()
+    if not all_jobs:
+        return []
+
+    raw_tokens = [tok for tok in re.findall(r"[a-z0-9+#]+", needle) if len(tok) >= 2]
+    search_tokens = {t for t in raw_tokens if t not in _GENERIC_ROLE_STOPWORDS}
+    named_skill_ids = _find_named_skill_ids_in_role(needle, search_tokens)
+
+    expanded_tokens: set[str] = set()
+    for tok in raw_tokens:
+        if tok in _ROLE_SYNONYMS:
+            expanded_tokens.update(_ROLE_SYNONYMS[tok])
+        if tok not in _GENERIC_ROLE_STOPWORDS:
+            expanded_tokens.add(tok)
+
+    # 1) Match by meaningful title/domain token overlap (e.g., "ml engineer", "python developer" -> Backend)
+    if expanded_tokens:
+        scored: list[tuple[int, Job]] = []
+        for job in all_jobs:
+            title_tokens = set(re.findall(r"[a-z0-9+#]+", f"{job.title} {job.domain}".lower()))
+            overlap = len(expanded_tokens & title_tokens)
+            if overlap > 0:
+                scored.append((overlap, job))
+        if scored:
+            max_overlap = max(score for score, _ in scored)
+            top_jobs = [job for score, job in scored if score == max_overlap]
+            return _narrow_jobs_by_named_skills(top_jobs, named_skill_ids)
+
+    # 2) Match jobs requiring skills named in the target role, keeping only the top aligned role track
+    if named_skill_ids:
+        job_ids_with_skill = {
+            row.job_id
+            for row in JobSkill.query.filter(JobSkill.skill_id.in_(named_skill_ids)).all()
+        }
+        skill_jobs = [job for job in all_jobs if job.id in job_ids_with_skill]
+        if skill_jobs:
+            title_counts: dict[str, int] = {}
+            for job in skill_jobs:
+                title_counts[job.title] = title_counts.get(job.title, 0) + 1
+            best_title = max(title_counts, key=lambda t: (title_counts[t], t))
+            return [job for job in skill_jobs if job.title == best_title]
+
+    # 3) Final fallback: benchmark against all available market jobs
+    return all_jobs
+
+
 def compute_skill_demand(
     role_or_domain: str | None = None,
     *,
     min_confidence: float = 0.0,
 ) -> list[dict]:
     """Compute deterministic demand(skill, role) = jobs_with_skill / jobs_for_role."""
-    jobs_query = Job.query
-    if role_or_domain and role_or_domain.strip():
-        needle = role_or_domain.strip().lower()
-        jobs_query = jobs_query.filter(
-            (func.lower(Job.title).contains(needle))
-            | (func.lower(Job.domain) == needle)
-        )
-
-    matched_jobs = jobs_query.all()
+    matched_jobs = _resolve_jobs_for_role(role_or_domain)
     jobs_for_role = len(matched_jobs)
     if jobs_for_role == 0:
         return []
